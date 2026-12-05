@@ -152,7 +152,7 @@ The tab keys are load-bearing: never rename one. [settings.md](settings.md) has 
 
 ## The content sync and what it stores
 
-`inc/content-sync.php` keeps the doubts, rebuttals, guides and Journal posts the theme created in step with the bundled text, and never overwrites an item the owner edited. It runs on `admin_init` for an administrator.
+`inc/content-sync.php` keeps the doubts, rebuttals, guides and Journal posts the theme created in step with the bundled text, and does not overwrite an item it finds edited by the owner. It checks that at the start of each write, under the lock. An editor save that lands between that check and the write itself can still be overwritten, because the lock coordinates only the sync's own writes (a stated limit in [ssot.md](ssot.md)). It runs on `admin_init` for an administrator.
 
 | Name | Kind | Purpose |
 |---|---|---|
@@ -161,8 +161,8 @@ The tab keys are load-bearing: never rename one. [settings.md](settings.md) has 
 | `murtadd_sync_lock` | option | Held by one write at a time, with an owner token. A lock older than two minutes is taken to belong to a dead run and is cleared, so a write that runs longer than that can lose its lock (a stated limit) |
 | `murtadd_sync_writes` | option | Counts finished write attempts, so a run can tell that another request wrote while it ran |
 | `murtadd_sync_log` | option | The last 100 entries of what the sync did, shown on Upkeep |
-| `murtadd_sync_pending` | option | The items waiting on the owner's choice, shown on Upkeep and in the admin notice |
-| `murtadd_sync_count` | option | How many items the bundle carried at the last good run, which the removal guard compares |
+| `murtadd_sync_pending` | option | The items the last run left open, shown on Upkeep: items that need the owner's choice (these also appear in the admin notice), and removals the guard has delayed until it clears (these have no choice form and are not in the notice) |
+| `murtadd_sync_count` | option | How many items the bundle carried at the last run in which the removal guard was clear, even when an item write failed in that run. The removal guard compares it |
 | `_murtadd_seeded` | post meta | Marks a post the theme created, so the sync touches only those |
 | `_murtadd_claim`, `_murtadd_sources` | post meta | The synced text of a rebuttal: its claim and its sources |
 | `_murtadd_doubt_statement`, `_murtadd_short_response` | post meta | The synced text of a doubt: its statement and its short response |
