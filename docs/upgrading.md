@@ -14,6 +14,12 @@ An upload straight into the live folder is riskier. While one of the files in `i
 
 Never upload WordPress core to a live folder without `wp-config.php` in place. The installer answers anyone in that state.
 
+## 1.60.3 → 1.60.4
+
+Replace the theme files, then open any admin page as an administrator. Nothing else to do.
+
+What changed for you: nothing in the theme itself. The developer notes describe the content sync more fully.
+
 ## 1.60.2 → 1.60.3
 
 Replace the theme files, then open any admin page once as an administrator. Nothing else to do.

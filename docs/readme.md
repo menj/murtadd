@@ -7,7 +7,7 @@ A classic-template child theme of Twenty Twenty-Five for **murtadd.org**.
 | Theme slug | `murtadd` |
 | Text domain | `murtadd` |
 | Parent | `twentytwentyfive` |
-| Version | 1.60.3 |
+| Version | 1.60.4 |
 | Author | Langgam Fikir Enterprise |
 | Licence | GNU General Public License v3 or later; the full text is in `LICENSE` |
 | Requires WP | 6.4+ |
@@ -149,6 +149,27 @@ Appearance → Theme Options, capability `manage_options`. Each tab keeps its ow
 | Docs | none; renders `docs/*.md` through `inc/docs.php` |
 
 The tab keys are load-bearing: never rename one. [settings.md](settings.md) has every field.
+
+## The content sync and what it stores
+
+`inc/content-sync.php` keeps the doubts, rebuttals, guides and Journal posts the theme created in step with the bundled text, and does not overwrite an item it finds edited by the owner. It checks that at the start of each automatic write, under the lock. The owner's own choice on Upkeep to take the bundled text skips that check and writes the bundled text over the edited text, because the owner asked for it. An editor save that lands between that check and the write itself can still be overwritten, because the lock coordinates only the sync's own writes (a stated limit in [ssot.md](ssot.md)). It runs on `admin_init` for an administrator.
+
+| Name | Kind | Purpose |
+|---|---|---|
+| `murtadd_sync_fp` | option | Fingerprint of the last run that finished with no failed item. A matching value makes later loads skip the sync |
+| `murtadd_sync_retry` | transient | Set for 15 minutes after a run with a failed item, so a persistent failure does not rerun on every admin load |
+| `murtadd_sync_lock` | option | Held by one write at a time, with an owner token. A lock older than two minutes is taken to belong to a dead run and is cleared, so a write that runs longer than that can lose its lock (a stated limit) |
+| `murtadd_sync_writes` | option | Counts finished write attempts, so a run can tell that another request wrote while it ran |
+| `murtadd_sync_log` | option | The last 100 entries of what the sync did, shown on Upkeep |
+| `murtadd_sync_pending` | option | The items the last run left open, shown on Upkeep: items that need the owner's choice (these also appear in the admin notice), and removals the guard has delayed until it clears (these have no choice form and are not in the notice) |
+| `murtadd_sync_count` | option | How many items the bundle carried at the last run in which the removal guard was clear, even when an item write failed in that run. The removal guard compares it |
+| `_murtadd_seeded` | post meta | Marks a post the theme created, so the sync touches only those |
+| `_murtadd_claim`, `_murtadd_sources` | post meta | The synced text of a rebuttal: its claim and its sources |
+| `_murtadd_doubt_statement`, `_murtadd_short_response` | post meta | The synced text of a doubt: its statement and its short response |
+| `_murtadd_sync_fp` | post meta | Fingerprint of the text the theme last wrote to that post |
+| `_murtadd_sync_ack` | post meta | The owner's choice to keep their own text |
+
+A write snapshots the post, saves the fields and the meta, reads each meta field back, and, when one did not take, puts back the fields it changed that still hold its text, and the previous meta values that still hold what the write stored. A field an editor changed in the meantime is left as the editor saved it. The details and the limits that remain are in [ssot.md](ssot.md).
 
 ## Hooks, filters and constants
 
