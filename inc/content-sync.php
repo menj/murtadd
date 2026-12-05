@@ -461,6 +461,12 @@ function murtadd_sync_write( $post, $item ) {
 		} elseif ( 'murtadd_doubt' === $item['type'] ) {
 			$meta = array( '_murtadd_doubt_statement' => $f['statement'], '_murtadd_short_response' => $f['response'] );
 		}
+		// Read the post again now that the lock is held: the object passed in may be older than the lock.
+		$fresh = get_post( $post->ID );
+		if ( ! $fresh ) {
+			return false;
+		}
+		$post = $fresh;
 		// What the post holds now, so a write that fails half way can be put back. The stored text then still
 		// matches the fingerprint on record, and the next run sees the item as untouched and tries it again.
 		$before_meta = array();
