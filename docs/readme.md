@@ -158,12 +158,16 @@ The tab keys are load-bearing: never rename one. [settings.md](settings.md) has 
 |---|---|---|
 | `murtadd_sync_fp` | option | Fingerprint of the last run that finished with no failed item. A matching value makes later loads skip the sync |
 | `murtadd_sync_retry` | transient | Set for 15 minutes after a run with a failed item, so a persistent failure does not rerun on every admin load |
-| `murtadd_sync_lock` | option | Held by one write at a time, with an owner token. A lock older than two minutes belongs to a dead run and is cleared |
+| `murtadd_sync_lock` | option | Held by one write at a time, with an owner token. A lock older than two minutes is taken to belong to a dead run and is cleared, so a write that runs longer than that can lose its lock (a stated limit) |
 | `murtadd_sync_writes` | option | Counts finished write attempts, so a run can tell that another request wrote while it ran |
+| `murtadd_sync_log` | option | The last 100 entries of what the sync did, shown on Upkeep |
+| `murtadd_sync_pending` | option | The items waiting on the owner's choice, shown on Upkeep and in the admin notice |
+| `murtadd_sync_count` | option | How many items the bundle carried at the last good run, which the removal guard compares |
+| `_murtadd_seeded` | post meta | Marks a post the theme created, so the sync touches only those |
 | `_murtadd_sync_fp` | post meta | Fingerprint of the text the theme last wrote to that post |
 | `_murtadd_sync_ack` | post meta | The owner's choice to keep their own text |
 
-A write snapshots the post, saves the fields and the meta, reads each meta field back, and puts everything back when one did not take. The details and the limits that remain are in [ssot.md](ssot.md).
+A write snapshots the post, saves the fields and the meta, reads each meta field back, and, when one did not take, puts back the fields it changed that still hold its text. A field an editor changed in the meantime is left as the editor saved it. The details and the limits that remain are in [ssot.md](ssot.md).
 
 ## Hooks, filters and constants
 
