@@ -164,6 +164,8 @@ The tab keys are load-bearing: never rename one. [settings.md](settings.md) has 
 | `murtadd_sync_pending` | option | The items waiting on the owner's choice, shown on Upkeep and in the admin notice |
 | `murtadd_sync_count` | option | How many items the bundle carried at the last good run, which the removal guard compares |
 | `_murtadd_seeded` | post meta | Marks a post the theme created, so the sync touches only those |
+| `_murtadd_claim`, `_murtadd_sources` | post meta | The synced text of a rebuttal: its claim and its sources |
+| `_murtadd_doubt_statement`, `_murtadd_short_response` | post meta | The synced text of a doubt: its statement and its short response |
 | `_murtadd_sync_fp` | post meta | Fingerprint of the text the theme last wrote to that post |
 | `_murtadd_sync_ack` | post meta | The owner's choice to keep their own text |
 
