@@ -573,7 +573,14 @@ function murtadd_sync_maybe_run() {
 	if ( get_transient( 'murtadd_sync_retry' ) ) {
 		return;
 	}
+	// One run at a time: a second admin request that arrives while a run is under way waits, so a rollback cannot
+	// interleave with another request's write. The lock expires on its own if a run dies.
+	if ( get_transient( 'murtadd_sync_lock' ) ) {
+		return;
+	}
+	set_transient( 'murtadd_sync_lock', '1', 2 * MINUTE_IN_SECONDS );
 	$out = murtadd_sync_apply();
+	delete_transient( 'murtadd_sync_lock' );
 	if ( 0 === (int) $out['failed'] ) {
 		update_option( 'murtadd_sync_fp', $fp, false );
 		delete_transient( 'murtadd_sync_retry' );

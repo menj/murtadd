@@ -18,7 +18,7 @@ Never upload WordPress core to a live folder without `wp-config.php` in place. T
 
 Replace the theme files, then open any admin page once as an administrator. Nothing else to do.
 
-What changed for you: when saving one field of a doubt or rebuttal fails, the sync restores the item and tries again within 15 minutes. Before, such an item waited on Appearance, Murtadd, Upkeep for you to take the bundled text.
+What changed for you: when saving one field of a doubt or rebuttal fails, the sync restores the item and tries again on a later admin page load, at least 15 minutes after the failure. Before, such an item waited on Appearance, Murtadd, Upkeep for you to take the bundled text.
 
 ## 1.60.1 → 1.60.2
 
@@ -28,7 +28,7 @@ Documentation only: no theme code, seed text or setting changes. Replace the the
 
 Replace the theme files, then open any admin page once as an administrator. Nothing else to do.
 
-What changed for you: a failed item no longer marks the sync as finished. The sync tries it again, at most every 15 minutes.
+What changed for you: a failed item no longer marks the sync as finished. The sync tries it again on a later admin page load, at least 15 minutes after the failure.
 
 ## 1.59.3 → 1.60.0
 
