@@ -7,7 +7,7 @@ A classic-template child theme of Twenty Twenty-Five for **murtadd.org**.
 | Theme slug | `murtadd` |
 | Text domain | `murtadd` |
 | Parent | `twentytwentyfive` |
-| Version | 1.60.3 |
+| Version | 1.60.4 |
 | Author | Langgam Fikir Enterprise |
 | Licence | GNU General Public License v3 or later; the full text is in `LICENSE` |
 | Requires WP | 6.4+ |
@@ -149,6 +149,21 @@ Appearance → Theme Options, capability `manage_options`. Each tab keeps its ow
 | Docs | none; renders `docs/*.md` through `inc/docs.php` |
 
 The tab keys are load-bearing: never rename one. [settings.md](settings.md) has every field.
+
+## The content sync and what it stores
+
+`inc/content-sync.php` keeps the doubts, rebuttals, guides and Journal posts the theme created in step with the bundled text, and never overwrites an item the owner edited. It runs on `admin_init` for an administrator.
+
+| Name | Kind | Purpose |
+|---|---|---|
+| `murtadd_sync_fp` | option | Fingerprint of the last run that finished with no failed item. A matching value makes later loads skip the sync |
+| `murtadd_sync_retry` | transient | Set for 15 minutes after a run with a failed item, so a persistent failure does not rerun on every admin load |
+| `murtadd_sync_lock` | option | Held by one write at a time, with an owner token. A lock older than two minutes belongs to a dead run and is cleared |
+| `murtadd_sync_writes` | option | Counts finished write attempts, so a run can tell that another request wrote while it ran |
+| `_murtadd_sync_fp` | post meta | Fingerprint of the text the theme last wrote to that post |
+| `_murtadd_sync_ack` | post meta | The owner's choice to keep their own text |
+
+A write snapshots the post, saves the fields and the meta, reads each meta field back, and puts everything back when one did not take. The details and the limits that remain are in [ssot.md](ssot.md).
 
 ## Hooks, filters and constants
 

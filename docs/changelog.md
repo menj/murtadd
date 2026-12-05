@@ -1,5 +1,18 @@
 # Murtadd changelog
 
+## 1.60.4 (2026-12-05)
+
+Documentation only. No theme code, seed text or setting changed, no feature removed and no public identifier renamed. The version number still changes, so, as with every release, the first admin page load after the files are replaced runs the normal upgrade steps.
+
+### Changed
+- `docs/readme.md` has a new section, "The content sync and what it stores", listing every option, transient and post meta key the sync uses, and the three guards around a write.
+- The entry for 1.60.3 left out parts of what that release shipped after review. They are recorded here:
+  - `murtadd_sync_write()` takes an atomic lock (the option `murtadd_sync_lock`) for each write, on every path. A write that cannot get the lock counts as failed and is tried again. A lock older than two minutes is cleared.
+  - An automatic update reads the post again under the lock and goes ahead only when the item is still untouched. The owner's own choice on Upkeep to take the bundled text skips that check.
+  - The rollback restores only the fields the write changed, and only while each still holds what the write stored.
+  - A run is not recorded when a write holds the lock or when the write counter (the option `murtadd_sync_writes`) moved by more than the run's own writes. A write that rolls back clears `murtadd_sync_fp`.
+  - When the owner takes the bundled text and the write fails, the log says so and the item stays on Upkeep.
+
 ## 1.60.3 (2026-12-05)
 
 The content sync puts an item back when saving it fails half way. No feature removed, no setting renamed.
