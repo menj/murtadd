@@ -622,6 +622,12 @@ function murtadd_sync_maybe_run() {
 	if ( get_transient( 'murtadd_sync_retry' ) ) {
 		return;
 	}
+	// A write is under way in another request: its half-done state must not be read as the owner's text and recorded
+	// as a finished run, so this run waits for the next admin load.
+	$held = (string) get_option( 'murtadd_sync_lock' );
+	if ( '' !== $held && time() - (int) $held < 2 * MINUTE_IN_SECONDS ) {
+		return;
+	}
 	$out = murtadd_sync_apply();
 	if ( 0 === (int) $out['failed'] ) {
 		update_option( 'murtadd_sync_fp', $fp, false );
