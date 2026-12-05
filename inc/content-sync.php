@@ -510,6 +510,8 @@ function murtadd_sync_write( $post, $item ) {
 			update_post_meta( $post->ID, $meta_key, $meta_value );
 			if ( get_post_meta( $post->ID, $meta_key, true ) != wp_unslash( $meta_value ) ) { // phpcs:ignore Universal.Operators.StrictComparisons.LooseNotEqual -- an array and its stored copy compare loosely; WordPress unslashes what it stores.
 				$rollback();
+				// A run that read the half-written state may already be recorded: clear it so the item is tried again.
+				delete_option( 'murtadd_sync_fp' );
 				return false;
 			}
 		}
@@ -629,6 +631,12 @@ function murtadd_sync_maybe_run() {
 		return;
 	}
 	$out = murtadd_sync_apply();
+	// A write that began while this run was planning or applying could have been read half done, so the run is
+	// not recorded; the next admin load does it again.
+	$held = (string) get_option( 'murtadd_sync_lock' );
+	if ( '' !== $held && time() - (int) $held < 2 * MINUTE_IN_SECONDS ) {
+		return;
+	}
 	if ( 0 === (int) $out['failed'] ) {
 		update_option( 'murtadd_sync_fp', $fp, false );
 		delete_transient( 'murtadd_sync_retry' );

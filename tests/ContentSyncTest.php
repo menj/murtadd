@@ -133,6 +133,7 @@ final class ContentSyncTest extends TestCase {
 		$this->assertStringContainsString( "add_option( 'murtadd_sync_lock'", $src );
 		$this->assertStringContainsString( "'murtadd_sync_lock', \$lock_value ) );", $src );
 		$this->assertStringContainsString( "AND option_value = %s", $src );
+		$this->assertMatchesRegularExpression( "/\\\$rollback\\(\\);\\s+\\/\\/[^\\n]+\\n\\s+delete_option\\( 'murtadd_sync_fp' \\);\\s+return false;/", $src, 'A failed write clears the recorded run so the item is tried again.' );
 		$this->assertMatchesRegularExpression( "/\\\$held = \\(string\\) get_option\\( 'murtadd_sync_lock' \\);[\\s\\S]+?return;[\\s\\S]+?\\\$out = murtadd_sync_apply\\(\\);/", $src, 'A run waits while a write holds the lock.' );
 		$this->assertMatchesRegularExpression( '/\$fresh = get_post\( \$post->ID \);[\s\S]{0,80}?\$post = \$fresh;/', $src, 'The snapshot is taken from the post read again under the lock.' );
 		$this->assertStringContainsString( "'could not take the bundled text, still on Upkeep to try again'", $src );
@@ -140,7 +141,7 @@ final class ContentSyncTest extends TestCase {
 		$this->assertMatchesRegularExpression( "/\\\$out = murtadd_sync_apply\\(\\);\\s+if \\( 0 === \\(int\\) \\\$out\\['failed'\\] \\) \\{\\s+update_option\\( 'murtadd_sync_fp'/", $src );
 		$this->assertStringContainsString( "set_transient( 'murtadd_sync_retry', '1', 15 * MINUTE_IN_SECONDS )", $src );
 		$this->assertStringContainsString( 'get_post_meta( $post->ID, $meta_key, true ) != wp_unslash( $meta_value )', $src, 'A meta field that did not take is read back and fails the item.' );
-		$this->assertMatchesRegularExpression( "/\\\$rollback\\(\\);\\s+return false;/", $src, 'A failed meta write puts the post fields and meta back.' );
+		$this->assertMatchesRegularExpression( "/\\\$rollback\\(\\);[\\s\\S]{0,200}?return false;/", $src, 'A failed meta write puts the post fields and meta back.' );
 		$this->assertStringContainsString( 'wp_update_post( wp_slash( $restore ) )', $src, 'The rollback puts back only the fields this write changed.' );
 	}
 
