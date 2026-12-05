@@ -138,7 +138,7 @@ final class ContentSyncTest extends TestCase {
 		$this->assertStringContainsString( "set_transient( 'murtadd_sync_retry', '1', 15 * MINUTE_IN_SECONDS )", $src );
 		$this->assertStringContainsString( 'get_post_meta( $post->ID, $meta_key, true ) != wp_unslash( $meta_value )', $src, 'A meta field that did not take is read back and fails the item.' );
 		$this->assertMatchesRegularExpression( "/\\\$rollback\\(\\);\\s+return false;/", $src, 'A failed meta write puts the post fields and meta back.' );
-		$this->assertStringContainsString( 'wp_slash( array( \'ID\' => $post->ID, \'post_title\' => (string) $post->post_title', $src );
+		$this->assertStringContainsString( 'wp_update_post( wp_slash( $restore ) )', $src, 'The rollback puts back only the fields this write changed.' );
 	}
 
 	public function test_the_redirect_runs_first() {
