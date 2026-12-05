@@ -1,5 +1,23 @@
 # Murtadd changelog
 
+## 1.61.0 (2026-12-05)
+
+Five new doubts. No feature removed, no setting renamed, no rebuttal changed.
+
+### Added
+- Five doubts in `inc/data/seed/doubts.json`, bringing the total to 53. Each is written from questions and experiences people describe on leaving, with every identifying detail removed, and each links to a rebuttal that already exists.
+  - `dogs-are-unclean-and-i-was-scolded` (scriptural), linked to `is-it-illegal-to-sell-dogs`. It sets out that the schools differ on a dog's ritual purity, with the Maliki view that the washing is an act of worship and the texts of mercy toward dogs.
+  - `why-was-i-taught-rules-for-a-slave` (scriptural), linked to `captives-and-slavery`. It explains that the manuals record the law of their day and that the sources close the doors to slavery one by one.
+  - `harassed-on-pilgrimage` (emotional), linked to `religion-as-licence-for-abuse`. It is written care-first and blames the individuals who did it, never a people.
+  - `threatened-for-asking-questions-online` (emotional), linked to `what-leaving-actually-costs`. It treats a threat as a crime and a sin and gives the reader practical steps.
+  - `shamed-for-not-covering` (identity), linked to `modesty-and-the-morality-police`. It separates the command from the practice of shaming.
+- Every hadith reference in the five answers was checked against the printed text on shamela.ws before it was added: al-Bukhari 10, 172, 173, 2517 and 4907, and Muslim 40, 279, 2244 and 2584. The positions of the schools on a dog's purity were checked against the same source.
+- `inc/data/seed/checksums.json` rewritten by `bin/seed-checksums.php`. The counts in the readme now read 53 doubts and 58 rebuttals.
+
+### Notes for owners
+- The content sync inserts the five doubts on the first admin page load after the update. It never changes a doubt you edited.
+- The two new Emotional doubts and the new Identity doubt get no contextual links, as for every doubt in those categories.
+
 ## 1.60.4 (2026-12-05)
 
 Documentation only. No theme code, seed text or setting changed, no feature removed and no public identifier renamed. The version number still changes, so, as with every release, the first admin page load after the files are replaced runs the normal upgrade steps.
