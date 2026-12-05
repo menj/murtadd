@@ -427,12 +427,20 @@ function murtadd_sync_write( $post, $item ) {
 	// One write at a time, whichever path calls it. add_option() fails when the row exists, so taking the lock is atomic.
 	// A lock older than two minutes belongs to a run that died and is cleared. Not getting the lock counts as a failed
 	// item, which the normal retry picks up.
-	if ( ! add_option( 'murtadd_sync_lock', time(), '', 'no' ) ) {
-		if ( time() - (int) get_option( 'murtadd_sync_lock' ) < 2 * MINUTE_IN_SECONDS ) {
+	$lock_token = wp_generate_password( 20, false );
+	$lock_value = time() . ':' . $lock_token;
+	if ( ! add_option( 'murtadd_sync_lock', $lock_value, '', 'no' ) ) {
+		$seen = (string) get_option( 'murtadd_sync_lock' );
+		if ( time() - (int) $seen < 2 * MINUTE_IN_SECONDS ) {
 			return false;
 		}
-		delete_option( 'murtadd_sync_lock' );
-		if ( ! add_option( 'murtadd_sync_lock', time(), '', 'no' ) ) {
+		// Only the request that still sees the same stale value clears it, in one statement, so a lock another
+		// request took in the meantime is never removed.
+		global $wpdb;
+		$cleared = $wpdb->query( $wpdb->prepare( "DELETE FROM {$wpdb->options} WHERE option_name = %s AND option_value = %s", 'murtadd_sync_lock', $seen ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+		wp_cache_delete( 'murtadd_sync_lock', 'options' );
+		wp_cache_delete( 'alloptions', 'options' );
+		if ( ! $cleared || ! add_option( 'murtadd_sync_lock', $lock_value, '', 'no' ) ) {
 			return false;
 		}
 	}
@@ -466,12 +474,16 @@ function murtadd_sync_write( $post, $item ) {
 			if ( ! $now ) {
 				return;
 			}
+			$restore = array( 'ID' => $post->ID );
 			foreach ( array( 'post_title', 'post_content', 'post_excerpt' ) as $col ) {
-				if ( isset( $args[ $col ] ) && (string) $now->$col !== wp_unslash( (string) $args[ $col ] ) ) {
-					return;
+				// Only a field this write changed, and only while it still holds what this write stored.
+				if ( isset( $args[ $col ] ) && (string) $now->$col === wp_unslash( (string) $args[ $col ] ) ) {
+					$restore[ $col ] = (string) $post->$col;
 				}
 			}
-			wp_update_post( wp_slash( array( 'ID' => $post->ID, 'post_title' => (string) $post->post_title, 'post_content' => (string) $post->post_content, 'post_excerpt' => (string) $post->post_excerpt ) ) );
+			if ( count( $restore ) > 1 ) {
+				wp_update_post( wp_slash( $restore ) );
+			}
 			foreach ( $before_meta as $meta_key => $old ) {
 				if ( get_post_meta( $post->ID, $meta_key, true ) != wp_unslash( $meta[ $meta_key ] ) ) { // phpcs:ignore Universal.Operators.StrictComparisons.LooseNotEqual -- loose on purpose, as in the read-back.
 					continue; // Not what this write stored: left as it is.
@@ -499,7 +511,10 @@ function murtadd_sync_write( $post, $item ) {
 		return true;
 	} finally {
 		$GLOBALS['murtadd_seeding'] = $was;
-		delete_option( 'murtadd_sync_lock' );
+		// Release the lock only when it is still this request's own.
+		if ( (string) get_option( 'murtadd_sync_lock' ) === $lock_value ) {
+			delete_option( 'murtadd_sync_lock' );
+		}
 	}
 }
 
