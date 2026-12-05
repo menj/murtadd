@@ -1,5 +1,13 @@
 # Murtadd changelog
 
+## 1.60.3 (2026-12-05)
+
+The content sync puts an item back when saving it fails half way. No feature removed, no setting renamed.
+
+### Fixed
+- `murtadd_sync_write()` saves the post fields first and the meta after. When a meta field did not take, the fields were already new, the stored text no longer matched the fingerprint on record, and the next plan read the item as edited and listed it on Upkeep instead of retrying it (1.60.1 documented this as a limit). The function now takes a snapshot of the post fields and the meta before writing, and a failed read-back restores both. The item then matches its record, reads as untouched, and the next attempt (at most every 15 minutes) writes it again.
+- If the restore itself fails, the item stays as before: listed on Upkeep, never overwritten.
+
 ## 1.60.2 (2026-11-26)
 
 Documentation only. No theme code, seed text or setting changed, no feature removed and no public identifier renamed. The version number still changes, so, as with every release, the first admin page load after the files are replaced runs the normal upgrade steps.

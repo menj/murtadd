@@ -435,21 +435,37 @@ function murtadd_sync_write( $post, $item ) {
 		if ( isset( $f['excerpt'] ) ) {
 			$args['post_excerpt'] = $f['excerpt'];
 		}
-		$done = wp_update_post( $args );
-		if ( ! $done || is_wp_error( $done ) ) {
-			return false;
-		}
-		// update_post_meta() also returns false when the value is unchanged, so the result is checked by reading it back.
-		// An item whose meta did not take is not recorded, which leaves it to be tried again.
 		$meta = array();
 		if ( 'murtadd_rebuttal' === $item['type'] ) {
 			$meta = array( '_murtadd_claim' => $f['claim'], '_murtadd_sources' => $f['sources'] );
 		} elseif ( 'murtadd_doubt' === $item['type'] ) {
 			$meta = array( '_murtadd_doubt_statement' => $f['statement'], '_murtadd_short_response' => $f['response'] );
 		}
+		// What the post holds now, so a write that fails half way can be put back. The stored text then still
+		// matches the fingerprint on record, and the next run sees the item as untouched and tries it again.
+		$before_meta = array();
+		foreach ( array_keys( $meta ) as $meta_key ) {
+			$before_meta[ $meta_key ] = metadata_exists( 'post', $post->ID, $meta_key ) ? get_post_meta( $post->ID, $meta_key, true ) : null;
+		}
+		$rollback = static function () use ( $post, $before_meta ) {
+			wp_update_post( wp_slash( array( 'ID' => $post->ID, 'post_title' => (string) $post->post_title, 'post_content' => (string) $post->post_content, 'post_excerpt' => (string) $post->post_excerpt ) ) );
+			foreach ( $before_meta as $meta_key => $old ) {
+				if ( null === $old ) {
+					delete_post_meta( $post->ID, $meta_key );
+				} else {
+					update_post_meta( $post->ID, $meta_key, wp_slash( $old ) );
+				}
+			}
+		};
+		$done = wp_update_post( $args );
+		if ( ! $done || is_wp_error( $done ) ) {
+			return false;
+		}
+		// update_post_meta() also returns false when the value is unchanged, so the result is checked by reading it back.
 		foreach ( $meta as $meta_key => $meta_value ) {
 			update_post_meta( $post->ID, $meta_key, $meta_value );
 			if ( get_post_meta( $post->ID, $meta_key, true ) != wp_unslash( $meta_value ) ) { // phpcs:ignore Universal.Operators.StrictComparisons.LooseNotEqual -- an array and its stored copy compare loosely; WordPress unslashes what it stores.
+				$rollback();
 				return false;
 			}
 		}
