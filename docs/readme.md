@@ -152,7 +152,7 @@ The tab keys are load-bearing: never rename one. [settings.md](settings.md) has 
 
 ## The content sync and what it stores
 
-`inc/content-sync.php` keeps the doubts, rebuttals, guides and Journal posts the theme created in step with the bundled text, and does not overwrite an item it finds edited by the owner. It checks that at the start of each write, under the lock. An editor save that lands between that check and the write itself can still be overwritten, because the lock coordinates only the sync's own writes (a stated limit in [ssot.md](ssot.md)). It runs on `admin_init` for an administrator.
+`inc/content-sync.php` keeps the doubts, rebuttals, guides and Journal posts the theme created in step with the bundled text, and does not overwrite an item it finds edited by the owner. It checks that at the start of each automatic write, under the lock. The owner's own choice on Upkeep to take the bundled text skips that check and writes the bundled text over the edited text, because the owner asked for it. An editor save that lands between that check and the write itself can still be overwritten, because the lock coordinates only the sync's own writes (a stated limit in [ssot.md](ssot.md)). It runs on `admin_init` for an administrator.
 
 | Name | Kind | Purpose |
 |---|---|---|
@@ -169,7 +169,7 @@ The tab keys are load-bearing: never rename one. [settings.md](settings.md) has 
 | `_murtadd_sync_fp` | post meta | Fingerprint of the text the theme last wrote to that post |
 | `_murtadd_sync_ack` | post meta | The owner's choice to keep their own text |
 
-A write snapshots the post, saves the fields and the meta, reads each meta field back, and, when one did not take, puts back the fields it changed that still hold its text. A field an editor changed in the meantime is left as the editor saved it. The details and the limits that remain are in [ssot.md](ssot.md).
+A write snapshots the post, saves the fields and the meta, reads each meta field back, and, when one did not take, puts back the fields it changed that still hold its text, and the previous meta values that still hold what the write stored. A field an editor changed in the meantime is left as the editor saved it. The details and the limits that remain are in [ssot.md](ssot.md).
 
 ## Hooks, filters and constants
 
