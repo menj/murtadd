@@ -511,10 +511,11 @@ function murtadd_sync_write( $post, $item ) {
 		return true;
 	} finally {
 		$GLOBALS['murtadd_seeding'] = $was;
-		// Release the lock only when it is still this request's own.
-		if ( (string) get_option( 'murtadd_sync_lock' ) === $lock_value ) {
-			delete_option( 'murtadd_sync_lock' );
-		}
+		// Release the lock in one conditional statement, so only this request's own lock is removed.
+		global $wpdb;
+		$wpdb->query( $wpdb->prepare( "DELETE FROM {$wpdb->options} WHERE option_name = %s AND option_value = %s", 'murtadd_sync_lock', $lock_value ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+		wp_cache_delete( 'murtadd_sync_lock', 'options' );
+		wp_cache_delete( 'alloptions', 'options' );
 	}
 }
 
