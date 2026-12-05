@@ -15,7 +15,7 @@ Five new doubts. No feature removed, no setting renamed, no rebuttal changed.
 - `inc/data/seed/checksums.json` rewritten by `bin/seed-checksums.php`. The counts in the readme now read 53 doubts and 58 rebuttals.
 
 ### Notes for owners
-- The content sync inserts the five doubts on the first admin page load after the update. It never changes a doubt you edited.
+- An existing site does not gain the five doubts by itself. The content sync only updates posts the theme already created, so choose Appearance, Theme Options, Setup, Create anything missing after the update. It adds only what is absent and never changes a doubt you edited.
 - The two new Emotional doubts and the new Identity doubt get no contextual links, as for every doubt in those categories.
 
 ## 1.60.4 (2026-12-05)

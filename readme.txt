@@ -297,7 +297,7 @@ See docs/changelog.md for earlier releases.
 
 == Upgrade Notice ==
 = 1.61.0 =
-Five new doubts. Replace the theme files, then open any admin page once. The content sync adds the new doubts and leaves every doubt you have edited alone.
+Five new doubts. Replace the theme files, then choose Appearance, Theme Options, Setup, Create anything missing. It adds the new doubts and leaves every post you have edited alone.
 
 = 1.60.4 =
 Documentation only. Replace the theme files, then open any admin page once. Nothing else to do.
