@@ -133,6 +133,7 @@ final class ContentSyncTest extends TestCase {
 		$this->assertStringContainsString( "add_option( 'murtadd_sync_lock'", $src );
 		$this->assertStringContainsString( "'murtadd_sync_lock', \$lock_value ) );", $src );
 		$this->assertStringContainsString( "AND option_value = %s", $src );
+		$this->assertStringContainsString( "'could not take the bundled text, still on Upkeep to try again'", $src );
 		$this->assertMatchesRegularExpression( '/only a field still holding what this\s+\/\/ write put there/', $src );
 		$this->assertMatchesRegularExpression( "/\\\$out = murtadd_sync_apply\\(\\);\\s+if \\( 0 === \\(int\\) \\\$out\\['failed'\\] \\) \\{\\s+update_option\\( 'murtadd_sync_fp'/", $src );
 		$this->assertStringContainsString( "set_transient( 'murtadd_sync_retry', '1', 15 * MINUTE_IN_SECONDS )", $src );

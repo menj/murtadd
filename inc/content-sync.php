@@ -655,8 +655,8 @@ function murtadd_sync_handle_item() {
 	if ( $post ) {
 		$item = $bundle[ $key ] ?? null;
 		if ( 'take' === $choice && $item ) {
-			murtadd_sync_write( $post, $item );
-			murtadd_sync_log( $key, 'took the bundled text' );
+			// A write that failed, or that could not get the lock, is logged as it was and the item stays on Upkeep to try again.
+			murtadd_sync_log( $key, murtadd_sync_write( $post, $item ) ? 'took the bundled text' : 'could not take the bundled text, still on Upkeep to try again' );
 		} elseif ( 'take' === $choice ) {
 			wp_trash_post( $post->ID ); // Dropped or superseded: the bundled choice is the Trash, never a deletion.
 			murtadd_sync_log( $key, 'moved to the Trash by choice' );
