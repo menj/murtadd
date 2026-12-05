@@ -416,6 +416,31 @@ function murtadd_sync_log( $key, $action ) {
 }
 
 /**
+ * An option read straight from the database, never from this request's cache, since another request writes it.
+ *
+ * @param string $name Option name.
+ * @return string
+ */
+function murtadd_sync_fresh_option( $name ) {
+	wp_cache_delete( $name, 'options' );
+	wp_cache_delete( 'alloptions', 'options' );
+	wp_cache_delete( 'notoptions', 'options' );
+	return (string) get_option( $name );
+}
+
+/** Count one finished write attempt, so a run can tell that a write happened while it was planning or applying. */
+function murtadd_sync_bump_writes() {
+	$GLOBALS['murtadd_sync_own_writes'] = (int) ( $GLOBALS['murtadd_sync_own_writes'] ?? 0 ) + 1;
+	update_option( 'murtadd_sync_writes', (int) murtadd_sync_fresh_option( 'murtadd_sync_writes' ) + 1, false );
+}
+
+/** Whether a write holds a fresh lock right now. */
+function murtadd_sync_write_in_progress() {
+	$held = murtadd_sync_fresh_option( 'murtadd_sync_lock' );
+	return '' !== $held && time() - (int) $held < 2 * MINUTE_IN_SECONDS;
+}
+
+/**
  * Write a bundled item's text into its post, inside the seeding flag so the spam gate lets it pass, and
  * record the fingerprint.
  *
@@ -423,7 +448,27 @@ function murtadd_sync_log( $key, $action ) {
  * @param array   $item Bundle item.
  * @return bool
  */
-function murtadd_sync_write( $post, $item ) {
+function murtadd_sync_write( $post, $item, $recheck = true ) {
+	// One write at a time, whichever path calls it. add_option() fails when the row exists, so taking the lock is atomic.
+	// A lock older than two minutes belongs to a run that died and is cleared. Not getting the lock counts as a failed
+	// item, which the normal retry picks up.
+	$lock_token = wp_generate_password( 20, false );
+	$lock_value = time() . ':' . $lock_token;
+	if ( ! add_option( 'murtadd_sync_lock', $lock_value, '', 'no' ) ) {
+		$seen = (string) get_option( 'murtadd_sync_lock' );
+		if ( time() - (int) $seen < 2 * MINUTE_IN_SECONDS ) {
+			return false;
+		}
+		// Only the request that still sees the same stale value clears it, in one statement, so a lock another
+		// request took in the meantime is never removed.
+		global $wpdb;
+		$cleared = $wpdb->query( $wpdb->prepare( "DELETE FROM {$wpdb->options} WHERE option_name = %s AND option_value = %s", 'murtadd_sync_lock', $seen ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+		wp_cache_delete( 'murtadd_sync_lock', 'options' );
+		wp_cache_delete( 'alloptions', 'options' );
+		if ( ! $cleared || ! add_option( 'murtadd_sync_lock', $lock_value, '', 'no' ) ) {
+			return false;
+		}
+	}
 	$was                        = ! empty( $GLOBALS['murtadd_seeding'] );
 	$GLOBALS['murtadd_seeding'] = true;
 	try {
@@ -435,21 +480,71 @@ function murtadd_sync_write( $post, $item ) {
 		if ( isset( $f['excerpt'] ) ) {
 			$args['post_excerpt'] = $f['excerpt'];
 		}
-		$done = wp_update_post( $args );
-		if ( ! $done || is_wp_error( $done ) ) {
-			return false;
-		}
-		// update_post_meta() also returns false when the value is unchanged, so the result is checked by reading it back.
-		// An item whose meta did not take is not recorded, which leaves it to be tried again.
 		$meta = array();
 		if ( 'murtadd_rebuttal' === $item['type'] ) {
 			$meta = array( '_murtadd_claim' => $f['claim'], '_murtadd_sources' => $f['sources'] );
 		} elseif ( 'murtadd_doubt' === $item['type'] ) {
 			$meta = array( '_murtadd_doubt_statement' => $f['statement'], '_murtadd_short_response' => $f['response'] );
 		}
+		// Read the post again now that the lock is held: the object passed in may be older than the lock.
+		$fresh = get_post( $post->ID );
+		if ( ! $fresh ) {
+			return false;
+		}
+		$post = $fresh;
+		// The plan was made before the lock. An automatic update goes ahead only when the item is still untouched now;
+		// the owner's own choice to take the bundled text ($recheck false) does not need that.
+		if ( $recheck ) {
+			$state = murtadd_sync_state( $item['type'], $post );
+			if ( 'update' !== murtadd_sync_decide( $item['fp'], $state['stored'], $state['recorded'], $state['ack'] ) ) {
+				return false;
+			}
+		}
+		// What the post holds now, so a write that fails half way can be put back. The stored text then still
+		// matches the fingerprint on record, and the next run sees the item as untouched and tries it again.
+		$before_meta = array();
+		foreach ( array_keys( $meta ) as $meta_key ) {
+			$before_meta[ $meta_key ] = metadata_exists( 'post', $post->ID, $meta_key ) ? get_post_meta( $post->ID, $meta_key, true ) : null;
+		}
+		$rollback = static function () use ( $post, $before_meta, $args, $meta ) {
+			// A field an editor changed since this write is theirs now, so only a field still holding what this
+			// write put there is put back.
+			$now = get_post( $post->ID );
+			if ( ! $now ) {
+				return;
+			}
+			$restore = array( 'ID' => $post->ID );
+			foreach ( array( 'post_title', 'post_content', 'post_excerpt' ) as $col ) {
+				// Only a field this write changed, and only while it still holds what this write stored.
+				if ( isset( $args[ $col ] ) && (string) $now->$col === wp_unslash( (string) $args[ $col ] ) ) {
+					$restore[ $col ] = (string) $post->$col;
+				}
+			}
+			if ( count( $restore ) > 1 ) {
+				wp_update_post( wp_slash( $restore ) );
+			}
+			foreach ( $before_meta as $meta_key => $old ) {
+				if ( get_post_meta( $post->ID, $meta_key, true ) != wp_unslash( $meta[ $meta_key ] ) ) { // phpcs:ignore Universal.Operators.StrictComparisons.LooseNotEqual -- loose on purpose, as in the read-back.
+					continue; // Not what this write stored: left as it is.
+				}
+				if ( null === $old ) {
+					delete_post_meta( $post->ID, $meta_key );
+				} else {
+					update_post_meta( $post->ID, $meta_key, wp_slash( $old ) );
+				}
+			}
+		};
+		$done = wp_update_post( $args );
+		if ( ! $done || is_wp_error( $done ) ) {
+			return false;
+		}
+		// update_post_meta() also returns false when the value is unchanged, so the result is checked by reading it back.
 		foreach ( $meta as $meta_key => $meta_value ) {
 			update_post_meta( $post->ID, $meta_key, $meta_value );
 			if ( get_post_meta( $post->ID, $meta_key, true ) != wp_unslash( $meta_value ) ) { // phpcs:ignore Universal.Operators.StrictComparisons.LooseNotEqual -- an array and its stored copy compare loosely; WordPress unslashes what it stores.
+				$rollback();
+				// A run that read the half-written state may already be recorded: clear it so the item is tried again.
+				delete_option( 'murtadd_sync_fp' );
 				return false;
 			}
 		}
@@ -457,6 +552,12 @@ function murtadd_sync_write( $post, $item ) {
 		return true;
 	} finally {
 		$GLOBALS['murtadd_seeding'] = $was;
+		murtadd_sync_bump_writes();
+		// Release the lock in one conditional statement, so only this request's own lock is removed.
+		global $wpdb;
+		$wpdb->query( $wpdb->prepare( "DELETE FROM {$wpdb->options} WHERE option_name = %s AND option_value = %s", 'murtadd_sync_lock', $lock_value ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+		wp_cache_delete( 'murtadd_sync_lock', 'options' );
+		wp_cache_delete( 'alloptions', 'options' );
 	}
 }
 
@@ -557,7 +658,19 @@ function murtadd_sync_maybe_run() {
 	if ( get_transient( 'murtadd_sync_retry' ) ) {
 		return;
 	}
-	$out = murtadd_sync_apply();
+	// A write under way in another request: its half-done state must not be read as the owner's text and recorded
+	// as a finished run, so this run waits for the next admin load. The write counter also covers a write that
+	// began and ended while this run was planning or applying.
+	if ( murtadd_sync_write_in_progress() ) {
+		return;
+	}
+	$writes_before = (int) murtadd_sync_fresh_option( 'murtadd_sync_writes' );
+	$own_before    = (int) ( $GLOBALS['murtadd_sync_own_writes'] ?? 0 );
+	$out           = murtadd_sync_apply();
+	$own_made      = (int) ( $GLOBALS['murtadd_sync_own_writes'] ?? 0 ) - $own_before;
+	if ( murtadd_sync_write_in_progress() || (int) murtadd_sync_fresh_option( 'murtadd_sync_writes' ) !== $writes_before + $own_made ) {
+		return; // Another request wrote, or is writing: this run is not recorded, and the next admin load does it again.
+	}
 	if ( 0 === (int) $out['failed'] ) {
 		update_option( 'murtadd_sync_fp', $fp, false );
 		delete_transient( 'murtadd_sync_retry' );
@@ -596,8 +709,8 @@ function murtadd_sync_handle_item() {
 	if ( $post ) {
 		$item = $bundle[ $key ] ?? null;
 		if ( 'take' === $choice && $item ) {
-			murtadd_sync_write( $post, $item );
-			murtadd_sync_log( $key, 'took the bundled text' );
+			// A write that failed, or that could not get the lock, is logged as it was and the item stays on Upkeep to try again.
+			murtadd_sync_log( $key, murtadd_sync_write( $post, $item, false ) ? 'took the bundled text' : 'could not take the bundled text, still on Upkeep to try again' );
 		} elseif ( 'take' === $choice ) {
 			wp_trash_post( $post->ID ); // Dropped or superseded: the bundled choice is the Trash, never a deletion.
 			murtadd_sync_log( $key, 'moved to the Trash by choice' );
