@@ -424,6 +424,18 @@ function murtadd_sync_log( $key, $action ) {
  * @return bool
  */
 function murtadd_sync_write( $post, $item ) {
+	// One write at a time, whichever path calls it. add_option() fails when the row exists, so taking the lock is atomic.
+	// A lock older than two minutes belongs to a run that died and is cleared. Not getting the lock counts as a failed
+	// item, which the normal retry picks up.
+	if ( ! add_option( 'murtadd_sync_lock', time(), '', 'no' ) ) {
+		if ( time() - (int) get_option( 'murtadd_sync_lock' ) < 2 * MINUTE_IN_SECONDS ) {
+			return false;
+		}
+		delete_option( 'murtadd_sync_lock' );
+		if ( ! add_option( 'murtadd_sync_lock', time(), '', 'no' ) ) {
+			return false;
+		}
+	}
 	$was                        = ! empty( $GLOBALS['murtadd_seeding'] );
 	$GLOBALS['murtadd_seeding'] = true;
 	try {
@@ -447,9 +459,23 @@ function murtadd_sync_write( $post, $item ) {
 		foreach ( array_keys( $meta ) as $meta_key ) {
 			$before_meta[ $meta_key ] = metadata_exists( 'post', $post->ID, $meta_key ) ? get_post_meta( $post->ID, $meta_key, true ) : null;
 		}
-		$rollback = static function () use ( $post, $before_meta ) {
+		$rollback = static function () use ( $post, $before_meta, $args, $meta ) {
+			// A field an editor changed since this write is theirs now, so only a field still holding what this
+			// write put there is put back.
+			$now = get_post( $post->ID );
+			if ( ! $now ) {
+				return;
+			}
+			foreach ( array( 'post_title', 'post_content', 'post_excerpt' ) as $col ) {
+				if ( isset( $args[ $col ] ) && (string) $now->$col !== wp_unslash( (string) $args[ $col ] ) ) {
+					return;
+				}
+			}
 			wp_update_post( wp_slash( array( 'ID' => $post->ID, 'post_title' => (string) $post->post_title, 'post_content' => (string) $post->post_content, 'post_excerpt' => (string) $post->post_excerpt ) ) );
 			foreach ( $before_meta as $meta_key => $old ) {
+				if ( get_post_meta( $post->ID, $meta_key, true ) != wp_unslash( $meta[ $meta_key ] ) ) { // phpcs:ignore Universal.Operators.StrictComparisons.LooseNotEqual -- loose on purpose, as in the read-back.
+					continue; // Not what this write stored: left as it is.
+				}
 				if ( null === $old ) {
 					delete_post_meta( $post->ID, $meta_key );
 				} else {
@@ -473,6 +499,7 @@ function murtadd_sync_write( $post, $item ) {
 		return true;
 	} finally {
 		$GLOBALS['murtadd_seeding'] = $was;
+		delete_option( 'murtadd_sync_lock' );
 	}
 }
 
@@ -573,14 +600,7 @@ function murtadd_sync_maybe_run() {
 	if ( get_transient( 'murtadd_sync_retry' ) ) {
 		return;
 	}
-	// One run at a time: a second admin request that arrives while a run is under way waits, so a rollback cannot
-	// interleave with another request's write. The lock expires on its own if a run dies.
-	if ( get_transient( 'murtadd_sync_lock' ) ) {
-		return;
-	}
-	set_transient( 'murtadd_sync_lock', '1', 2 * MINUTE_IN_SECONDS );
 	$out = murtadd_sync_apply();
-	delete_transient( 'murtadd_sync_lock' );
 	if ( 0 === (int) $out['failed'] ) {
 		update_option( 'murtadd_sync_fp', $fp, false );
 		delete_transient( 'murtadd_sync_retry' );

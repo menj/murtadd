@@ -5,7 +5,7 @@
 The content sync puts an item back when saving it fails half way. No feature removed, no setting renamed.
 
 ### Fixed
-- `murtadd_sync_write()` saves the post fields first and the meta after. When a meta field did not take, the fields were already new, the stored text no longer matched the fingerprint on record, and the next plan read the item as edited and listed it on Upkeep instead of retrying it (1.60.1 documented this as a limit). The function now takes a snapshot of the post fields and the meta before writing, and a failed read-back restores both. The item then matches its record, reads as untouched, and a later admin page load, at least 15 minutes after the failure, writes it again. A two-minute lock (`murtadd_sync_lock`) now keeps overlapping admin requests from running the sync together (CodeAnt, #55).
+- `murtadd_sync_write()` saves the post fields first and the meta after. When a meta field did not take, the fields were already new, the stored text no longer matched the fingerprint on record, and the next plan read the item as edited and listed it on Upkeep instead of retrying it (1.60.1 documented this as a limit). The function now takes a snapshot of the post fields and the meta before writing, and a failed read-back restores both. The item then matches its record, reads as untouched, and a later admin page load, at least 15 minutes after the failure, writes it again. `murtadd_sync_write()` now takes an atomic lock (`murtadd_sync_lock`) for each write on every path, and the rollback skips any field an editor changed in the meantime (CodeAnt, #55).
 - If the restore itself fails, the item stays as before: listed on Upkeep, never overwritten.
 
 ## 1.60.2 (2026-11-26)

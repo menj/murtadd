@@ -130,8 +130,10 @@ final class ContentSyncTest extends TestCase {
 	public function test_a_failed_write_is_not_recorded_as_a_finished_sync() {
 		$src = $this->read( 'inc/content-sync.php' );
 		$this->assertStringContainsString( "'failed' => 0", $src );
-		$this->assertStringContainsString( "set_transient( 'murtadd_sync_lock'", $src );
-		$this->assertMatchesRegularExpression( "/\\\$out = murtadd_sync_apply\\(\\);\\s+delete_transient\\( 'murtadd_sync_lock' \\);\\s+if \\( 0 === \\(int\\) \\\$out\\['failed'\\] \\) \\{\\s+update_option\\( 'murtadd_sync_fp'/", $src );
+		$this->assertStringContainsString( "add_option( 'murtadd_sync_lock'", $src );
+		$this->assertStringContainsString( "delete_option( 'murtadd_sync_lock' );", $src );
+		$this->assertMatchesRegularExpression( '/only a field still holding what this\s+\/\/ write put there/', $src );
+		$this->assertMatchesRegularExpression( "/\\\$out = murtadd_sync_apply\\(\\);\\s+if \\( 0 === \\(int\\) \\\$out\\['failed'\\] \\) \\{\\s+update_option\\( 'murtadd_sync_fp'/", $src );
 		$this->assertStringContainsString( "set_transient( 'murtadd_sync_retry', '1', 15 * MINUTE_IN_SECONDS )", $src );
 		$this->assertStringContainsString( 'get_post_meta( $post->ID, $meta_key, true ) != wp_unslash( $meta_value )', $src, 'A meta field that did not take is read back and fails the item.' );
 		$this->assertMatchesRegularExpression( "/\\\$rollback\\(\\);\\s+return false;/", $src, 'A failed meta write puts the post fields and meta back.' );
