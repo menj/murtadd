@@ -3,7 +3,7 @@ Contributors: murtadd.org
 Requires at least: 6.4
 Tested up to: 6.8
 Requires PHP: 8.1
-Stable tag: 1.61.0
+Stable tag: 1.61.1
 License: GNU General Public License v3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -118,6 +118,9 @@ Bundled resources:
 * The site icon, the pixel book and envelope images, the calligraphy in assets/images and screenshot.png were made for this theme and are GPL v3 or later with it.
 
 == Changelog ==
+= 1.61.1 =
+* A rebuttal that several doubts share keeps the doubt it already shows. A newly created doubt no longer takes its place.
+
 = 1.61.0 =
 * Five new doubts, each answering a question people raise on leaving: being told a dog makes you unclean, being taught rules written for slaves, being harassed in the crowd on pilgrimage, being threatened for asking questions in public, and being shamed at school for not covering. Each links to an existing rebuttal.
 
@@ -296,6 +299,9 @@ Bundled resources:
 See docs/changelog.md for earlier releases.
 
 == Upgrade Notice ==
+= 1.61.1 =
+Replace the theme files. Nothing else to do.
+
 = 1.61.0 =
 Five new doubts. Replace the theme files, then choose Appearance, Theme Options, Setup, Create anything missing. It adds the new doubts and leaves every post you have edited alone.
 

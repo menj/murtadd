@@ -1,5 +1,14 @@
 # Murtadd changelog
 
+## 1.61.1 (2026-12-06)
+
+A rebuttal keeps the doubt it already points to. No feature removed, no setting renamed, no seed text changed.
+
+### Fixed
+- Several doubts can share one rebuttal, but a rebuttal holds a single link back to a doubt, which feeds its "The short answer" card. The seeder used to overwrite that link each time it created a doubt, so the last doubt created took the card from the earlier ones. It now writes the link only when the rebuttal has none, so the first doubt keeps it. A doubt you pick yourself in the rebuttal editor is never overwritten.
+- The two new doubts that reuse an existing rebuttal, `threatened-for-asking-questions-online` and `harassed-on-pilgrimage`, no longer displace the doubts that were there first.
+- `tests/SeedTest.php` has a test for the shared rebuttal case.
+
 ## 1.61.0 (2026-12-05)
 
 Five new doubts. No feature removed, no setting renamed, no rebuttal changed.
