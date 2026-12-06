@@ -225,7 +225,9 @@ function murtadd_seed_doubt_posts_run() {
 			update_post_meta( $post_id, '_murtadd_related_rebuttal', (int) $rebuttal->ID );
 			// A rebuttal holds one reverse pointer. Several doubts can share it, so
 			// the first one keeps the card and a later doubt never takes it over.
-			if ( ! (int) get_post_meta( $rebuttal->ID, '_murtadd_related_doubt', true ) ) {
+			// Only a pointer that was never set counts as free: a saved 0 is an
+			// editor's deliberate "None" and stays.
+			if ( '' === get_post_meta( $rebuttal->ID, '_murtadd_related_doubt', true ) ) {
 				update_post_meta( $rebuttal->ID, '_murtadd_related_doubt', (int) $post_id );
 			}
 		}

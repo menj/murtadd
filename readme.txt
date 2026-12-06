@@ -300,7 +300,7 @@ See docs/changelog.md for earlier releases.
 
 == Upgrade Notice ==
 = 1.61.1 =
-Replace the theme files. Nothing else to do.
+Replace the theme files. If 1.61.0 was already installed and you ran Setup, a rebuttal shared by several doubts may show the newer doubt on its card. Open that rebuttal and pick the doubt you want in the related doubt box.
 
 = 1.61.0 =
 Five new doubts. Replace the theme files, then choose Appearance, Theme Options, Setup, Create anything missing. It adds the new doubts and leaves every post you have edited alone.
