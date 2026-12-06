@@ -40,6 +40,20 @@ final class SeedTest extends TestCase {
 		$this->assertEmpty( $GLOBALS['murtadd_posts']['murtadd_letter'] ?? array(), 'The seeder created letters.' );
 	}
 
+	/** Several doubts can share one rebuttal. The first keeps its reverse pointer. */
+	public function test_shared_rebuttal_keeps_its_first_doubt() {
+		murtadd_seed_content();
+
+		$first  = get_page_by_path( 'my-family-will-not-let-me-stop', OBJECT, 'murtadd_doubt' );
+		$later  = get_page_by_path( 'threatened-for-asking-questions-online', OBJECT, 'murtadd_doubt' );
+		$target = get_page_by_path( 'what-leaving-actually-costs', OBJECT, 'murtadd_rebuttal' );
+
+		$this->assertNotNull( $first );
+		$this->assertNotNull( $later );
+		$this->assertSame( (int) $first->ID, (int) get_post_meta( $target->ID, '_murtadd_related_doubt', true ), 'A later doubt took over the rebuttal card.' );
+		$this->assertSame( (int) $target->ID, (int) get_post_meta( $later->ID, '_murtadd_related_rebuttal', true ), 'The later doubt lost its own link.' );
+	}
+
 	/** A deleted seeded post must stay deleted across any number of re-runs. */
 	public function test_deleted_content_is_never_resurrected() {
 		murtadd_seed_content();
