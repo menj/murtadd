@@ -20,7 +20,7 @@ Nine new doubts. No feature removed, no setting renamed, no rebuttal changed.
 
 ### Notes for owners
 - An existing site does not gain the nine doubts by itself. The content sync only updates posts the theme already created, so choose Appearance, Theme Options, Setup, Create anything missing after the update. It adds only what is absent and never changes a post you edited.
-- The three new Emotional and Identity doubts get no contextual links, as for every doubt in those categories.
+- The four new Emotional and Identity doubts (two in each category) get no contextual links, as for every doubt in those categories.
 
 ## 1.61.1 (2026-12-06)
 
