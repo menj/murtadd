@@ -1,5 +1,24 @@
 # Murtadd changelog
 
+## 1.62.0 (2026-12-08)
+
+Six new doubts. No feature removed, no setting renamed, no rebuttal changed.
+
+### Added
+- Six doubts in `inc/data/seed/doubts.json`, bringing the total to 59. Each is written from questions people describe on leaving, with every identifying detail removed, and each links to a rebuttal that already exists.
+  - `why-does-god-need-to-be-worshipped` (intellectual), linked to `is-islamic-faith-irrational`. It answers from 51:56 to 51:58, 35:15 and 29:6, from the report that God gains nothing from worship (Muslim 2577), and from the report on the opening chapter as a conversation (Muslim 395).
+  - `told-my-father-suffers-in-his-grave-because-of-me` (emotional), linked to `honour-culture-and-the-sources`. It sets 6:164, 35:18 and 53:38 beside the reports on weeping for the dead and A'isha's answer (al-Bukhari 1286 to 1288).
+  - `hudud-and-the-reasons-i-was-given` (scriptural), linked to `apostasy-and-the-classical-law`. It gives the reasons the Qur'an itself states (5:38, 2:179) and the limits on proof and equal application (24:4, al-Bukhari 6824 and 3475).
+  - `am-i-a-murtadd-if-i-reject-hadith` (identity), linked to `the-slide-from-hadith-to-nothing`. It sets out the caution in the texts against calling a Muslim a disbeliever (al-Bukhari 6104, 4:94) and states the disagreement over hadith fairly.
+  - `polygamy-is-a-mans-right-and-it-hurt-us` (scriptural), linked to `polygamy-and-the-condition`. It reads 4:3 with 4:129 and gives the reports on the Prophet's own response and on a wife's conditions (al-Bukhari 3729 and 2721).
+  - `told-i-am-leading-others-astray` (identity), linked to `the-fragility-argument`. It answers from 2:256, 18:29, 10:99 and 88:21 to 88:22.
+- Every hadith number in the six answers was read on shamela.ws, and the Qur'an wording was checked against a printed translation.
+- `inc/data/seed/checksums.json` rewritten by `bin/seed-checksums.php`. The counts in the readme now read 59 doubts and 58 rebuttals.
+
+### Notes for owners
+- An existing site does not gain the six doubts by itself. The content sync only updates posts the theme already created, so choose Appearance, Theme Options, Setup, Create anything missing after the update. It adds only what is absent and never changes a post you edited.
+- The new Emotional doubt and the two new Identity doubts get no contextual links, as for every doubt in those categories.
+
 ## 1.61.1 (2026-12-06)
 
 A rebuttal keeps the doubt it already points to. No feature removed, no setting renamed, no seed text changed.
