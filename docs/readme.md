@@ -23,7 +23,7 @@ Three custom post types answer three different needs.
 
 A shared **Topic** taxonomy spans all three. A locked four-term **Doubt Category** taxonomy (intellectual, scriptural, emotional, identity) drives the homepage triage grid. A **School** taxonomy filters the fatwa index.
 
-The theme ships its own content: 59 Doubts and 58 Rebuttals, published on activation with their claims and sources, their topics and categories, and their cross-links already wired.
+The theme ships its own content: 62 Doubts and 58 Rebuttals, published on activation with their claims and sources, their topics and categories, and their cross-links already wired.
 
 Long-form **Guides** (`/guides/`, 12 of them) are a post type of their own. The **Journal** (`/journal/`) holds dated standard posts (8 ship), seeded from `inc/data/seed/journal.json` by `inc/seed-journal.php` with fixed dates: a past date is published and a future one is scheduled.
 

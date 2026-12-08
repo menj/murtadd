@@ -16,9 +16,9 @@ Never upload WordPress core to a live folder without `wp-config.php` in place. T
 
 ## 1.61.1 → 1.62.0
 
-Replace the theme files, then open Appearance, Theme Options, Setup and choose Create anything missing. The Setup tab should report six doubts missing before you do. Existing posts are left as they are.
+Replace the theme files, then open Appearance, Theme Options, Setup and choose Create anything missing. The Setup tab should report nine doubts missing before you do. Existing posts are left as they are.
 
-What changed for you: six new doubts appear in the list, the homepage grid and the doubt archive. Posts you edited stay as you left them.
+What changed for you: nine new doubts appear in the list, the homepage grid and the doubt archive. Posts you edited stay as you left them.
 
 ## 1.61.0 → 1.61.1
 

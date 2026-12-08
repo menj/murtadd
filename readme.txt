@@ -24,7 +24,7 @@ The parent supplies the block library styles. Every front-end view is a PHP temp
 * Contextual links from the first mention of a subject to the page that treats it, here or on another site, and a glossary of Arabic and Malay terms.
 * A contact form shortcode, [murtadd_contact], which mails messages and stores nothing.
 * Security switches, a private login address, a spam scan, maintenance mode, branded error pages and 410 answers for removed spam.
-* Starter content: the pages, 59 doubts, 58 rebuttals, 12 guides and 8 Journal posts, inserted once and never overwritten.
+* Starter content: the pages, 62 doubts, 58 rebuttals, 12 guides and 8 Journal posts, inserted once. A later content sync updates only the items you have not edited.
 
 == Installation ==
 Install Twenty Twenty-Five first and keep it installed. It is the parent theme and need not be active.
@@ -119,7 +119,7 @@ Bundled resources:
 
 == Changelog ==
 = 1.62.0 =
-* Six new doubts, each answering a question people raise on leaving: why God needs to be worshipped, being told a dead parent suffers because of a child's doubt, the reasons given for the hudud, whether rejecting hadith makes a person a murtadd, being told polygamy is a man's right, and being told that speaking honestly leads others astray. Each links to an existing rebuttal.
+* Nine new doubts, each answering a question people raise on leaving: why God needs to be worshipped, being told a dead parent suffers because of a child's doubt, the reasons given for the hudud, whether rejecting hadith makes a person a murtadd, being told polygamy is a man's right, being told that speaking honestly leads others astray, a pilgrimage that looked like religion for sale, being told abuse comes from how women dress, and being told not to ask about A'isha. Each links to an existing rebuttal.
 
 = 1.61.1 =
 * A rebuttal that several doubts share keeps the doubt it already shows. A newly created doubt no longer takes its place.
@@ -303,7 +303,7 @@ See docs/changelog.md for earlier releases.
 
 == Upgrade Notice ==
 = 1.62.0 =
-Six new doubts. Replace the theme files, then choose Appearance, Theme Options, Setup, Create anything missing. It adds the new doubts and leaves every post you have edited alone.
+Nine new doubts. Replace the theme files, then choose Appearance, Theme Options, Setup, Create anything missing. It adds the new doubts and leaves every post you have edited alone.
 
 = 1.61.1 =
 Replace the theme files. If 1.61.0 was already installed and you ran Setup, a rebuttal shared by several doubts may show the newer doubt on its card. Open that rebuttal and pick the doubt you want in the related doubt box.
