@@ -212,6 +212,21 @@ final class GuidesTest extends TestCase {
 		$this->assertStringContainsString( 'our sister site', get_page_by_path( 'is-islam-false', OBJECT, 'murtadd_guide' )->post_content );
 		$this->assertSame( array(), murtadd_update_guide_wording(), 'A second run changes nothing.' );
 
+		// A guide that already took the version 1 pairs and still shows the box.
+		delete_option( 'murtadd_guide_wording' );
+		$later = function ( $html ) use ( $wording ) {
+			foreach ( $wording['pairs'] as $pair ) {
+				if ( isset( $pair[2] ) && $pair[2] >= 2 ) {
+					$html = str_replace( $pair[1], $pair[0], $html );
+				}
+			}
+			return $html;
+		};
+		$GLOBALS['murtadd_posts']['murtadd_guide']['islamic-dilemma']->post_content = $later( murtadd_guide_content( $dilemma ) );
+		$this->assertStringContainsString( 'murtadd-crosslink-card', $GLOBALS['murtadd_posts']['murtadd_guide']['islamic-dilemma']->post_content );
+		$this->assertSame( array( 'islamic-dilemma' ), murtadd_update_guide_wording(), 'A second bump still reaches a guide that took the first pairs.' );
+		$this->assertSame( murtadd_guide_content( $dilemma ), get_page_by_path( 'islamic-dilemma', OBJECT, 'murtadd_guide' )->post_content );
+
 		// A guide seeded under another locale, with a translated Sources heading.
 		delete_option( 'murtadd_guide_wording' );
 		$GLOBALS['murtadd_posts']['murtadd_guide']['islamic-dilemma']->post_content = str_replace( '<h2>Sources</h2>', '<h2>Sumber</h2>', $old( murtadd_guide_content( $dilemma ) ) );

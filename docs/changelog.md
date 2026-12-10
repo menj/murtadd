@@ -7,6 +7,7 @@ One guide loses its box of outside links. No feature removed, no setting renamed
 ### Changed
 - `islamic-dilemma` in `inc/data/seed/guides.json` no longer ends with the "Further reading on the Islamic dilemma" box, which listed six outside sites and so presented them as one set. The guide text and its sources are unchanged.
 - `inc/data/seed/guide-wording.json` is at version 2 with one pair that carries the removal to guides seeded earlier. A guide whose stored text still matches the old shipped text takes the new text, through `wp_update_post()` with a revision. A guide you edited is left alone.
+- `murtadd_update_guide_wording()` (`inc/seed-guides.php`) now tries the match at each version that introduced a pair. A pair may carry its introducing version as a third element, and 1 is assumed when it is absent. A guide that already took the version 1 pairs and still shows the box is therefore updated, where reversing every pair would have hidden it from the match. Pinned in `tests/GuidesTest.php`. Reported by CodeAnt on #61.
 - `tests/GuidesTest.php` asserts the box is absent, in place of asserting its six links.
 - `inc/data/seed/checksums.json` rewritten by `bin/seed-checksums.php`.
 - The outbound cards on the front page and the per-rebuttal links are unchanged.
