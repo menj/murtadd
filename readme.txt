@@ -3,7 +3,7 @@ Contributors: murtadd.org
 Requires at least: 6.4
 Tested up to: 6.8
 Requires PHP: 8.4
-Stable tag: 1.63.1
+Stable tag: 1.63.2
 License: GNU General Public License v3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -118,6 +118,9 @@ Bundled resources:
 * The site icon, the pixel book and envelope images, the calligraphy in assets/images and screenshot.png were made for this theme and are GPL v3 or later with it.
 
 == Changelog ==
+= 1.63.2 =
+* The doubt on polygamy now names the school that gives effect to a marriage-contract clause against a second wife. It is the Hanbali school, and it lets the wife annul the marriage if the clause is broken.
+
 = 1.63.1 =
 * The Islamic dilemma guide no longer ends with a box of six outside links. The guide text is unchanged. A copy you edited keeps its text.
 
@@ -308,6 +311,9 @@ Bundled resources:
 See docs/changelog.md for earlier releases.
 
 == Upgrade Notice ==
+= 1.63.2 =
+Replace the theme files. The polygamy doubt is corrected on the next admin page load, unless you edited it.
+
 = 1.63.1 =
 Replace the theme files. The Islamic dilemma guide loses its box of outside links on the next admin page load, unless you edited that guide.
 
