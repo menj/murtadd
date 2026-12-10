@@ -1,5 +1,27 @@
 # Murtadd changelog
 
+## 1.63.3 (2026-12-10)
+
+Two blocks are centred like the rest. No feature removed, no setting renamed.
+
+### Fixed
+- `.murtadd-quiz-card` ("Not sure where to start?") and `.murtadd-struggling` (the support notice) set `margin: 24px 0`, which cancelled the auto side margins that `.murtadd-main > *` gives every block. On a wide screen they sat at the left edge while the category cards beside them were centred. They now use `margin: 24px auto` and `24px auto 56px`. `assets/css/main.css` and `main.min.css` are both updated.
+
+## 1.63.2 (2026-12-10)
+
+One sentence in one doubt is corrected. No feature removed, no setting renamed.
+
+### Fixed
+- `polygamy-is-a-mans-right-and-it-hurt-us` (`inc/data/seed/doubts.json`) said that "some schools, the Hanbali among them" give effect to a marriage-contract clause that rules out a second wife. The sources name the Hanbali school alone. The doubt now says that the Hanbali school gives effect to the clause and lets the wife annul the marriage if he breaks it, and that the Hanafis and Malikis do not treat the clause itself as binding.
+- Checked on shamela.ws: Ibn Qasim, *Hashiyat al-Rawd al-Murbi'*, vol. 6, p. 314 (the Zad al-Mustaqni' text: the clause is valid, and she may annul if he breaks it); al-Uthaymin's commentary on Zad, p. 465; al-Shashi, *Hilyat al-'Ulama'*, vol. 6, p. 449 (Ahmad holds the conditions valid, Abu Hanifa and Malik hold them void, and the marriage stands). The hadith is al-Bukhari 2721, read earlier.
+- `inc/data/seed/checksums.json` rewritten by `bin/seed-checksums.php`.
+
+### Changed
+- Documentation brought up to date for the PHP 8.4 minimum: the Installation section of `readme.txt`, the CI line in `docs/readme.md` and a "PHP minimum" fact in `docs/ssot.md`.
+
+### Notes for owners
+- The content sync updates the doubt on the next admin page load, unless you edited it. No Setup step is needed.
+
 ## 1.63.1 (2026-12-10)
 
 One guide loses its box of outside links. No feature removed, no setting renamed.

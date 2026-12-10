@@ -310,7 +310,7 @@ h1, h2, h3 { font-family: var(--murtadd-font-serif); line-height: 1.25; }
 .murtadd-quiz-card {
 	border: 1px solid var(--murtadd-border); border-radius: 14px;
 	background: var(--murtadd-accent-tint);
-	padding: 18px 20px; margin: 24px 0;
+	padding: 18px 20px; margin: 24px auto;
 	display: flex; flex-direction: column; align-items: flex-start; gap: 8px;
 }
 .murtadd-quiz-card__title { margin: 0; font: 600 19px var(--murtadd-font-serif); color: var(--murtadd-accent); }
@@ -376,7 +376,7 @@ h1, h2, h3 { font-family: var(--murtadd-font-serif); line-height: 1.25; }
 /* ---------- Support notice ---------- */
 .murtadd-struggling {
 	background: var(--murtadd-accent-tint); border-radius: 12px;
-	padding: 16px 20px; margin: 24px 0 56px;
+	padding: 16px 20px; margin: 24px auto 56px;
 	display: flex; flex-direction: column; gap: 4px;
 }
 .murtadd-struggling-label { font: 700 11px var(--murtadd-font-sans); letter-spacing: 0.08em; color: var(--murtadd-accent); }
