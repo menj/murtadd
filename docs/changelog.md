@@ -1,5 +1,12 @@
 # Murtadd changelog
 
+## 1.63.3 (2026-12-10)
+
+Two blocks are centred like the rest. No feature removed, no setting renamed.
+
+### Fixed
+- `.murtadd-quiz-card` ("Not sure where to start?") and `.murtadd-struggling` (the support notice) set `margin: 24px 0`, which cancelled the auto side margins that `.murtadd-main > *` gives every block. On a wide screen they sat at the left edge while the category cards beside them were centred. They now use `margin: 24px auto` and `24px auto 56px`. `assets/css/main.css` and `main.min.css` are both updated.
+
 ## 1.63.2 (2026-12-10)
 
 One sentence in one doubt is corrected. No feature removed, no setting renamed.

@@ -14,6 +14,10 @@ An upload straight into the live folder is riskier. While one of the files in `i
 
 Never upload WordPress core to a live folder without `wp-config.php` in place. The installer answers anyone in that state.
 
+## 1.63.2 → 1.63.3
+
+Replace the theme files and clear any page cache, since the fix is in the stylesheet. Nothing else to do.
+
 ## 1.63.1 → 1.63.2
 
 Replace the theme files. Nothing else to do. The next admin page load corrects one sentence in the polygamy doubt, unless you edited that doubt by hand.

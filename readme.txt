@@ -3,7 +3,7 @@ Contributors: murtadd.org
 Requires at least: 6.4
 Tested up to: 6.8
 Requires PHP: 8.4
-Stable tag: 1.63.2
+Stable tag: 1.63.3
 License: GNU General Public License v3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -120,6 +120,9 @@ Bundled resources:
 * The site icon, the pixel book and envelope images, the calligraphy in assets/images and screenshot.png were made for this theme and are GPL v3 or later with it.
 
 == Changelog ==
+= 1.63.3 =
+* On the home page, the "Not sure where to start?" card sat at the left edge while everything else was centred. It now lines up with the rest. The support notice had the same fault and is fixed too.
+
 = 1.63.2 =
 * The doubt on polygamy now names the school that gives effect to a marriage-contract clause against a second wife. It is the Hanbali school, and it lets the wife annul the marriage if the clause is broken.
 
@@ -313,6 +316,9 @@ Bundled resources:
 See docs/changelog.md for earlier releases.
 
 == Upgrade Notice ==
+= 1.63.3 =
+Replace the theme files and clear any page cache. The quiz card and the support notice are centred like the other blocks.
+
 = 1.63.2 =
 Replace the theme files. The polygamy doubt is corrected on the next admin page load, unless you edited it.
 
