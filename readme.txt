@@ -2,8 +2,8 @@
 Contributors: murtadd.org
 Requires at least: 6.4
 Tested up to: 6.8
-Requires PHP: 8.1
-Stable tag: 1.62.0
+Requires PHP: 8.4
+Stable tag: 1.63.0
 License: GNU General Public License v3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -118,6 +118,9 @@ Bundled resources:
 * The site icon, the pixel book and envelope images, the calligraphy in assets/images and screenshot.png were made for this theme and are GPL v3 or later with it.
 
 == Changelog ==
+= 1.63.0 =
+* The theme now needs PHP 8.4 or newer. WordPress refuses to install or update it on an older version. Ask your host to switch the site to PHP 8.4 first.
+
 = 1.62.0 =
 * Nine new doubts, each answering a question people raise on leaving: why God needs to be worshipped, being told a dead parent suffers because of a child's doubt, the reasons given for the hudud, whether rejecting hadith makes a person a murtadd, being told polygamy is a man's right, being told that speaking honestly leads others astray, a pilgrimage that looked like religion for sale, being told abuse comes from how women dress, and being told not to ask about A'isha. Each links to an existing rebuttal.
 
@@ -302,6 +305,9 @@ Bundled resources:
 See docs/changelog.md for earlier releases.
 
 == Upgrade Notice ==
+= 1.63.0 =
+The theme needs PHP 8.4 or newer. Check Tools, Site Health, Info, Server for your PHP version, and ask your host to switch to 8.4 before you update.
+
 = 1.62.0 =
 Nine new doubts. Replace the theme files, then choose Appearance, Theme Options, Setup, Create anything missing. It adds the new doubts and leaves every post you have edited alone.
 

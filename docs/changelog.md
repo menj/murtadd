@@ -1,5 +1,18 @@
 # Murtadd changelog
 
+## 1.63.0 (2026-12-10)
+
+The minimum PHP version is now 8.4. No feature removed, no setting renamed, no content changed.
+
+### Changed
+- `Requires PHP` in `style.css` and `readme.txt` reads 8.4. WordPress refuses to install or update the theme on an older PHP, and shows the reason on the Themes screen.
+- `composer.json` requires `php >=8.4` and PHPUnit `^11.5 || ^12`, the lines that support it.
+- The Checks workflow runs the syntax check and the PHPUnit suite on PHP 8.4 and 8.5, in place of 8.1 and 8.3.
+- The code needed no change to run on 8.4: a scan found no implicitly nullable parameter types, the pattern 8.4 deprecates, and no version checks that guarded an older PHP.
+
+### Notes for owners
+- Check the PHP version your host runs before you update (Tools, Site Health, Info, Server). Ask the host to switch the site to 8.4 first.
+
 ## 1.62.0 (2026-12-08)
 
 Nine new doubts. No feature removed, no setting renamed, no rebuttal changed.

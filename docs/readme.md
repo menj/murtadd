@@ -7,11 +7,11 @@ A classic-template child theme of Twenty Twenty-Five for **murtadd.org**.
 | Theme slug | `murtadd` |
 | Text domain | `murtadd` |
 | Parent | `twentytwentyfive` |
-| Version | 1.62.0 |
+| Version | 1.63.0 |
 | Author | Langgam Fikir Enterprise |
 | Licence | GNU General Public License v3 or later; the full text is in `LICENSE` |
 | Requires WP | 6.4+ |
-| Requires PHP | 8.1+ |
+| Requires PHP | 8.4+ |
 | Web server | Apache gets its rules written by the theme; Nginx needs the rules under Security below |
 | Multisite | Works, with one limit: the `.htaccess` blocks are shared by the network, and any site's theme switch takes them out while other sites may still run Murtadd (see the roadmap). The error pages stay |
 
