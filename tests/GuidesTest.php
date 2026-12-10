@@ -61,7 +61,7 @@ final class GuidesTest extends TestCase {
 		}
 	}
 
-	/** The sister sites link to this exact address. */
+	/** Other sites link to this exact address. */
 	public function test_islamic_dilemma_route_and_seo() {
 		$g = $this->guide( 'islamic-dilemma' );
 		$this->assertStringContainsStringIgnoringCase( 'Islamic dilemma', $g['title'] );
@@ -75,16 +75,10 @@ final class GuidesTest extends TestCase {
 		$this->assertMatchesRegularExpression( '/islamic dilemma/i', implode( ' ', array_slice( $words, 0, 100 ) ), 'Keyword not in the first 100 words.' );
 		$this->assertGreaterThanOrEqual( 2, preg_match_all( '/<h2>[^<]*Islamic dilemma[^<]*<\/h2>/i', $g['body'] ) );
 
-		foreach ( array(
-			'https://abrahamic-religions.com/islamic-dilemma/',
-			'https://injil.help/the-islamic-dilemma/',
-			'https://compelling-evidence.com/articles/islamic-dilemma-quran-and-bible/',
-			'https://bestofislam.org/islamic-dilemma/',
-			'https://apostleofdoom.org/islamic-dilemma/',
-			'https://lailatulqadar.guide/islamic-dilemma/',
-		) as $url ) {
-			$this->assertStringContainsString( 'href="' . $url . '"', $g['body'], "Network link {$url} missing." );
-		}
+		// The guide ends with no box of outside links. A single sentence may still
+		// link to a page that bears on the argument.
+		$this->assertStringNotContainsString( 'murtadd-crosslink-card', $g['body'], 'The guide ends with a box of outside links.' );
+		$this->assertStringNotContainsString( 'Further reading on the Islamic dilemma', $g['body'] );
 		$this->assertStringNotContainsString( 'murtadd.org/guides/islamic-dilemma', $g['body'], 'The guide links to itself.' );
 	}
 
