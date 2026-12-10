@@ -14,6 +14,12 @@ An upload straight into the live folder is riskier. While one of the files in `i
 
 Never upload WordPress core to a live folder without `wp-config.php` in place. The installer answers anyone in that state.
 
+## 1.62.0 → 1.63.0
+
+Switch the site to PHP 8.4 or newer at your host, then replace the theme files. WordPress refuses to install or update the theme on an older version, so the update stops with a message if the switch is missed. Nothing else to do.
+
+What changed for you: the stated minimum is now PHP 8.4. Nothing on the site looks different.
+
 ## 1.61.1 → 1.62.0
 
 Replace the theme files, then open Appearance, Theme Options, Setup and choose Create anything missing. The Setup tab should report nine doubts missing before you do. Existing posts are left as they are.
