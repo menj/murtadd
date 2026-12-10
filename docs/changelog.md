@@ -9,6 +9,9 @@ One sentence in one doubt is corrected. No feature removed, no setting renamed.
 - Checked on shamela.ws: Ibn Qasim, *Hashiyat al-Rawd al-Murbi'*, vol. 6, p. 314 (the Zad al-Mustaqni' text: the clause is valid, and she may annul if he breaks it); al-Uthaymin's commentary on Zad, p. 465; al-Shashi, *Hilyat al-'Ulama'*, vol. 6, p. 449 (Ahmad holds the conditions valid, Abu Hanifa and Malik hold them void, and the marriage stands). The hadith is al-Bukhari 2721, read earlier.
 - `inc/data/seed/checksums.json` rewritten by `bin/seed-checksums.php`.
 
+### Changed
+- Documentation brought up to date for the PHP 8.4 minimum: the Installation section of `readme.txt`, the CI line in `docs/readme.md` and a "PHP minimum" fact in `docs/ssot.md`.
+
 ### Notes for owners
 - The content sync updates the doubt on the next admin page load, unless you edited it. No Setup step is needed.
 

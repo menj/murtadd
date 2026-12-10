@@ -29,6 +29,8 @@ The parent supplies the block library styles. Every front-end view is a PHP temp
 == Installation ==
 Install Twenty Twenty-Five first and keep it installed. It is the parent theme and need not be active.
 
+The theme needs PHP 8.4 or newer. WordPress refuses to install or update it on an older version, so ask your host to switch the site first. Tools, Site Health, Info, Server shows the version in use.
+
 With the WordPress uploader: go to Appearance, Themes, Add New, Upload Theme, choose the murtadd zip, install it and activate it.
 
 With FTP:

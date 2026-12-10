@@ -112,7 +112,7 @@ php bin/build-error-pages.php --check  # fails when a page is stale
 AXE_CORE=/path/to/axe.min.js BASE=http://127.0.0.1:8820 node bin/axe-audit.js 1280 /  # WCAG 2.2 AA scan; exits 1 on a serious or critical rule (needs Playwright; see the header of the file)
 ```
 
-GitHub Actions runs `composer lint` and `composer test`. A release zip comes from `git archive`, which leaves out `.github`, `.claude`, `tests`, `config`, Composer's and PHPUnit's files and the git files (`.gitattributes`). `vendor/parsedown` ships, since the Docs tab loads it.
+GitHub Actions runs `composer lint` and `composer test` on PHP 8.4 and 8.5; 8.4 is the minimum, and `composer.json` requires `php >=8.4` with PHPUnit `^11.5 || ^12`. A release zip comes from `git archive`, which leaves out `.github`, `.claude`, `tests`, `config`, Composer's and PHPUnit's files and the git files (`.gitattributes`). `vendor/parsedown` ships, since the Docs tab loads it.
 
 ```bash
 git archive --format=zip --prefix=murtadd/ -o murtadd-$(sed -n 's/^Version:[[:space:]]*//p' style.css).zip HEAD

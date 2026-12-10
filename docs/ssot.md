@@ -12,6 +12,8 @@ All Markdown lives in `docs/`, lowercase: `readme.md`, `changelog.md`, `upgradin
 
 **Licence.** The theme is licensed under the GNU General Public License, version 3 or later (owner decision, 2026-11-05). `LICENSE` holds the full, unmodified text; `style.css` and `readme.txt` name it; the fonts keep their own licences, listed in `license.txt`.
 
+**PHP minimum.** 8.4 (owner decision, 2026-12-10: "make sure that code is updated to minimum PHP 8.4"). It is stated in `style.css` and `readme.txt` (`Requires PHP`), `composer.json` (`php >=8.4`), the Checks workflow matrix (8.4 and 8.5) and `docs/readme.md`. Raise all five together.
+
 Six files state the version: `style.css`, `functions.php`, `readme.txt`, `docs/readme.md`, `docs/ssot.md`, and the top entry of `docs/changelog.md`. Bump them with an assertion, never a bare string replace. A replace that matches nothing fails silently, which is how this file sat at 1.10.0 for six releases while claiming to be the single source of truth.
 
 ## Architectural rules (binding)
