@@ -156,12 +156,16 @@ add_action( 'admin_init', 'murtadd_maybe_seed_guides' );
 /**
  * Carry changed sentences into guides seeded before the change.
  *
- * inc/data/seed/guide-wording.json lists [old, new] sentence pairs. A guide
- * whose stored content matches the shipped content with every new sentence
- * put back to the old one is unedited: it takes the shipped content, through
- * wp_update_post(), which keeps a revision. A guide that differs in any other
- * way has been edited and is left alone. The file's version is stored in
- * murtadd_guide_wording once every write has landed.
+ * inc/data/seed/guide-wording.json lists [old, new] sentence pairs. A pair may
+ * carry a third element, the file version that introduced it (1 when absent).
+ * A guide whose stored content matches the shipped content with the new
+ * sentences put back to the old ones is unedited: it takes the shipped
+ * content, through wp_update_post(), which keeps a revision. The match is
+ * tried at each introducing version: a guide that already took the pairs of
+ * an earlier version has the later pairs put back alone, so a second bump
+ * does not hide it. A guide that differs in any other way has been edited
+ * and is left alone. The file's version is stored in murtadd_guide_wording
+ * once every write has landed.
  *
  * @return string[] Slugs updated on this run.
  */
@@ -185,6 +189,17 @@ function murtadd_update_guide_wording() {
 	$plain  = static function ( $html ) {
 		return murtadd_normalise_markup( (string) preg_replace( '#<h2>[^<]*</h2>(\s*<ol class="murtadd-guide-sources">)#', '<h2></h2>$1', (string) $html ) );
 	};
+	// Each pair's introducing version. The levels are tried oldest first: at a
+	// level, only the pairs introduced at that version or later are put back.
+	$levels = array();
+	foreach ( $pairs as $i => $pair ) {
+		if ( is_array( $pair ) && count( $pair ) >= 2 && is_string( $pair[0] ) && is_string( $pair[1] ) && '' !== $pair[1] ) {
+			$pairs[ $i ]['since'] = isset( $pair[2] ) ? max( 1, (int) $pair[2] ) : 1;
+			$levels[]             = $pairs[ $i ]['since'];
+		}
+	}
+	$levels = array_values( array_unique( $levels ) );
+	sort( $levels );
 	$failed = false;
 	foreach ( $guides as $g ) {
 		$post = get_page_by_path( $g['slug'], OBJECT, 'murtadd_guide' );
@@ -192,17 +207,22 @@ function murtadd_update_guide_wording() {
 			continue;
 		}
 		$shipped = murtadd_guide_content( $g );
-		$before  = $shipped;
-		foreach ( $pairs as $pair ) {
-			if ( is_array( $pair ) && 2 === count( $pair ) && is_string( $pair[0] ) && is_string( $pair[1] ) && '' !== $pair[1] ) {
-				$before = str_replace( $pair[1], $pair[0], $before );
+		$stored  = $plain( $post->post_content );
+		$matched = false;
+		foreach ( $levels as $level ) {
+			$before = $shipped;
+			foreach ( $pairs as $pair ) {
+				if ( isset( $pair['since'] ) && $pair['since'] >= $level ) {
+					$before = str_replace( $pair[1], $pair[0], $before );
+				}
+			}
+			if ( $before !== $shipped && $plain( $before ) === $stored ) {
+				$matched = true;
+				break;
 			}
 		}
-		if ( $before === $shipped ) {
-			continue; // No changed sentence in this guide.
-		}
-		if ( $plain( $before ) !== $plain( $post->post_content ) ) {
-			continue; // Already current, or edited. Leave it alone.
+		if ( ! $matched ) {
+			continue; // No changed sentence here, already current, or edited. Leave it alone.
 		}
 		$written = wp_update_post(
 			array(

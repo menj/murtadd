@@ -61,7 +61,7 @@ final class GuidesTest extends TestCase {
 		}
 	}
 
-	/** The sister sites link to this exact address. */
+	/** Other sites link to this exact address. */
 	public function test_islamic_dilemma_route_and_seo() {
 		$g = $this->guide( 'islamic-dilemma' );
 		$this->assertStringContainsStringIgnoringCase( 'Islamic dilemma', $g['title'] );
@@ -75,16 +75,10 @@ final class GuidesTest extends TestCase {
 		$this->assertMatchesRegularExpression( '/islamic dilemma/i', implode( ' ', array_slice( $words, 0, 100 ) ), 'Keyword not in the first 100 words.' );
 		$this->assertGreaterThanOrEqual( 2, preg_match_all( '/<h2>[^<]*Islamic dilemma[^<]*<\/h2>/i', $g['body'] ) );
 
-		foreach ( array(
-			'https://abrahamic-religions.com/islamic-dilemma/',
-			'https://injil.help/the-islamic-dilemma/',
-			'https://compelling-evidence.com/articles/islamic-dilemma-quran-and-bible/',
-			'https://bestofislam.org/islamic-dilemma/',
-			'https://apostleofdoom.org/islamic-dilemma/',
-			'https://lailatulqadar.guide/islamic-dilemma/',
-		) as $url ) {
-			$this->assertStringContainsString( 'href="' . $url . '"', $g['body'], "Network link {$url} missing." );
-		}
+		// The guide ends with no box of outside links. A single sentence may still
+		// link to a page that bears on the argument.
+		$this->assertStringNotContainsString( 'murtadd-crosslink-card', $g['body'], 'The guide ends with a box of outside links.' );
+		$this->assertStringNotContainsString( 'Further reading on the Islamic dilemma', $g['body'] );
 		$this->assertStringNotContainsString( 'murtadd.org/guides/islamic-dilemma', $g['body'], 'The guide links to itself.' );
 	}
 
@@ -217,6 +211,21 @@ final class GuidesTest extends TestCase {
 		$this->assertSame( murtadd_guide_content( $dilemma ), get_page_by_path( 'islamic-dilemma', OBJECT, 'murtadd_guide' )->post_content );
 		$this->assertStringContainsString( 'our sister site', get_page_by_path( 'is-islam-false', OBJECT, 'murtadd_guide' )->post_content );
 		$this->assertSame( array(), murtadd_update_guide_wording(), 'A second run changes nothing.' );
+
+		// A guide that already took the version 1 pairs and still shows the box.
+		delete_option( 'murtadd_guide_wording' );
+		$later = function ( $html ) use ( $wording ) {
+			foreach ( $wording['pairs'] as $pair ) {
+				if ( isset( $pair[2] ) && $pair[2] >= 2 ) {
+					$html = str_replace( $pair[1], $pair[0], $html );
+				}
+			}
+			return $html;
+		};
+		$GLOBALS['murtadd_posts']['murtadd_guide']['islamic-dilemma']->post_content = $later( murtadd_guide_content( $dilemma ) );
+		$this->assertStringContainsString( 'murtadd-crosslink-card', $GLOBALS['murtadd_posts']['murtadd_guide']['islamic-dilemma']->post_content );
+		$this->assertSame( array( 'islamic-dilemma' ), murtadd_update_guide_wording(), 'A second bump still reaches a guide that took the first pairs.' );
+		$this->assertSame( murtadd_guide_content( $dilemma ), get_page_by_path( 'islamic-dilemma', OBJECT, 'murtadd_guide' )->post_content );
 
 		// A guide seeded under another locale, with a translated Sources heading.
 		delete_option( 'murtadd_guide_wording' );

@@ -1,6 +1,6 @@
 {
-	"version": 1,
-	"note": "Sentences changed in shipped guides after they were seeded. Each pair is [old, new], as it appears in inc/data/seed/guides.json. A guide whose stored content still matches the shipped text with every new sentence put back to the old one is unedited, and takes the new text; any other guide is left alone. Read by murtadd_update_guide_wording() in inc/seed-guides.php.",
+	"version": 2,
+	"note": "Sentences changed in shipped guides after they were seeded. Each pair is [old, new], as it appears in inc/data/seed/guides.json, with the file version that introduced it as an optional third element (1 when absent). A guide whose stored content still matches the shipped text with every new sentence put back to the old one is unedited, and takes the new text; any other guide is left alone. Read by murtadd_update_guide_wording() in inc/seed-guides.php.",
 	"pairs": [
 		[
 			"The sister site apostleofdoom.org takes up that assumption in detail, in <a href=\"https://apostleofdoom.org/islamic-dilemma/\">its piece on Paul and the Islamic dilemma</a>.",
@@ -13,6 +13,11 @@
 		[
 			"is made at length on our sister site. Read <a href=\"https://compelling-evidence.com/articles/is-islam-false/\">Is Islam false? The evidence, on Compelling Evidence</a>.",
 			"is made at length in <a href=\"https://compelling-evidence.com/articles/is-islam-false/\">Is Islam false? The evidence</a>, on Compelling Evidence."
+		],
+		[
+			"What you do next, reading, asking, waiting, is up to you.</p>\n\n<aside class=\"murtadd-crosslink-card\">\n<p><strong>Further reading on the Islamic dilemma</strong></p>\n<ul>\n<li><a href=\"https://abrahamic-religions.com/islamic-dilemma/\">Abrahamic Religions</a>: the Islamic dilemma in the setting of all three Abrahamic scriptures.</li>\n<li><a href=\"https://injil.help/the-islamic-dilemma/\">Injil.help</a>: the pillar page on what the Injil is, and why it matters to the argument.</li>\n<li><a href=\"https://compelling-evidence.com/articles/islamic-dilemma-quran-and-bible/\">Compelling Evidence</a>: the textual case on the Qur'an and the Bible, at length.</li>\n<li><a href=\"https://bestofislam.org/islamic-dilemma/\">Best of Islam</a>: a clear Muslim answer for general readers.</li>\n<li><a href=\"https://apostleofdoom.org/islamic-dilemma/\">Apostle of Doom</a>: which Injil the Qur'an affirms, and Paul's place in the New Testament canon.</li>\n<li><a href=\"https://lailatulqadar.guide/islamic-dilemma/\">Lailatul Qadar</a>: the Qur'an sent down \"confirming what came before it\", and what muhaymin means.</li>\n</ul>\n</aside>",
+			"What you do next, reading, asking, waiting, is up to you.</p>",
+			2
 		]
 	]
 }

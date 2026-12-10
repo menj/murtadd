@@ -14,6 +14,12 @@ An upload straight into the live folder is riskier. While one of the files in `i
 
 Never upload WordPress core to a live folder without `wp-config.php` in place. The installer answers anyone in that state.
 
+## 1.63.0 → 1.63.1
+
+Replace the theme files. Nothing else to do. The next admin page load removes the box of outside links from the Islamic dilemma guide, unless you edited that guide by hand. An edited guide keeps its text, and you can delete the box in the editor.
+
+What changed for you: one guide ends without a list of outside links.
+
 ## 1.62.0 → 1.63.0
 
 Switch the site to PHP 8.4 or newer at your host, then replace the theme files. WordPress refuses to install or update the theme on an older version, so the update stops with a message if the switch is missed. Nothing else to do.
