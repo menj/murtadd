@@ -429,6 +429,7 @@ function wp_kses_post( $html ) {
 }
 
 require_once __DIR__ . '/../inc/template-tags.php';
+require_once __DIR__ . '/../inc/media.php';
 require_once __DIR__ . '/../inc/contextual-links.php';
 require_once __DIR__ . '/../inc/quran-text.php';
 
@@ -702,3 +703,19 @@ if ( ! function_exists( 'wp_normalize_path' ) ) {
 	}
 } )();
 require_once __DIR__ . '/../inc/dev-files.php';
+
+if ( ! function_exists( 'wp_parse_args' ) ) {
+	function wp_parse_args( $args, $defaults = array() ) {
+		return array_merge( $defaults, (array) $args );
+	}
+}
+if ( ! function_exists( 'sanitize_file_name' ) ) {
+	function sanitize_file_name( $s ) {
+		return preg_replace( '/[^A-Za-z0-9._-]/', '', (string) $s );
+	}
+}
+if ( ! function_exists( 'sanitize_html_class' ) ) {
+	function sanitize_html_class( $s ) {
+		return preg_replace( '/[^A-Za-z0-9_-]/', '', (string) $s );
+	}
+}

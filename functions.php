@@ -7,7 +7,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'MURTADD_VERSION', '1.63.3' );
+define( 'MURTADD_VERSION', '1.64.0' );
 
 /**
  * Asset suffix. Sources are served when SCRIPT_DEBUG is on, minified otherwise.
@@ -28,7 +28,7 @@ function murtadd_theme_files() {
 		'site-icon', 'activation', 'schema', 'schema-graph', 'rank-math', 'seo-title', 'seed-content',
 		'seed-guides', 'seed-journal', 'slug-renames', 'content-sync', 'search', 'search-permalinks', 'unlist', 'reading-progress',
 		'meta-tags', 'feeds', 'analytics', 'share', 'social-card', 'dashboard', 'relations', 'contextual-links',
-		'glossary', 'lanah', 'contact', 'quran-text', 'article', 'template-tags',
+		'glossary', 'lanah', 'contact', 'quran-text', 'article', 'template-tags', 'media',
 	);
 }
 
@@ -177,6 +177,9 @@ function murtadd_enqueue_assets() {
 	wp_enqueue_style( 'murtadd-tokens', get_stylesheet_directory_uri() . '/assets/css/tokens' . MURTADD_ASSET_SUFFIX . '.css', array(), MURTADD_VERSION );
 	wp_enqueue_style( 'murtadd-logo', get_stylesheet_directory_uri() . '/assets/css/logo' . MURTADD_ASSET_SUFFIX . '.css', array( 'murtadd-tokens' ), MURTADD_VERSION );
 	wp_enqueue_style( 'murtadd-main', get_stylesheet_directory_uri() . '/assets/css/main' . MURTADD_ASSET_SUFFIX . '.css', array( 'murtadd-tokens', 'murtadd-logo' ), MURTADD_VERSION );
+	if ( murtadd_photos_enabled() ) {
+		wp_enqueue_style( 'murtadd-photos', get_stylesheet_directory_uri() . '/assets/css/photos' . MURTADD_ASSET_SUFFIX . '.css', array( 'murtadd-main' ), MURTADD_VERSION );
+	}
 	wp_enqueue_style( 'murtadd-social', get_stylesheet_directory_uri() . '/assets/css/social' . MURTADD_ASSET_SUFFIX . '.css', array( 'murtadd-main' ), MURTADD_VERSION );
 
 	/*
@@ -273,6 +276,9 @@ function murtadd_enqueue_assets() {
 	if ( is_post_type_archive( 'murtadd_fatwa' ) ) {
 		wp_enqueue_script( 'murtadd-fatwa-filters', get_stylesheet_directory_uri() . '/assets/js/fatwa-filters' . MURTADD_ASSET_SUFFIX . '.js', array(), MURTADD_VERSION, true );
 	}
+
+	// Small uppercase labels in Bebas Neue. Enqueued last so it wins over the rules it restyles.
+	wp_enqueue_style( 'murtadd-labels', get_stylesheet_directory_uri() . '/assets/css/labels' . MURTADD_ASSET_SUFFIX . '.css', array( 'murtadd-main' ), MURTADD_VERSION );
 
 	// Colour overrides from the Colours settings tab — never inline <style> blocks in templates.
 	$colours = get_option( 'murtadd_colours', array() );

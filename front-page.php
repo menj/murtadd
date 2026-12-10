@@ -18,6 +18,13 @@ get_header();
 	<p><?php esc_html_e( 'Honest, sourced answers to the questions that shake faith. Each doubt is stated fairly and answered without dismissal, with the scholarship behind the answer linked.', 'murtadd' ); ?></p>
 </section>
 
+<?php
+$murtadd_hero_photo = murtadd_photo( 'home-hero', array( 'loading' => 'eager', 'sizes' => '(max-width: 760px) 100vw, 1000px' ) );
+if ( '' !== $murtadd_hero_photo ) :
+	?>
+	<figure class="murtadd-hero-photo"><?php echo $murtadd_hero_photo; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in murtadd_photo(). ?></figure>
+<?php endif; ?>
+
 <section class="murtadd-category-grid-wrap">
 	<div class="murtadd-section-head">
 		<h2 class="murtadd-kicker"><?php esc_html_e( 'Where does your doubt start?', 'murtadd' ); ?></h2>
@@ -58,7 +65,10 @@ if ( $murtadd_ce || $murtadd_bismika ) :
 	</section>
 <?php endif; ?>
 
-<?php murtadd_open_site_footer(); ?>
+<?php
+echo murtadd_photo_credits( array( 'home-hero', 'category-intellectual', 'category-scriptural', 'category-emotional', 'category-identity' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in murtadd_photo_credits().
+murtadd_open_site_footer();
+?>
 <div class="murtadd-footer-columns">
 	<div class="murtadd-footer-col murtadd-footer-about">
 		<?php murtadd_the_logo( 'on-light', false ); ?>

@@ -3,7 +3,7 @@ Contributors: murtadd.org
 Requires at least: 6.4
 Tested up to: 6.8
 Requires PHP: 8.4
-Stable tag: 1.63.3
+Stable tag: 1.64.0
 License: GNU General Public License v3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -19,6 +19,7 @@ The parent supplies the block library styles. Every front-end view is a PHP temp
 * Rebuttals: the claim, the answer and its sources, with a table of contents and a reading-progress bar.
 * Fatwa index: positions by scholar or body, filterable by school, topic and era with a plain GET form.
 * Guides at /guides/ and a Journal of dated posts at /journal/. A Journal post shows its excerpt under the title, an "In short" box, a list of its sections, its sources, a next step and related posts.
+* Photographs on the home page: a wide image under the opening line and one on each of the four category cards. Each is AVIF with a WebP fallback, carries a credit at the foot of the page, and can be switched off under Theme Options, Content.
 * Letters: an archive of past correspondence, kept outside search and the home page.
 * JSON-LD for every view (QAPage, FAQPage, Article, BlogPosting, BreadcrumbList and more), handed to Rank Math's graph when Rank Math is active.
 * Contextual links from the first mention of a subject to the page that treats it, here or on another site, and a glossary of Arabic and Malay terms.
@@ -114,12 +115,18 @@ Bundled resources:
 * Source Serif 4, Copyright 2014-2023 Adobe, SIL Open Font License 1.1. Source: https://github.com/adobe-fonts/source-serif (assets/fonts/OFL-SourceSerif4.md).
 * Public Sans, Copyright 2015 The Public Sans Project Authors, SIL Open Font License 1.1. Source: https://github.com/uswds/public-sans (assets/fonts/OFL-PublicSans.txt).
 * KFGQPC HAFS Uthmanic Script, King Fahd Glorious Quran Printing Complex, under the Complex's own licence (assets/fonts/kfgqpc-hafs-uthmanic-script-LICENSE.txt). Served as a WOFF2 conversion by the owner's decision of 2026-10-26.
+* Bebas Neue, Copyright 2010 Dharma Type, SIL Open Font License 1.1. Source: https://github.com/dharmatype/Bebas-Neue (assets/fonts/OFL-BebasNeue.txt). Used for small uppercase labels only.
+* Photographs on the home page (assets/images/photos), all from Wikimedia Commons and credited at the foot of the page: Home page: Diego Delso, CC BY-SA 4.0; Intellectual: Diliff, CC BY-SA 4.0; Scriptural: Unknown scribe; held by the University of Birmingham, Public domain; Emotional: Osman Rana, CC0; Identity: Basssant Meligy, CC BY-SA 4.0.
 * Parsedown 1.8.0, Copyright 2013-2018 Emanuil Rusev, MIT. Source: https://github.com/erusev/parsedown (vendor/parsedown/LICENSE.txt).
 * Unlisting, readable search addresses and the reading progress bar options are adapted from Unlist Posts & Pages by Nikhil Chavan, Pretty Search Permalinks by Angel Costa and Reading Progress Bar by Jean-Baptiste Audras, all GPLv2 or later.
 * Social icons (assets/icons/social): Simple Icons, CC0 1.0 (https://simpleicons.org); LinkedIn, Scribd and ORCID from Font Awesome Free, CC BY 4.0 (https://fontawesome.com); SoundCloud from IcoMoon Free, CC BY 4.0 or GPL (https://icomoon.io); WordPress from Bootstrap Icons, MIT (https://icons.getbootstrap.com); ISNI, VIAF, Suno and OCLC Entities redrawn for the pack. Details in assets/icons/social/PACK-README.txt.
 * The site icon, the pixel book and envelope images, the calligraphy in assets/images and screenshot.png were made for this theme and are GPL v3 or later with it.
 
 == Changelog ==
+= 1.64.0 =
+* The home page has photographs: a wide image under the opening line and one on each of the four category cards. They are AVIF files with a WebP fallback, credited at the foot of the page, and a "Photographs" switch under Theme Options, Content turns them off.
+* Small uppercase labels (the section kickers, chips, the footer headings and similar) are set in Bebas Neue, which ships with the theme. Headings, text, buttons and Arabic keep their faces.
+
 = 1.63.3 =
 * On the home page, the "Not sure where to start?" card sat at the left edge while everything else was centred. It now lines up with the rest. The support notice had the same fault and is fixed too.
 
@@ -316,6 +323,9 @@ Bundled resources:
 See docs/changelog.md for earlier releases.
 
 == Upgrade Notice ==
+= 1.64.0 =
+Replace the theme files and clear any page cache. The home page shows five photographs and the small uppercase labels change face. Switch the photographs off under Theme Options, Content if you prefer the page without them.
+
 = 1.63.3 =
 Replace the theme files and clear any page cache. The quiz card and the support notice are centred like the other blocks.
 

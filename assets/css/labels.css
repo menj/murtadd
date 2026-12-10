@@ -1,0 +1,27 @@
+/* Small uppercase labels in Bebas Neue (owner decision, 2026-12-10). Headings, body text, buttons, links and Arabic keep their faces.
+   Bebas Neue has one weight, so the weight is fixed at 400 and no bold is synthesised. Loaded last, so it wins over each rule it restyles. */
+.murtadd-kicker,
+.murtadd-kicker-small,
+.murtadd-chip,
+.murtadd-chip-small,
+.murtadd-footer-col h3,
+.murtadd-footer-copy,
+.murtadd-footer-heritage,
+.murtadd-reviewed,
+.murtadd-doubts-head,
+.murtadd-doubt-cat,
+.murtadd-rail-label,
+.murtadd-rail-type,
+.murtadd-claim-label,
+.murtadd-share-label,
+.murtadd-toc-label,
+.murtadd-counterpart-kicker,
+.murtadd-journal-dateline,
+.murtadd-letter-dateline,
+.murtadd-fatwa-filters label,
+.comment-respond label,
+.murtadd-comment-pending {
+	font-family: var(--murtadd-font-label);
+	font-weight: 400;
+	font-synthesis: none;
+}

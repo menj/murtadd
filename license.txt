@@ -33,5 +33,18 @@ Public Sans
   https://github.com/uswds/public-sans
   Files: fonts/PublicSans-Variable.woff2, fonts/OFL-PublicSans.txt
 
+Bebas Neue
+  Copyright 2010 Dharma Type
+  Licence: SIL Open Font License 1.1
+  https://github.com/dharmatype/Bebas-Neue
+  Files: fonts/BebasNeue-latin.woff2, fonts/BebasNeue-latin-ext.woff2, fonts/OFL-BebasNeue.txt
+
+Photographs (assets/images/photos), from Wikimedia Commons, each under the licence named beside it and credited on the page that shows it:
+  Home page: Diego Delso, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Gran_Mezquita_de_Isfah%C3%A1n,_Isfah%C3%A1n,_Ir%C3%A1n,_2016-09-20,_DD_49-51_HDR.jpg
+  Intellectual: Diliff, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Long_Room_Interior,_Trinity_College_Dublin,_Ireland_-_Diliff.jpg
+  Scriptural: Unknown scribe; held by the University of Birmingham, Public domain, https://commons.wikimedia.org/wiki/File:Birmingham_Quran_manuscript.jpg
+  Emotional: Osman Rana, CC0, https://commons.wikimedia.org/wiki/File:Foggy_glass_unsplash_4.jpg
+  Identity: Basssant Meligy, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Al_Sultan_Hassan_Mosque.jpg
+
 All other code and assets in this theme are original works of
 Langgam Fikir Enterprise and are licensed under the GPL, version 3 or later.

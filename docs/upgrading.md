@@ -14,6 +14,12 @@ An upload straight into the live folder is riskier. While one of the files in `i
 
 Never upload WordPress core to a live folder without `wp-config.php` in place. The installer answers anyone in that state.
 
+## 1.63.3 → 1.64.0
+
+Replace the theme files and clear any page cache. Nothing else to do.
+
+What changed for you: the home page shows five photographs, each credited under "Photograph credits" above the footer, and the small uppercase labels are drawn in Bebas Neue. To go back to the page without photographs, turn off "Photographs" under Theme Options, Content. The label face has no switch; remove `labels.css` from `functions.php` to drop it.
+
 ## 1.63.2 → 1.63.3
 
 Replace the theme files and clear any page cache, since the fix is in the stylesheet. Nothing else to do.
@@ -677,6 +683,8 @@ Everything below is a plan, open to change. Each item says why it is here. An it
 
 ### Next
 
+- Photographs for doubts, rebuttals, guides and Journal posts. The home page has five (1.64.0); the 192 entries still have none, and a doubt falls back to the generated social card. Each needs a documentary or object image under the rules in `docs/ssot.md`, Imagery, and a line in `inc/data/media.json`. Asked for by the owner on 2026-12-10.
+- Decide whether the Emotional card keeps its rain-on-glass image. The older Imagery rule named rain-streaked windows; the owner's later request for photographs replaced the rule, and this one image is the visible overlap.
 - Give guides the Journal post's parts: the contents, "In short" and the next step. Guides share `single.php` with Journal posts, run past 1,500 words and have no contents list; their sources are already in the text, so the panel would repeat them.
 - Key points and sources for the eight seeded Journal posts. They cite al-Bukhari, Muslim and the Qur'an by number in the text, but `inc/data/seed/journal.json` has no field for either, so the new box and panel stay empty on them.
 - Keep the `.htaccess` blocks on a network. `murtadd_sec_remove_htaccess()` takes them out on any theme switch, while another site may still run Murtadd; the error pages already stay.
