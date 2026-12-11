@@ -18,6 +18,7 @@ while ( have_posts() ) :
 	<article <?php post_class( 'murtadd-doubt' ); ?>>
 	<div class="murtadd-single-layout">
 	<div class="murtadd-single-main">
+		<?php murtadd_the_banner(); ?>
 		<header class="murtadd-entry-header">
 			<?php murtadd_breadcrumbs(); ?>
 			<div class="murtadd-chips">

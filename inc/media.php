@@ -163,3 +163,54 @@ function murtadd_photo_credits( $keys ) {
 	}
 	return '<details class="murtadd-credits"><summary>' . esc_html__( 'Photograph credits', 'murtadd' ) . '</summary><ul>' . $items . '</ul></details>';
 }
+
+/**
+ * The banner key for an entry: its doubt category, then its first topic
+ * that has a banner, then the default. Keys are `banner-` plus the term slug.
+ *
+ * @param int $post_id Entry id, the current post by default.
+ * @return string Registry key, or '' when there is no banner at all.
+ */
+function murtadd_banner_key( $post_id = 0 ) {
+	$post_id = $post_id ? (int) $post_id : (int) get_the_ID();
+	$reg     = murtadd_media_registry();
+	foreach ( array( 'murtadd_doubt_category', 'murtadd_topic' ) as $taxonomy ) {
+		$terms = get_the_terms( $post_id, $taxonomy );
+		if ( ! is_array( $terms ) ) {
+			continue;
+		}
+		foreach ( $terms as $term ) {
+			if ( isset( $reg[ 'banner-' . $term->slug ] ) ) {
+				return 'banner-' . $term->slug;
+			}
+		}
+	}
+	return isset( $reg['banner-default'] ) ? 'banner-default' : '';
+}
+
+/**
+ * Print the banner at the head of a doubt, rebuttal, guide or Journal post:
+ * a wide decorative photograph with its credit line under it. Prints nothing
+ * when photographs are off or the entry has no banner.
+ *
+ * @param int $post_id Entry id, the current post by default.
+ */
+function murtadd_the_banner( $post_id = 0 ) {
+	$key = murtadd_banner_key( $post_id );
+	if ( '' === $key ) {
+		return;
+	}
+	$photo = murtadd_photo(
+		$key,
+		array(
+			'decorative' => true,
+			'loading'    => 'eager',
+			'sizes'      => '(max-width: 760px) 100vw, 1000px',
+		)
+	);
+	if ( '' === $photo ) {
+		return;
+	}
+	$m = murtadd_media_registry()[ $key ];
+	echo '<figure class="murtadd-banner">' . $photo . '<figcaption class="murtadd-banner__credit">' . murtadd_photo_credit_line( $m ) . '</figcaption></figure>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in murtadd_photo() and murtadd_photo_credit_line().
+}
