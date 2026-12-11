@@ -1,5 +1,20 @@
 # Murtadd changelog
 
+## 1.65.0 (2026-12-11)
+
+Entries get a banner photograph. No setting renamed, no content changed.
+
+### Added
+- `murtadd_banner_key()` and `murtadd_the_banner()` in `inc/media.php`. A banner is a 4:1 decorative `<picture>` with a credit line under it, printed above the header of doubts (`single-murtadd_doubt.php`), rebuttals (`single-murtadd_rebuttal.php`) and Journal posts and guides (`single.php`). The key is `banner-` plus the slug of the doubt category, then of the topic; with no match it is `banner-default`. It prints nothing when the Photographs switch is off.
+- Seven registry entries in `inc/data/media.json`, each in two sizes (800 and 1600) as AVIF and WebP: `banner-intellectual`, `banner-scriptural`, `banner-emotional`, `banner-identity`, `banner-default`, `banner-reason-and-faith` (the Long Room) and `banner-hadith-authenticity` (the manuscript). They re-crop the five home page photographs and carry the same credits. The topic `identity` shares `banner-identity`.
+- `.murtadd-banner` rules in `assets/css/photos.css` and `photos.min.css`.
+- Five tests in `tests/MediaTest.php`: the key follows category then topic, the default fallback, the markup and credit, the off switch, and the 4:1 shape.
+
+### Changed
+- The Photographs switch now covers the banners as well as the home page.
+- Banner `sizes` is `(max-width: 760px) 100vw, 780px`, the entry column's width, so a phone or desktop column takes the 800 file. The entry header loses its top padding when a banner precedes it.
+- `docs/ssot.md`: owner decision of 2026-12-11 to keep the rain-on-glass photograph on the Emotional card.
+
 ## 1.64.0 (2026-12-10)
 
 The home page gets photographs, and the small uppercase labels get their own face. No setting renamed, no content changed.

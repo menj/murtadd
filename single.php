@@ -13,6 +13,7 @@ while ( have_posts() ) :
 	the_post();
 	?>
 	<article <?php post_class( 'murtadd-blog-post' ); ?>>
+		<?php murtadd_the_banner(); ?>
 		<header class="murtadd-entry-header">
 			<?php murtadd_breadcrumbs(); ?>
 			<?php if ( 'post' === get_post_type() ) : ?>

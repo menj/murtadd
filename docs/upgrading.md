@@ -14,6 +14,12 @@ An upload straight into the live folder is riskier. While one of the files in `i
 
 Never upload WordPress core to a live folder without `wp-config.php` in place. The installer answers anyone in that state.
 
+## 1.64.0 → 1.65.0
+
+Replace the theme files and clear any page cache. Nothing else to do.
+
+What changed for you: doubts, rebuttals, guides and Journal posts open with a wide photograph and its credit. The picture follows the doubt category or the topic; a topic without one of its own shows the mosque interior from the home page. The "Photographs" switch under Theme Options, Content turns every photograph off, banners included.
+
 ## 1.63.3 → 1.64.0
 
 Replace the theme files and clear any page cache. Nothing else to do.
@@ -683,8 +689,7 @@ Everything below is a plan, open to change. Each item says why it is here. An it
 
 ### Next
 
-- Photographs for doubts, rebuttals, guides and Journal posts. The home page has five (1.64.0); the 192 entries still have none, and a doubt falls back to the generated social card. Each needs a documentary or object image under the rules in `docs/ssot.md`, Imagery, and a line in `inc/data/media.json`. Asked for by the owner on 2026-12-10.
-- Decide whether the Emotional card keeps its rain-on-glass image. The older Imagery rule named rain-streaked windows; the owner's later request for photographs replaced the rule, and this one image is the visible overlap.
+- Banner photographs for seven topics: `moral-scriptural`, `theodicy`, `women-in-islam`, `head-cover`, `war-and-violence`, `apostasy-law` and `testimony-patterns`. They show the default banner (1.65.0) until each gets an image under the rules in `docs/ssot.md`, Imagery, and a `banner-<slug>` line in `inc/data/media.json`. Wikimedia Commons refused the downloads on 2026-12-11. Asked for by the owner on 2026-12-10.
 - Give guides the Journal post's parts: the contents, "In short" and the next step. Guides share `single.php` with Journal posts, run past 1,500 words and have no contents list; their sources are already in the text, so the panel would repeat them.
 - Key points and sources for the eight seeded Journal posts. They cite al-Bukhari, Muslim and the Qur'an by number in the text, but `inc/data/seed/journal.json` has no field for either, so the new box and panel stay empty on them.
 - Keep the `.htaccess` blocks on a network. `murtadd_sec_remove_htaccess()` takes them out on any theme switch, while another site may still run Murtadd; the error pages already stay.

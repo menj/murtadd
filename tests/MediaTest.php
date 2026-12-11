@@ -18,7 +18,7 @@ use PHPUnit\Framework\TestCase;
 final class MediaTest extends TestCase {
 
 	protected function tearDown(): void {
-		unset( $GLOBALS['murtadd_options']['murtadd_content_display'] );
+		unset( $GLOBALS['murtadd_options']['murtadd_content_display'], $GLOBALS['murtadd_view']['terms'] );
 	}
 
 	public function test_every_entry_has_its_credit_fields() {
@@ -96,5 +96,62 @@ final class MediaTest extends TestCase {
 			}
 		}
 		$this->assertSame( array(), $bad, 'Raster files that are neither AVIF nor WebP.' );
+	}
+
+	/** Set the entry's terms: a map of taxonomy to slug. */
+	private function terms( array $map ) {
+		$terms = array();
+		foreach ( $map as $taxonomy => $slug ) {
+			$terms[ $taxonomy ] = array( (object) array( 'slug' => $slug, 'taxonomy' => $taxonomy ) );
+		}
+		$GLOBALS['murtadd_view']['terms'] = $terms;
+	}
+
+	public function test_banner_follows_the_category_then_the_topic() {
+		$this->terms( array( 'murtadd_doubt_category' => 'scriptural' ) );
+		$this->assertSame( 'banner-scriptural', murtadd_banner_key( 1 ) );
+		$this->terms( array( 'murtadd_topic' => 'reason-and-faith' ) );
+		$this->assertSame( 'banner-reason-and-faith', murtadd_banner_key( 1 ) );
+		// Both present: the category wins, whatever the order they are listed in.
+		$this->terms( array( 'murtadd_topic' => 'reason-and-faith', 'murtadd_doubt_category' => 'scriptural' ) );
+		$this->assertSame( 'banner-scriptural', murtadd_banner_key( 1 ) );
+		// A category with no banner of its own yields to the topic.
+		$this->terms( array( 'murtadd_doubt_category' => 'no-such-category', 'murtadd_topic' => 'reason-and-faith' ) );
+		$this->assertSame( 'banner-reason-and-faith', murtadd_banner_key( 1 ) );
+	}
+
+	public function test_banner_falls_back_to_the_default() {
+		$this->terms( array( 'murtadd_topic' => 'no-such-topic' ) );
+		$this->assertSame( 'banner-default', murtadd_banner_key( 1 ) );
+		unset( $GLOBALS['murtadd_view']['terms'] );
+		$this->assertSame( 'banner-default', murtadd_banner_key( 1 ) );
+	}
+
+	public function test_banner_markup_has_the_photo_and_its_credit() {
+		$this->terms( array( 'murtadd_doubt_category' => 'identity' ) );
+		ob_start();
+		murtadd_the_banner( 1 );
+		$html = ob_get_clean();
+		$this->assertStringContainsString( '<figure class="murtadd-banner">', $html );
+		$this->assertStringContainsString( 'banner-identity-1600.avif', $html );
+		$this->assertStringContainsString( 'alt=""', $html );
+		$this->assertStringContainsString( 'murtadd-banner__credit', $html );
+		$this->assertStringContainsString( 'Basssant Meligy', $html );
+		$this->assertStringNotContainsString( 'style=', $html );
+	}
+
+	public function test_banner_prints_nothing_when_photographs_are_off() {
+		$GLOBALS['murtadd_options']['murtadd_content_display'] = array( 'show_photos' => 0 );
+		ob_start();
+		murtadd_the_banner( 1 );
+		$this->assertSame( '', ob_get_clean() );
+	}
+
+	public function test_every_banner_is_four_to_one() {
+		foreach ( murtadd_media_registry() as $key => $m ) {
+			if ( 0 === strpos( $key, 'banner-' ) ) {
+				$this->assertEqualsWithDelta( 4.0, $m['width'] / $m['height'], 0.001, $key );
+			}
+		}
 	}
 }

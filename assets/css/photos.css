@@ -20,3 +20,15 @@
 @media (max-width: 760px) {
 	.murtadd-hero-photo { aspect-ratio: 16 / 9; margin-bottom: 28px; }
 }
+
+/* Entry banner: a wide decorative photograph at the head of a doubt, rebuttal, guide or Journal post. */
+.murtadd-banner { margin: 0 0 24px; }
+.murtadd-banner .murtadd-photo { aspect-ratio: 4 / 1; overflow: hidden; border-radius: 12px; border: 1px solid var(--murtadd-border); background: var(--murtadd-accent-tint); }
+.murtadd-banner__credit { margin-top: 6px; font-size: 12px; color: var(--murtadd-text-muted); }
+.murtadd-banner__credit a { color: inherit; text-decoration: underline; }
+@media (max-width: 760px) {
+	.murtadd-banner .murtadd-photo { aspect-ratio: 16 / 7; }
+}
+
+/* The banner already sets the entry apart: drop the header's own top padding after it. */
+.murtadd-banner + .murtadd-entry-header { padding-top: 0; }

@@ -3,7 +3,7 @@ Contributors: murtadd.org
 Requires at least: 6.4
 Tested up to: 6.8
 Requires PHP: 8.4
-Stable tag: 1.64.0
+Stable tag: 1.65.0
 License: GNU General Public License v3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -123,6 +123,9 @@ Bundled resources:
 * The site icon, the pixel book and envelope images, the calligraphy in assets/images and screenshot.png were made for this theme and are GPL v3 or later with it.
 
 == Changelog ==
+= 1.65.0 =
+* Doubts, rebuttals, guides and Journal posts open with a wide photograph, credited under the image. It follows the doubt category or the topic, and an entry whose topic has no picture of its own gets the mosque interior from the home page. The "Photographs" switch turns these off too.
+
 = 1.64.0 =
 * The home page has photographs: a wide image under the opening line and one on each of the four category cards. They are AVIF files with a WebP fallback, credited at the foot of the page, and a "Photographs" switch under Theme Options, Content turns them off.
 * Small uppercase labels (the section kickers, chips, the footer headings and similar) are set in Bebas Neue, which ships with the theme. Headings, text, buttons and Arabic keep their faces.
@@ -323,6 +326,9 @@ Bundled resources:
 See docs/changelog.md for earlier releases.
 
 == Upgrade Notice ==
+= 1.65.0 =
+Replace the theme files and clear any page cache. Entries open with a photograph; switch it off under Theme Options, Content, Photographs.
+
 = 1.64.0 =
 Replace the theme files and clear any page cache. The home page shows five photographs and the small uppercase labels change face. Switch the photographs off under Theme Options, Content if you prefer the page without them.
 

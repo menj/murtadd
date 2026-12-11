@@ -7,7 +7,7 @@ A classic-template child theme of Twenty Twenty-Five for **murtadd.org**.
 | Theme slug | `murtadd` |
 | Text domain | `murtadd` |
 | Parent | `twentytwentyfive` |
-| Version | 1.64.0 |
+| Version | 1.65.0 |
 | Author | Langgam Fikir Enterprise |
 | Licence | GNU General Public License v3 or later; the full text is in `LICENSE` |
 | Requires WP | 6.4+ |
@@ -340,7 +340,7 @@ Full detail in [setup.md](setup.md).
 
 ## Photographs and labels
 
-`inc/media.php` reads `inc/data/media.json`, one entry per photograph (title, file, widths, size, alt, author, source, page, licence). `murtadd_photo( $key, $args )` prints a `<picture>` with an AVIF source and a WebP image, both from `assets/images/photos/<file>-<width>.<ext>`; it prints nothing when the Content tab's Photographs switch is off, the key is unknown or a file is missing. `murtadd_photo_credits( $keys )` prints the closed credit list that `front-page.php` shows above the footer. The theme uses five keys: `home-hero`, `category-intellectual`, `category-scriptural`, `category-emotional` and `category-identity` (the card key is `category-` plus the term slug). `assets/css/photos.css` styles them and loads only while the switch is on. Every raster file in the theme is AVIF or WebP; `tests/MediaTest.php` fails on any other raster except the platform icons and `screenshot.png`.
+`inc/media.php` reads `inc/data/media.json`, one entry per photograph (title, file, widths, size, alt, author, source, page, licence). `murtadd_photo( $key, $args )` prints a `<picture>` with an AVIF source and a WebP image, both from `assets/images/photos/<file>-<width>.<ext>`; it prints nothing when the Content tab's Photographs switch is off, the key is unknown or a file is missing. `murtadd_photo_credits( $keys )` prints the closed credit list that `front-page.php` shows above the footer. `murtadd_the_banner()` prints a 4:1 banner with a credit line above the header of doubts, rebuttals, Journal posts and guides; `murtadd_banner_key()` picks `banner-<slug>` from the doubt category, then the topic, and falls back to `banner-default`. The home page uses five keys: `home-hero`, `category-intellectual`, `category-scriptural`, `category-emotional` and `category-identity` (the card key is `category-` plus the term slug). Entries use seven `banner-*` keys: five re-crops of those photographs (`banner-intellectual`, `banner-scriptural`, `banner-emotional`, `banner-identity`, `banner-default`), the Long Room for `banner-reason-and-faith` and the manuscript for `banner-hadith-authenticity`. `assets/css/photos.css` styles them and loads only while the switch is on. Every raster file in the theme is AVIF or WebP; `tests/MediaTest.php` fails on any other raster except the platform icons and `screenshot.png`.
 
 `assets/css/labels.css` sets the small uppercase labels in Bebas Neue (`--murtadd-font-label`, declared in `tokens.css` with a `size-adjust` of 128% so each label keeps the size its own rule sets). It loads after every section stylesheet. `mobile-first.css` comes later still, at hook priority 99, but it changes sizes and spacing only, never a font family. Bebas Neue has one weight, so the file fixes the weight at 400 and turns off synthetic bold. A letter it lacks, such as a dot-below consonant, falls back to Public Sans inside the label.
 

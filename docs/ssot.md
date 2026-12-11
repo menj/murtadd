@@ -1,6 +1,6 @@
 # Murtadd: single source of truth
 
-Version 1.64.0 · Child theme of Twenty Twenty-Five · murtadd.org
+Version 1.65.0 · Child theme of Twenty Twenty-Five · murtadd.org
 
 ## What this theme is
 
@@ -183,9 +183,9 @@ The rule governing this: **echo the structure, never the styling.** Period tells
 
 ## Imagery
 
-**Owner decision, 2026-12-10** ("why is there a serious lack of images??", then "both, hero and cards first then posts"): the home page carries photographs, a hero under the opening line and one on each of the four category cards, and entries follow. This replaces the earlier rule that allowed documentary images only, which read: "Never mood photography: no praying hands, no rain-streaked windows, no silhouettes."
+**Owner decision, 2026-12-10** ("why is there a serious lack of images??", then "both, hero and cards first then posts"): the home page carries photographs, a hero under the opening line and one on each of the four category cards, and entries follow (as of 1.65.0 each entry opens with a banner chosen by doubt category or topic, with the default banner where a topic has none of its own). This replaces the earlier rule that allowed documentary images only, which read: "Never mood photography: no praying hands, no rain-streaked windows, no silhouettes."
 
-What stays binding: no identifiable person, no praying hands and no silhouettes; places, manuscripts, architecture and objects only; every image is Creative Commons or public domain, credited on the page that shows it, and listed in `inc/data/media.json`; every raster file is AVIF or WebP (owner decision of 2026-12-10: "make sure images are either in WEBP or AVIF formats"), the only raster exceptions being the favicons, app icons and `screenshot.png`, which browsers, phones and WordPress require in PNG or ICO. Documentary images (a folio, a court document, a screenshot of a claim as it circulates) remain the first choice for an entry. The Emotional card shows rain on glass, which the earlier rule named; it is recorded here so the owner can replace it.
+What stays binding: no identifiable person, no praying hands and no silhouettes; places, manuscripts, architecture and objects only; every image is Creative Commons or public domain, credited on the page that shows it, and listed in `inc/data/media.json`; every raster file is AVIF or WebP (owner decision of 2026-12-10: "make sure images are either in WEBP or AVIF formats"), the only raster exceptions being the favicons, app icons and `screenshot.png`, which browsers, phones and WordPress require in PNG or ICO. Documentary images (a folio, a court document, a screenshot of a claim as it circulates) remain the first choice for an entry. The Emotional card shows rain on glass, which the earlier rule named. **Owner decision, 2026-12-11** (asked whether to swap it for a single object photograph: "i dont want toswap"): the rain-on-glass photograph stays.
 
 Where no image is set, `inc/social-card.php` generates a card carrying the doubt itself. That is the honest equivalent of the photograph the answered site used: not a face, but the reader's own sentence, set as an object.
 
