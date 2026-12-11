@@ -12,6 +12,7 @@ Entries get a banner photograph. No setting renamed, no content changed.
 
 ### Changed
 - The Photographs switch now covers the banners as well as the home page.
+- Banner `sizes` is `(max-width: 760px) 100vw, 780px`, the entry column's width, so a phone or desktop column takes the 800 file. The entry header loses its top padding when a banner precedes it.
 - `docs/ssot.md`: owner decision of 2026-12-11 to keep the rain-on-glass photograph on the Emotional card.
 
 ## 1.64.0 (2026-12-10)

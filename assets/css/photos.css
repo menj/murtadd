@@ -29,3 +29,6 @@
 @media (max-width: 760px) {
 	.murtadd-banner .murtadd-photo { aspect-ratio: 16 / 7; }
 }
+
+/* The banner already sets the entry apart: drop the header's own top padding after it. */
+.murtadd-banner + .murtadd-entry-header { padding-top: 0; }

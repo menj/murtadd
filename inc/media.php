@@ -205,7 +205,7 @@ function murtadd_the_banner( $post_id = 0 ) {
 		array(
 			'decorative' => true,
 			'loading'    => 'eager',
-			'sizes'      => '(max-width: 760px) 100vw, 1000px',
+			'sizes'      => '(max-width: 760px) 100vw, 780px',
 		)
 	);
 	if ( '' === $photo ) {

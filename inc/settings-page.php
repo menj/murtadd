@@ -743,7 +743,7 @@ function murtadd_render_content_tab() {
 		'murtadd_content_display[show_photos]',
 		! empty( $o['show_photos'] ?? 1 ),
 		__( 'Show photographs on the home page and at the head of entries', 'murtadd' ),
-		__( 'Every photograph is a Creative Commons or public-domain image served from the theme as AVIF with a WebP fallback. Credits sit at the foot of each page that shows one.', 'murtadd' )
+		__( 'Every photograph is a Creative Commons or public-domain image served from the theme as AVIF with a WebP fallback. Credits sit at the foot of the home page and under each entry banner.', 'murtadd' )
 	);
 	murtadd_admin_toggle_row(
 		__( 'Breadcrumbs', 'murtadd' ),
