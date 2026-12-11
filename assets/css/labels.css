@@ -1,5 +1,5 @@
 /* Small uppercase labels in Bebas Neue (owner decision, 2026-12-10). Headings, body text, buttons, links and Arabic keep their faces.
-   Bebas Neue has one weight, so the weight is fixed at 400 and no bold is synthesised. Loaded last, so it wins over each rule it restyles. */
+   Bebas Neue has one weight, so the weight is fixed at 400 and no bold is synthesised. Loaded after the section stylesheets, so it wins over each rule it restyles. */
 .murtadd-kicker,
 .murtadd-kicker-small,
 .murtadd-chip,

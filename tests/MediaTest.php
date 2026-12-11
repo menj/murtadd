@@ -81,16 +81,17 @@ final class MediaTest extends TestCase {
 
 	/** Rasters under the theme are AVIF or WebP, except the files platforms require. */
 	public function test_raster_images_are_avif_or_webp() {
+		// Paths under assets/ that browsers and phones demand in PNG or ICO. screenshot.png sits at the theme root, outside the scan.
 		$allowed = array(
-			'screenshot.png', 'favicon.ico', 'apple-touch-icon.png', 'site-icon-16.png', 'site-icon-32.png',
-			'site-icon-180.png', 'site-icon-192.png', 'site-icon-512.png', 'site-icon-maskable-512.png',
+			'icons/apple-touch-icon.png', 'icons/site-icon-16.png', 'icons/site-icon-32.png', 'icons/site-icon-180.png',
+			'icons/site-icon-192.png', 'icons/site-icon-512.png', 'icons/site-icon-maskable-512.png',
 		);
 		$root = dirname( __DIR__ );
 		$it   = new RecursiveIteratorIterator( new RecursiveDirectoryIterator( $root . '/assets', FilesystemIterator::SKIP_DOTS ) );
 		$bad  = array();
 		foreach ( $it as $f ) {
-			$name = $f->getFilename();
-			if ( preg_match( '/\.(png|jpe?g|gif|bmp|tiff?)$/i', $name ) && ! in_array( $name, $allowed, true ) ) {
+			$rel = str_replace( '\\', '/', substr( $f->getPathname(), strlen( $root . '/assets/' ) ) );
+			if ( preg_match( '/\.(png|jpe?g|gif|bmp|tiff?)$/i', $rel ) && ! in_array( $rel, $allowed, true ) ) {
 				$bad[] = $f->getPathname();
 			}
 		}
