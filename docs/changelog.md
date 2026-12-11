@@ -1,5 +1,19 @@
 # Murtadd changelog
 
+## 1.64.0 (2026-12-10)
+
+The home page gets photographs, and the small uppercase labels get their own face. No setting renamed, no content changed.
+
+### Added
+- Photographs: `inc/media.php`, `inc/data/media.json` and `assets/images/photos/`. A wide image under the opening line (`home-hero`) and one on each category card (`category-<slug>`). Each is an AVIF file with a WebP twin in two sizes, printed as a `<picture>`, and credited in a closed list above the footer. The five images are from Wikimedia Commons: Home page: Diego Delso, CC BY-SA 4.0; Intellectual: Diliff, CC BY-SA 4.0; Scriptural: Unknown scribe; held by the University of Birmingham, Public domain; Emotional: Osman Rana, CC0; Identity: Basssant Meligy, CC BY-SA 4.0.
+- Theme Options, Content: a "Photographs" switch (`show_photos`, on by default). Off, no image prints and `photos.css` does not load.
+- `assets/css/photos.css` and `photos.min.css`.
+- Bebas Neue, two WOFF2 subsets and its OFL text in `assets/fonts/`, declared in `tokens.css` with `size-adjust: 128%`, and `--murtadd-font-label`. `assets/css/labels.css` applies it, loaded after the section stylesheets, to the small uppercase labels: kickers, chips, footer headings, the rail and claim labels, datelines and the comment form labels. Headings, text, buttons, links and Arabic keep their faces.
+- `tests/MediaTest.php`: registry fields, both formats present for every size, the `<picture>` markup, the off switch, credits, and a scan that fails on any raster in `assets/` that is not AVIF or WebP (the platform icons and `screenshot.png` excepted). `tests/bootstrap.php` loads `inc/media.php` and stubs three more WordPress helpers.
+
+### Changed
+- `docs/ssot.md`, Imagery: the rule that allowed documentary images only is replaced by the owner decision of 2026-12-10, with the limits that stay binding.
+
 ## 1.63.3 (2026-12-10)
 
 Two blocks are centred like the rest. No feature removed, no setting renamed.

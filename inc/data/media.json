@@ -1,0 +1,89 @@
+{
+	"photos": {
+		"home-hero": {
+			"title": "Home page",
+			"file": "home-hero",
+			"widths": [
+				800,
+				1600
+			],
+			"width": 1600,
+			"height": 640,
+			"alt": "The inside of the Jameh Mosque of Isfahan: tall brick arches and a window letting in daylight.",
+			"author": "Diego Delso",
+			"source": "wikimedia-commons",
+			"page": "https://commons.wikimedia.org/wiki/File:Gran_Mezquita_de_Isfah%C3%A1n,_Isfah%C3%A1n,_Ir%C3%A1n,_2016-09-20,_DD_49-51_HDR.jpg",
+			"license": "CC BY-SA 4.0",
+			"license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+			"verified": "2026-12-10"
+		},
+		"category-intellectual": {
+			"title": "Intellectual",
+			"file": "category-intellectual",
+			"widths": [
+				480,
+				960
+			],
+			"width": 960,
+			"height": 420,
+			"alt": "The Long Room of the Old Library at Trinity College Dublin: shelves of old books under a barrel-vaulted roof.",
+			"author": "Diliff",
+			"source": "wikimedia-commons",
+			"page": "https://commons.wikimedia.org/wiki/File:Long_Room_Interior,_Trinity_College_Dublin,_Ireland_-_Diliff.jpg",
+			"license": "CC BY-SA 4.0",
+			"license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+			"verified": "2026-12-10"
+		},
+		"category-scriptural": {
+			"title": "Scriptural",
+			"file": "category-scriptural",
+			"widths": [
+				480,
+				960
+			],
+			"width": 960,
+			"height": 420,
+			"alt": "A page from a seventh-century Qur’an manuscript held by the University of Birmingham.",
+			"author": "Unknown scribe; held by the University of Birmingham",
+			"source": "wikimedia-commons",
+			"page": "https://commons.wikimedia.org/wiki/File:Birmingham_Quran_manuscript.jpg",
+			"license": "Public domain",
+			"license_url": "",
+			"verified": "2026-12-10"
+		},
+		"category-emotional": {
+			"title": "Emotional",
+			"file": "category-emotional",
+			"widths": [
+				480,
+				960
+			],
+			"width": 960,
+			"height": 420,
+			"alt": "Raindrops on a window, with warm lights blurred beyond the glass.",
+			"author": "Osman Rana",
+			"source": "wikimedia-commons",
+			"page": "https://commons.wikimedia.org/wiki/File:Foggy_glass_unsplash_4.jpg",
+			"license": "CC0",
+			"license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+			"verified": "2026-12-10"
+		},
+		"category-identity": {
+			"title": "Identity",
+			"file": "category-identity",
+			"widths": [
+				480,
+				960
+			],
+			"width": 960,
+			"height": 420,
+			"alt": "Hanging lamps under the great arch of the Sultan Hassan Mosque in Cairo, seen from inside.",
+			"author": "Basssant Meligy",
+			"source": "wikimedia-commons",
+			"page": "https://commons.wikimedia.org/wiki/File:Al_Sultan_Hassan_Mosque.jpg",
+			"license": "CC BY-SA 4.0",
+			"license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+			"verified": "2026-12-10"
+		}
+	}
+}

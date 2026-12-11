@@ -168,6 +168,7 @@ function murtadd_sanitize_content_display( $input ) {
 		'short_response_word_cap'  => max( 50, absint( $input['short_response_word_cap'] ?? 400 ) ),
 		'show_struggling_notice'   => ! empty( $input['show_struggling_notice'] ) ? 1 : 0,
 		'show_breadcrumbs'         => ! empty( $input['show_breadcrumbs'] ) ? 1 : 0,
+		'show_photos'              => ! empty( $input['show_photos'] ) ? 1 : 0,
 		'glossary_terms'           => empty( $input['glossary_terms'] ) ? 0 : 1,
 		'fatwa_index_default_sort' => in_array( $sort, $sorts, true ) ? $sort : 'scholar_az',
 		'footer_heritage_note'     => sanitize_text_field( $input['footer_heritage_note'] ?? 'online since 2004' ),
@@ -736,6 +737,14 @@ function murtadd_render_content_tab() {
 	murtadd_admin_card_close();
 
 	murtadd_admin_card_open( __( 'Reading aids', 'murtadd' ), '', 'visibility' );
+	murtadd_admin_toggle_row(
+		__( 'Photographs', 'murtadd' ),
+		'murtadd_photos',
+		'murtadd_content_display[show_photos]',
+		! empty( $o['show_photos'] ?? 1 ),
+		__( 'Show photographs on the home page', 'murtadd' ),
+		__( 'Every photograph is a Creative Commons or public-domain image served from the theme as AVIF with a WebP fallback. Credits sit at the foot of each page that shows one.', 'murtadd' )
+	);
 	murtadd_admin_toggle_row(
 		__( 'Breadcrumbs', 'murtadd' ),
 		'murtadd_breadcrumbs',

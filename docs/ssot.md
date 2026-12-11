@@ -1,6 +1,6 @@
 # Murtadd: single source of truth
 
-Version 1.63.3 · Child theme of Twenty Twenty-Five · murtadd.org
+Version 1.64.0 · Child theme of Twenty Twenty-Five · murtadd.org
 
 ## What this theme is
 
@@ -183,7 +183,9 @@ The rule governing this: **echo the structure, never the styling.** Period tells
 
 ## Imagery
 
-Featured images are for **documentary** images only: a folio, a court document, a screenshot of a claim as it actually circulates. Never mood photography: no praying hands, no rain-streaked windows, no silhouettes. A reader in genuine distress can smell a stock photo from the first scroll, and it would cheapen the one page where they decide whether to trust this site.
+**Owner decision, 2026-12-10** ("why is there a serious lack of images??", then "both, hero and cards first then posts"): the home page carries photographs, a hero under the opening line and one on each of the four category cards, and entries follow. This replaces the earlier rule that allowed documentary images only, which read: "Never mood photography: no praying hands, no rain-streaked windows, no silhouettes."
+
+What stays binding: no identifiable person, no praying hands and no silhouettes; places, manuscripts, architecture and objects only; every image is Creative Commons or public domain, credited on the page that shows it, and listed in `inc/data/media.json`; every raster file is AVIF or WebP (owner decision of 2026-12-10: "make sure images are either in WEBP or AVIF formats"), the only raster exceptions being the favicons, app icons and `screenshot.png`, which browsers, phones and WordPress require in PNG or ICO. Documentary images (a folio, a court document, a screenshot of a claim as it circulates) remain the first choice for an entry. The Emotional card shows rain on glass, which the earlier rule named; it is recorded here so the owner can replace it.
 
 Where no image is set, `inc/social-card.php` generates a card carrying the doubt itself. That is the honest equivalent of the photograph the answered site used: not a face, but the reader's own sentence, set as an object.
 
@@ -193,7 +195,7 @@ Where no image is set, `inc/social-card.php` generates a card carrying the doubt
 
 ## Stylesheet ownership
 
-`assets/css/tokens.css` owns the `:root` design tokens and the three `@font-face` declarations (Source Serif 4, Public Sans, and the Qur'an face). `assets/css/logo.css` owns the wordmark component. **Both are loaded by the front end and by the Theme Options screen** (`tokens → logo → main`, `tokens → logo → admin`). The login screen loads `tokens → login`, and the standalone error pages link `tokens.min.css` from the theme. The block editor canvas loads `tokens → editor` through `add_editor_style()` (`assets/css/editor.css`: the body, links, headings, quotations and Arabic of the front end), so an editor writes in the faces a reader sees; it never sets the Qur'an face, because the editor shows verse text the mapper has not fitted.
+`assets/css/tokens.css` owns the `:root` design tokens and the `@font-face` declarations (Source Serif 4, Public Sans, Bebas Neue in two subsets, and the Qur'an face). `assets/css/logo.css` owns the wordmark component. **Both are loaded by the front end and by the Theme Options screen** (`tokens → logo → main`, `tokens → logo → admin`). The login screen loads `tokens → login`, and the standalone error pages link `tokens.min.css` from the theme. The block editor canvas loads `tokens → editor` through `add_editor_style()` (`assets/css/editor.css`: the body, links, headings, quotations and Arabic of the front end), so an editor writes in the faces a reader sees; it never sets the Qur'an face, because the editor shows verse text the mapper has not fitted.
 
 There is exactly one definition of the mark and one of the brand colours in this codebase. Never restate either. The wordmark has now drifted twice by being hand-copied into a second context: once into the footer, once into the admin hero: and this structure is what makes a third time impossible. A rule that styles a *placement* (the footer's `:not(.murtadd-logo)` exclusion, a size override) belongs with its consumer; a rule that defines the *mark* belongs in `logo.css`.
 
@@ -270,6 +272,7 @@ Three features rebuilt from plugins in 1.54.0. Each stands down while its plugin
 - 2026-10-26: serve the Qur'an face as WOFF2 (see Arabic and the Qur'an face).
 - 2026-11-03: keep every schema.org type, and give addresses no verse number, count or year.
 - 2026-11-03: the site has a Journal. Guides stay as they are, a post type of their own at fixed addresses, and the Journal at `/journal/` holds dated standard posts beside them (see Journal).
+- 2026-12-10: raster images are AVIF or WebP ("make sure images are either in WEBP or AVIF formats"); the home page gets photographs (see Imagery); small uppercase labels are set in Bebas Neue and nothing else ("use Bebas Neue for murtadd labels only"); PHP 8.4 is the minimum.
 - 2026-11-05: every theme is licensed under the GNU General Public License, version 3 or later. This came in the owner's brief for the session and is not yet in `.claude/CLAUDE.md`; when the owner adds it there, this line is its copy.
 
 ## Exclusions (binding)
@@ -282,11 +285,11 @@ Both are owner decisions, recorded 2026-07-13. Do not re-propose either in revie
 
 ## Design tokens
 
-Defined once in `css/main.css` `:root`. Accent `#0f6e56` (green), tint `#eefaf7`, secondary `#5bc9bc`, ground `#fcf8ee` (warm ivory), serif Source Serif 4, sans Public Sans. Accent and tint are user-configurable from the Colours tab; everything else derives from the stylesheet.
+Defined once in `css/main.css` `:root`. Accent `#0f6e56` (green), tint `#eefaf7`, secondary `#5bc9bc`, ground `#fcf8ee` (warm ivory), serif Source Serif 4, sans Public Sans, labels Bebas Neue (`--murtadd-font-label`). Accent and tint are user-configurable from the Colours tab; everything else derives from the stylesheet.
 
 ## Branding assets
 
-`screenshot.png` (1200×900) is the Appearance → Themes preview. `assets/icons/` holds the site-icon mark: `site-icon.svg` is the source, with 512/192/180/32/16 PNGs and `favicon.ico` derived from it; `apple-touch-icon.png` and `site-icon-maskable-512.png` are composited from the 512 PNG onto solid #0f6e56, and `site.webmanifest` lists the 192, 512 and maskable files. `inc/site-icon.php` serves them, and answers `/favicon.ico`, only while no core Site Icon is configured. Once one is set, `has_site_icon()` stops every icon tag and the theme's `/favicon.ico` answer (which becomes a redirect to the Site Icon, HEAD included); only `theme-color`, from the Colours accent, stays. The owner asked for the complete set on 2026-11-05: "make sure you have favicon too." Fonts are self-hosted in `assets/fonts/`: Source Serif 4 and Public Sans under the OFL, and the Qur'an face below under its own licence.
+`screenshot.png` (1200×900) is the Appearance → Themes preview. `assets/icons/` holds the site-icon mark: `site-icon.svg` is the source, with 512/192/180/32/16 PNGs and `favicon.ico` derived from it; `apple-touch-icon.png` and `site-icon-maskable-512.png` are composited from the 512 PNG onto solid #0f6e56, and `site.webmanifest` lists the 192, 512 and maskable files. `inc/site-icon.php` serves them, and answers `/favicon.ico`, only while no core Site Icon is configured. Once one is set, `has_site_icon()` stops every icon tag and the theme's `/favicon.ico` answer (which becomes a redirect to the Site Icon, HEAD included); only `theme-color`, from the Colours accent, stays. The owner asked for the complete set on 2026-11-05: "make sure you have favicon too." Fonts are self-hosted in `assets/fonts/`: Source Serif 4, Public Sans and Bebas Neue (small uppercase labels only, `assets/css/labels.css`) under the OFL, and the Qur'an face below under its own licence.
 
 ## Arabic and the Qur'an face
 

@@ -7,7 +7,7 @@ A classic-template child theme of Twenty Twenty-Five for **murtadd.org**.
 | Theme slug | `murtadd` |
 | Text domain | `murtadd` |
 | Parent | `twentytwentyfive` |
-| Version | 1.63.3 |
+| Version | 1.64.0 |
 | Author | Langgam Fikir Enterprise |
 | Licence | GNU General Public License v3 or later; the full text is in `LICENSE` |
 | Requires WP | 6.4+ |
@@ -47,7 +47,8 @@ The order already ran this way; 1.55.6 rewrote the headings and lines to read as
 murtadd/
 ├── assets/
 │   ├── css/           Stylesheets, each with a .min counterpart
-│   ├── fonts/         Source Serif 4 and Public Sans (OFL), self-hosted
+│   ├── fonts/         Source Serif 4, Public Sans and Bebas Neue (OFL), self-hosted
+│   ├── images/        SVG and WebP artwork; photos/ holds the photographs as AVIF with a WebP twin
 │   ├── icons/         Site-icon mark: SVG source, PNG sizes, favicon.ico, touch and maskable icons, site.webmanifest
 │   └── js/            Scripts, each with a .min counterpart
 ├── bin/               build-error-pages.php (ships; exits outside the command line)
@@ -138,7 +139,7 @@ Appearance → Theme Options, capability `manage_options`. Each tab keeps its ow
 | Tab | Option |
 |---|---|
 | Setup | none; reports what exists and creates what is missing |
-| Content | `murtadd_content_display` (with the Journal posts switches `journal_answer_box`, `journal_contents`, `journal_mid_next` and `journal_related`), `murtadd_search` |
+| Content | `murtadd_content_display` (the `show_photos` switch for the photographs; with the Journal posts switches `journal_answer_box`, `journal_contents`, `journal_mid_next` and `journal_related`), `murtadd_search` |
 | Topics & schools | none; links to the term screens |
 | Linked sites | `murtadd_cross_links` |
 | Contextual links | `murtadd_contextual_links` |
@@ -336,6 +337,12 @@ Full detail in [setup.md](setup.md).
 ## Structured data
 
 `inc/schema.php` emits JSON-LD: Journal posts as `BlogPosting` with their sources under `citation`, `lastReviewed` on the page once "Last reviewed" shows, speakable parts (the title, the dek and "In short") and an `FAQPage` only when the post shows FAQ-style Details blocks; Doubts as `QAPage`, Rebuttals as `Article` with the claim under `about` and their sources under `citation`, Fatwa entries as `Article`, `WebSite` with a `SearchAction` plus `Organization` on the front page, an `FAQPage` on the FAQ page and the doubt category archives (Emotional and Identity excepted), and a `BreadcrumbList` on inner views. Rebuttal and fatwa Articles carry an image, and the author a url. The owner keeps all schema.org markup, Google-supported or not, for GEO, AEO and AIO (decided 2026-11-03). `inc/seo-title.php` builds the title tag (`<page title> | <site name>`, under 60 characters, page parts for long or shared titles in `inc/data/seo-titles.json`), prints the canonical link on archives and serves the image sitemap at `/murtadd-image-sitemap.xml`.
+
+## Photographs and labels
+
+`inc/media.php` reads `inc/data/media.json`, one entry per photograph (title, file, widths, size, alt, author, source, page, licence). `murtadd_photo( $key, $args )` prints a `<picture>` with an AVIF source and a WebP image, both from `assets/images/photos/<file>-<width>.<ext>`; it prints nothing when the Content tab's Photographs switch is off, the key is unknown or a file is missing. `murtadd_photo_credits( $keys )` prints the closed credit list that `front-page.php` shows above the footer. The theme uses five keys: `home-hero`, `category-intellectual`, `category-scriptural`, `category-emotional` and `category-identity` (the card key is `category-` plus the term slug). `assets/css/photos.css` styles them and loads only while the switch is on. Every raster file in the theme is AVIF or WebP; `tests/MediaTest.php` fails on any other raster except the platform icons and `screenshot.png`.
+
+`assets/css/labels.css` sets the small uppercase labels in Bebas Neue (`--murtadd-font-label`, declared in `tokens.css` with a `size-adjust` of 128% so each label keeps the size its own rule sets). It loads after every section stylesheet. `mobile-first.css` comes later still, at hook priority 99, but it changes sizes and spacing only, never a font family. Bebas Neue has one weight, so the file fixes the weight at 400 and turns off synthetic bold. A letter it lacks, such as a dot-below consonant, falls back to Public Sans inside the label.
 
 ## Performance
 
