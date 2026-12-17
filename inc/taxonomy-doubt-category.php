@@ -85,8 +85,7 @@ function murtadd_redirect_legacy_doubt_category() {
 
 	$term = get_term_by( 'slug', sanitize_title( $m[1] ), 'murtadd_doubt_category' );
 	if ( $term && ! is_wp_error( $term ) ) {
-		wp_safe_redirect( get_term_link( $term ), 301 );
-		exit;
+		murtadd_permanent_redirect( get_term_link( $term ), $path );
 	}
 }
 add_action( 'template_redirect', 'murtadd_redirect_legacy_doubt_category' );
@@ -202,8 +201,7 @@ function murtadd_redirect_legacy_kind_urls() {
 
 	$term = get_term_by( 'slug', sanitize_title( $m[1] ), 'murtadd_doubt_category' );
 	if ( $term && ! is_wp_error( $term ) ) {
-		wp_safe_redirect( get_term_link( $term ), 301 );
-		exit;
+		murtadd_permanent_redirect( get_term_link( $term ), $path );
 	}
 }
 add_action( 'template_redirect', 'murtadd_redirect_legacy_kind_urls' );

@@ -19,6 +19,11 @@ In the running text of a single entry, the first mention of a known phrase links
 - **Extra phrases** — one per line, `phrase | /path/` for this site or `phrase | https://…` for this site or another site. Tried before the shared list, so they win. Any other host, or a line in another shape, is dropped on save.
 - **Never link on** — slugs of entries or pages that get no contextual links.
 
+## Reading (`murtadd_reading`)
+- **Abstract box**: on, style (modern, academic, minimal, card, ruled, editorial, summary, bulletin), font, corner radius, five colours (accent, background, background far end, text, title; empty follows the theme), lift on hover, structured data. Use `[abstract title="Abstract" subtitle="" style="card" title_tag="h2"]text[/abstract]`; the colour attributes `bg_color`, `bg_color_end`, `text_color`, `title_color` and `accent_color` override one box.
+- **Citation box**: on, show on entries (doubts, rebuttals, Journal posts, guides), the opening style, which of the 20 styles and six exports are offered, the copy button. `[cite]` prints the box anywhere: `style`, `formats`, `exclude_formats`, `show_copy`, `show_export` and `page` (an entry's ID). The author is the site name.
+- **End mark**: on, symbol, colour, shortest piece in words, hidden on phones. Rebuttals, Journal posts, guides and letters only.
+
 ## Content display (`murtadd_content_display`)
 - **Short response word cap** — soft cap for the doubt editor's live word count (default 400; warns, never blocks).
 - **"If you are struggling" notice** — toggle for the crisis-support block on Emotional and Identity doubt pages.
@@ -33,7 +38,7 @@ In the running text of a single entry, the first mention of a known phrase links
 - **Reading progress bar** (`progress_bar`, on): a thin bar that fills as the reader moves through an entry. **Bar colour** (`progress_colour`, empty = the accent), **Height** (`progress_height`, 2 to 12 pixels, default 3), **Edge** (`progress_position`, top or bottom; at the top it starts below the admin bar) and **Entry types** (`progress_types`, default rebuttals, guides, posts and pages). Doubts are never offered and are refused if saved: they are short by design. The bar is `role="progressbar"`, labelled, with its values, and cannot be focused. A static front page counts as a page. Until the bar is saved here, the plugin's saved options (`rp_settings`) are used. Stands down while the Reading Progress Bar plugin is active.
 
 ## Search addresses (`murtadd_search`, on the Content tab)
-- **Readable addresses** (`pretty`, on): `/?s=term` answers with a 301 to `/search/term/`, keeping the page number (`/search/term/page/2/`) and any other argument. An empty search is never redirected.
+- **Readable addresses** (`pretty`, on): the theme links to `/search/term/` and `/search/term/page/2/`. `/?s=term` is not redirected, since every 301 goes through Rank Math and one per search term does not belong in its list.
 - **Base word** (`base`, `search`): lowercase letters, numbers, hyphens and underscores (`sanitize_key`). A word the site already routes, such as `doubts` or `topic`, is refused and the old base kept. Also editable as **Search base** in Settings, Permalinks, as the Pretty Search Permalinks plugin had it. The plugin's saved base is imported. A changed base rebuilds the rewrite rules once; otherwise they are rebuilt only on a version change. Stands down while the plugin is active.
 
 ## Unlisting (editor sidebar, Quick Edit, Bulk Edit)
@@ -44,7 +49,7 @@ An **Unlist** box on every public post type. An unlisted entry opens from its ow
 
 ## Security (`murtadd_security`)
 Each switch is independent.
-- **Author names** (on) — closes the REST user list to visitors (logged-in users keep it; the block editor needs it), `?author=` addresses and author archives (301 to the home page), and the users sitemap. Feeds and oEmbed name the author from the Profiles tab, or the site. wp-admin keeps the real names.
+- **Author names** (on) — closes the REST user list to visitors (logged-in users keep it; the block editor needs it), `?author=` addresses and author archives (sent to the home page through Rank Math; 404 without it), and the users sitemap. Feeds and oEmbed name the author from the Profiles tab, or the site. wp-admin keeps the real names.
 - **XML-RPC** (off) — `xmlrpc.php` answers no method, and the `X-Pingback` header and RSD link go. Switch it back on only for the WordPress mobile app or Jetpack.
 - **Security headers** (on) — `X-Content-Type-Options: nosniff`, `Referrer-Policy: strict-origin-when-cross-origin`, `X-Frame-Options: SAMEORIGIN`, `Permissions-Policy` (camera, microphone, geolocation, payment, USB off). A header the server already sends is not sent again. Filter: `murtadd_security_headers`.
 - **Private login address** (empty, so off) — once saved, the login screen moves there and `wp-login.php`, `wp-register.php` and wp-admin show a page not found to anyone not logged in. A reserved, malformed or page-colliding address is refused on save and the previous one kept; the addresses of the pages the theme creates (Home, Start Here, Irtidad, About, FAQ, Contact, Privacy) are reserved even before the page exists. **Locked out:** add `define( 'MURTADD_HIDE_LOGIN', false );` to `wp-config.php`, log in at `wp-login.php`, clear the field, remove the line. Stands down while the WPS Hide Login plugin is active.

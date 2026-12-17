@@ -1,0 +1,102 @@
+{
+	"apa": {
+		"name": "APA",
+		"full": "American Psychological Association",
+		"template": "{author}. ({publication_date}). {title}. <em>{sitename}</em>. {permalink}"
+	},
+	"mla": {
+		"name": "MLA",
+		"full": "Modern Language Association",
+		"template": "{author}. \"{title}.\" <em>{sitename}</em>, {publication_date}, {permalink}"
+	},
+	"chicago": {
+		"name": "Chicago",
+		"full": "Chicago Manual of Style",
+		"template": "{author}. \"{title}.\" <em>{sitename}</em>. Last modified {date}. {permalink}"
+	},
+	"harvard": {
+		"name": "Harvard",
+		"full": "Harvard referencing",
+		"template": "{author}. ({publication_date}). {title}. <em>{sitename}</em>. Available at: {permalink} (Accessed: {date})"
+	},
+	"vancouver": {
+		"name": "Vancouver",
+		"full": "Vancouver system",
+		"template": "{author}. {title}. <em>{sitename}</em>. {publication_date}; [cited {date}]. Available from: {permalink}"
+	},
+	"ieee": {
+		"name": "IEEE",
+		"full": "Institute of Electrical and Electronics Engineers",
+		"template": "{author}, \"{title},\" <em>{sitename}</em>, {publication_date}. [Online]. Available: {permalink}. [Accessed: {date}]"
+	},
+	"ama": {
+		"name": "AMA",
+		"full": "American Medical Association",
+		"template": "{author}. {title}. <em>{sitename}</em>. Published {publication_date}. Accessed {date}. {permalink}"
+	},
+	"asa": {
+		"name": "ASA",
+		"full": "American Sociological Association",
+		"template": "{author}. {publication_date}. \"{title}.\" <em>{sitename}</em>. Retrieved {date} ({permalink})"
+	},
+	"turabian": {
+		"name": "Turabian",
+		"full": "Turabian",
+		"template": "{author}. \"{title}.\" <em>{sitename}</em>. {publication_date}. {permalink}"
+	},
+	"wikipedia": {
+		"name": "Wikipedia",
+		"full": "Wikipedia cite web template",
+		"template": "{{cite web |url={permalink_url} |title={title} |website={sitename} |author={author} |date={publication_date_dmy} |access-date={date_dmy} |language={language}}}"
+	},
+	"acs": {
+		"name": "ACS",
+		"full": "American Chemical Society",
+		"template": "{author}. {title}. <em>{sitename}</em> [Online] {publication_date}. {permalink} (accessed {date})."
+	},
+	"aip": {
+		"name": "AIP",
+		"full": "American Institute of Physics",
+		"template": "{author}, \"{title},\" <em>{sitename}</em> {publication_year}. [Online]. Available: {permalink}"
+	},
+	"nlm": {
+		"name": "NLM",
+		"full": "National Library of Medicine",
+		"template": "{author}. {title}. <em>{sitename}</em> [Internet]. {publication_date} [cited {date}]. Available from: {permalink}"
+	},
+	"aaa": {
+		"name": "AAA",
+		"full": "American Anthropological Association",
+		"template": "{author} {publication_date} {title}. <em>{sitename}</em>, electronic document, {permalink}, accessed {date}."
+	},
+	"apsa": {
+		"name": "APSA",
+		"full": "American Political Science Association",
+		"template": "{author}. {publication_date}. \"{title}.\" <em>{sitename}</em>. {permalink} (accessed {date})."
+	},
+	"oscola": {
+		"name": "OSCOLA",
+		"full": "Oxford University Standard for Citation of Legal Authorities",
+		"template": "{author}, '{title}' (<em>{sitename}</em>, {publication_date}) &lt;{permalink}&gt; accessed {date}"
+	},
+	"nature": {
+		"name": "Nature",
+		"full": "Nature",
+		"template": "{author}. {title}. <em>{sitename}</em> {permalink} ({publication_date})."
+	},
+	"acm": {
+		"name": "ACM",
+		"full": "Association for Computing Machinery",
+		"template": "{author}. {publication_date}. {title}. <em>{sitename}</em>. Retrieved {date} from {permalink}"
+	},
+	"bluebook": {
+		"name": "Bluebook",
+		"full": "The Bluebook",
+		"template": "{author}, <em>{title}</em>, {sitename} ({publication_date}), {permalink}."
+	},
+	"iso690": {
+		"name": "ISO 690",
+		"full": "ISO 690",
+		"template": "{author}. {title}. <em>{sitename}</em> [online]. {publication_date} [viewed {date}]. Available from: {permalink}"
+	}
+}

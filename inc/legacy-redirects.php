@@ -192,7 +192,6 @@ function murtadd_legacy_redirects() {
 		return; // Target missing: let the 404 stand rather than chain to another.
 	}
 
-	wp_safe_redirect( $url, 301 );
-	exit;
+	murtadd_permanent_redirect( $url, '/' . $path . '/' );
 }
 add_action( 'template_redirect', 'murtadd_legacy_redirects' );

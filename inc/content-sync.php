@@ -880,8 +880,7 @@ function murtadd_superseded_redirect() {
 		$pairs = murtadd_superseded_pairs();
 		$id    = (int) get_queried_object_id();
 		if ( isset( $pairs[ $id ] ) ) {
-			wp_safe_redirect( get_permalink( $pairs[ $id ] ), 301 );
-			exit;
+			murtadd_permanent_redirect( get_permalink( $pairs[ $id ] ), (string) wp_parse_url( get_permalink( $id ), PHP_URL_PATH ) );
 		}
 	}
 }
@@ -900,8 +899,7 @@ function murtadd_superseded_redirect_trashed() {
 		if ( isset( $pairs[ $slug ] ) ) {
 			$new = get_page_by_path( $pairs[ $slug ], OBJECT, $type );
 			if ( $new && 'publish' === $new->post_status ) {
-				wp_safe_redirect( get_permalink( $new ), 301 );
-				exit;
+				murtadd_permanent_redirect( get_permalink( $new ), (string) wp_parse_url( esc_url_raw( wp_unslash( $_SERVER['REQUEST_URI'] ?? '' ) ), PHP_URL_PATH ) );
 			}
 		}
 	}

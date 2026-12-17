@@ -3,8 +3,8 @@
  * Readable search addresses.
  *
  * Turns /?s=apostasy into /search/apostasy/. WordPress already routes
- * /search/term/ and /search/term/page/2/; the theme adds the 301 from the
- * query-string form and a base word set in Settings, Permalinks (as the
+ * /search/term/ and /search/term/page/2/; the theme links to the
+ * readable form, with a base word set in Settings, Permalinks (as the
  * plugin did) or on the Content tab of Theme Options. Both edit the same
  * option, murtadd_search.
  *
@@ -132,46 +132,11 @@ function murtadd_search_url( $term, $paged = 1 ) {
 	return home_url( user_trailingslashit( '/' . $path ) );
 }
 
-/**
- * Redirects /?s=term to /base/term/ with a 301, keeping the page number and
- * any other query argument. An empty search is left where it is.
- *
- * @return void
+/*
+ * There is no redirect from /?s=term to /base/term/. Every 301 goes through
+ * Rank Math (inc/redirects.php), and one redirect per search term does not belong
+ * in its list. The search form and every theme link use the readable address.
  */
-function murtadd_redirect_search() {
-	global $wp_rewrite;
-
-	if ( ! murtadd_pretty_search_enabled() || is_admin() || ! is_search() || ! is_object( $wp_rewrite ) || ! $wp_rewrite->using_permalinks() ) {
-		return;
-	}
-
-	// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only redirect of a public search.
-	if ( ! isset( $_GET['s'] ) ) {
-		return;
-	}
-
-	$term = (string) get_query_var( 's' );
-
-	if ( '' === trim( $term ) ) {
-		return;
-	}
-
-	$url = murtadd_search_url( $term, (int) get_query_var( 'paged' ) );
-
-	// phpcs:ignore WordPress.Security.NonceVerification.Recommended
-	$args = wp_unslash( $_GET );
-	unset( $args['s'], $args['paged'] );
-	$args = murtadd_search_clean_args( $args );
-
-	if ( $args ) {
-		// Arrays such as post_type[] stay arrays.
-		$url .= ( false === strpos( $url, '?' ) ? '?' : '&' ) . http_build_query( $args, '', '&', PHP_QUERY_RFC3986 );
-	}
-
-	wp_safe_redirect( $url, 301 );
-	exit;
-}
-add_action( 'template_redirect', 'murtadd_redirect_search', 1 );
 
 /**
  * The Search base field on Settings, Permalinks, saved when that screen is

@@ -14,6 +14,18 @@ An upload straight into the live folder is riskier. While one of the files in `i
 
 Never upload WordPress core to a live folder without `wp-config.php` in place. The installer answers anyone in that state.
 
+## 1.66.0 → 1.67.0
+
+Replace the theme files and clear any page cache. Nothing else to do.
+
+What changed for you: doubts, rebuttals, Journal posts and guides end with a "Cite this page" box, rebuttals, Journal posts, guides and letters end with a small symbol, and the `[abstract]` and `[cite]` shortcodes work. Everything is on the new Reading tab. If the Abstract Box, CitePress or Endmark plugin is still active, the theme leaves that feature to it; deactivate the plugin to use the theme's own, then check Reading. The plugins' own settings are not imported.
+
+## 1.65.0 → 1.66.0
+
+Replace the theme files and clear any page cache. One step: in Rank Math, switch Redirections on.
+
+What changed for you: the theme sends no 301 of its own. Old addresses, renamed slugs, replaced entries and the retired doubt-category addresses redirect only while Rank Math, with its Redirections module, is active. The theme adds each one to Rank Math's list the first time it is visited, so it appears under Rank Math, Redirections. With Rank Math off, those addresses answer 404. `/?s=term` is no longer redirected.
+
 ## 1.64.0 → 1.65.0
 
 Replace the theme files and clear any page cache. Nothing else to do.

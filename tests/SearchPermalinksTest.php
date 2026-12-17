@@ -41,15 +41,8 @@ final class SearchPermalinksTest extends TestCase {
 		unset( $GLOBALS['wp_rewrite'] );
 	}
 
-	private function redirect( array $get, array $vars ) {
-		$_GET                               = $get;
-		$GLOBALS['murtadd_test_query_vars'] = $vars;
-		try {
-			murtadd_redirect_search();
-		} catch ( MurtaddTestRedirect $r ) {
-			return array( $r->url, $r->status );
-		}
-		return null;
+	public function test_the_search_sends_no_301() {
+		$this->assertFalse( function_exists( 'murtadd_redirect_search' ), 'Every 301 goes through Rank Math; none is sent per search term.' );
 	}
 
 	public function test_base_defaults_and_imports_the_plugin_base() {
@@ -67,33 +60,6 @@ final class SearchPermalinksTest extends TestCase {
 		$this->assertSame( 1, murtadd_test_hook_priority( 'init', 'murtadd_apply_search_base' ), 'Before the rules are built.' );
 	}
 
-	public function test_query_string_search_gets_a_301() {
-		$this->assertSame( array( 'https://murtadd.org/search/apostasy/', 301 ), $this->redirect( array( 's' => 'apostasy' ), array( 's' => 'apostasy' ) ) );
-	}
-
-	public function test_pagination_and_arguments_survive() {
-		$r = $this->redirect( array( 's' => 'apostasy', 'paged' => '2' ), array( 's' => 'apostasy', 'paged' => 2 ) );
-		$this->assertSame( 'https://murtadd.org/search/apostasy/page/2/', $r[0] );
-
-		$r = $this->redirect( array( 's' => 'two words', 'post_type' => 'murtadd_doubt' ), array( 's' => 'two words' ) );
-		$this->assertStringStartsWith( 'https://murtadd.org/search/two%20words/', $r[0] );
-		$this->assertStringContainsString( 'murtadd_doubt', $r[0] );
-	}
-
-	public function test_empty_search_is_not_redirected() {
-		$this->assertNull( $this->redirect( array( 's' => '' ), array( 's' => '' ) ) );
-		$this->assertNull( $this->redirect( array( 's' => '  ' ), array( 's' => '  ' ) ) );
-	}
-
-	public function test_readable_address_is_not_redirected_again() {
-		$this->assertNull( $this->redirect( array(), array( 's' => 'apostasy' ) ) );
-	}
-
-	public function test_switched_off_means_no_redirect() {
-		$GLOBALS['murtadd_options']['murtadd_search'] = array( 'pretty' => 0, 'base' => 'search' );
-		$this->assertNull( $this->redirect( array( 's' => 'apostasy' ), array( 's' => 'apostasy' ) ) );
-	}
-
 	public function test_flush_only_when_the_base_changes() {
 		$GLOBALS['murtadd_options']['murtadd_search']          = array( 'pretty' => 1, 'base' => 'search' );
 		$GLOBALS['murtadd_options']['murtadd_rewrite_version'] = MURTADD_VERSION;
@@ -103,11 +69,6 @@ final class SearchPermalinksTest extends TestCase {
 		$this->assertArrayNotHasKey( 'murtadd_rewrite_version', $GLOBALS['murtadd_options'], 'Changed: rebuilt once.' );
 		$this->assertSame( array( 'pretty' => 1, 'base' => 'cari' ), $out, 'Settings, Permalinks leaves the switch alone.' );
 		$this->assertSame( array( 'pretty' => 1, 'base' => 'search' ), murtadd_sanitize_search( null ) );
-	}
-
-	public function test_array_arguments_stay_arrays() {
-		$r = $this->redirect( array( 's' => 'apostasy', 'post_type' => array( 'murtadd_doubt', 'murtadd_rebuttal' ), 'junk' => array( array() ) ), array( 's' => 'apostasy' ) );
-		$this->assertSame( 'https://murtadd.org/search/apostasy/?post_type%5B0%5D=murtadd_doubt&post_type%5B1%5D=murtadd_rebuttal', $r[0] );
 	}
 
 	public function test_reserved_bases_are_refused() {

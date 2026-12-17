@@ -1,0 +1,86 @@
+/* The citation box. Colours come from the theme tokens, so the Colours tab sets them. */
+.murtadd-citation {
+	margin: 2rem 0 1rem;
+	padding: 1rem 1.25rem;
+	border: 1px solid var(--murtadd-border, #e3e3e3);
+	border-inline-start: 3px solid var(--murtadd-accent, #0f6e56);
+	border-radius: 6px;
+	background: var(--murtadd-surface, #ffffff);
+	font-family: var(--murtadd-font-sans, system-ui, sans-serif);
+	font-size: 0.9375rem;
+	color: var(--murtadd-text, #1a1a1a);
+}
+
+.murtadd-citation__title {
+	margin: 0 0 0.5rem;
+	font-family: var(--murtadd-font-label, var(--murtadd-font-sans, system-ui, sans-serif));
+	font-size: 1rem;
+	font-weight: 400;
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
+	color: var(--murtadd-accent, #0f6e56);
+}
+
+.murtadd-citation__pick {
+	margin: 0 0 0.5rem;
+	font-size: 0.875rem;
+	color: var(--murtadd-text-muted, #5a5a5a);
+}
+
+.murtadd-citation__pick select {
+	margin-inline-start: 0.35rem;
+	padding: 0.15rem 0.4rem;
+	border: 1px solid var(--murtadd-border, #e3e3e3);
+	border-radius: 4px;
+	background: var(--murtadd-surface, #ffffff);
+	color: inherit;
+	font: inherit;
+}
+
+.murtadd-citation__text {
+	margin: 0 0 0.75rem;
+	line-height: 1.55;
+	overflow-wrap: anywhere;
+	user-select: all;
+}
+
+.murtadd-citation__actions {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0.5rem;
+}
+
+.murtadd-citation__button {
+	padding: 0.3rem 0.75rem;
+	border: 1px solid var(--murtadd-accent, #0f6e56);
+	border-radius: 4px;
+	background: transparent;
+	color: var(--murtadd-accent, #0f6e56);
+	font: inherit;
+	font-size: 0.8125rem;
+	cursor: pointer;
+}
+
+.murtadd-citation__button:hover,
+.murtadd-citation__button:focus-visible {
+	background: var(--murtadd-accent, #0f6e56);
+	color: var(--murtadd-surface, #ffffff);
+}
+
+.murtadd-citation__button[hidden],
+.murtadd-citation__pick select[hidden] {
+	display: none;
+}
+
+.murtadd-citation__status {
+	font-size: 0.8125rem;
+	color: var(--murtadd-text-muted, #5a5a5a);
+}
+
+@media print {
+	.murtadd-citation__actions,
+	.murtadd-citation__pick {
+		display: none;
+	}
+}

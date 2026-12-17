@@ -7,7 +7,7 @@ A classic-template child theme of Twenty Twenty-Five for **murtadd.org**.
 | Theme slug | `murtadd` |
 | Text domain | `murtadd` |
 | Parent | `twentytwentyfive` |
-| Version | 1.65.0 |
+| Version | 1.67.0 |
 | Author | Langgam Fikir Enterprise |
 | Licence | GNU General Public License v3 or later; the full text is in `LICENSE` |
 | Requires WP | 6.4+ |
@@ -139,6 +139,7 @@ Appearance → Theme Options, capability `manage_options`. Each tab keeps its ow
 | Tab | Option |
 |---|---|
 | Setup | none; reports what exists and creates what is missing |
+| Reading | `murtadd_reading` (the abstract box, the citation box and the end mark; every switch on by default) |
 | Content | `murtadd_content_display` (the `show_photos` switch for the photographs; with the Journal posts switches `journal_answer_box`, `journal_contents`, `journal_mid_next` and `journal_related`), `murtadd_search` |
 | Topics & schools | none; links to the term screens |
 | Linked sites | `murtadd_cross_links` |
@@ -207,7 +208,7 @@ While one of the files `murtadd_theme_files()` lists, or `inc/seed-data.php`, is
 
 ### Accounts and XML-RPC
 
-Visitors get no REST user routes, and author archives and `?author=` answer with a 301 to the home page. Account names leave the feeds, oEmbed and the users sitemap. XML-RPC is off, with its pingback header and RSD link.
+Visitors get no REST user routes, and author archives and `?author=` go to the home page through Rank Math's redirects, and answer 404 without it. Account names leave the feeds, oEmbed and the users sitemap. XML-RPC is off, with its pingback header and RSD link.
 
 Every switch is on the Security tab and reads through `murtadd_security( $key )`.
 
@@ -340,7 +341,9 @@ Full detail in [setup.md](setup.md).
 
 ## Photographs and labels
 
-`inc/media.php` reads `inc/data/media.json`, one entry per photograph (title, file, widths, size, alt, author, source, page, licence). `murtadd_photo( $key, $args )` prints a `<picture>` with an AVIF source and a WebP image, both from `assets/images/photos/<file>-<width>.<ext>`; it prints nothing when the Content tab's Photographs switch is off, the key is unknown or a file is missing. `murtadd_photo_credits( $keys )` prints the closed credit list that `front-page.php` shows above the footer. `murtadd_the_banner()` prints a 4:1 banner with a credit line above the header of doubts, rebuttals, Journal posts and guides; `murtadd_banner_key()` picks `banner-<slug>` from the doubt category, then the topic, and falls back to `banner-default`. The home page uses five keys: `home-hero`, `category-intellectual`, `category-scriptural`, `category-emotional` and `category-identity` (the card key is `category-` plus the term slug). Entries use seven `banner-*` keys: five re-crops of those photographs (`banner-intellectual`, `banner-scriptural`, `banner-emotional`, `banner-identity`, `banner-default`), the Long Room for `banner-reason-and-faith` and the manuscript for `banner-hadith-authenticity`. `assets/css/photos.css` styles them and loads only while the switch is on. Every raster file in the theme is AVIF or WebP; `tests/MediaTest.php` fails on any other raster except the platform icons and `screenshot.png`.
+`inc/media.php` reads `inc/data/media.json`, one entry per photograph (title, file, widths, size, alt, author, source, page, licence). `murtadd_photo( $key, $args )` prints a `<picture>` with an AVIF source and a WebP image, both from `assets/images/photos/<file>-<width>.<ext>`; it prints nothing when the Content tab's Photographs switch is off, the key is unknown or a file is missing. `murtadd_photo_credits( $keys )` prints the closed credit list that `front-page.php` shows above the footer. `murtadd_the_banner()` prints a 4:1 banner with a credit line above the header of doubts, rebuttals, Journal posts and guides; `murtadd_banner_key()` picks `banner-<slug>` from the doubt category, then the topic, and falls back to `banner-default`. The home page uses five keys: `home-hero`, `category-intellectual`, `category-scriptural`, `category-emotional` and `category-identity` (the card key is `category-` plus the term slug). Entries use seven `banner-*` keys: five re-crops of those photographs (`banner-intellectual`, `banner-scriptural`, `banner-emotional`, `banner-identity`, `banner-default`), the Long Room for `banner-reason-and-faith` and the manuscript for `banner-hadith-authenticity`. `assets/css/photos.css` styles them and loads only while the switch is on.
+
+**Reading** (`inc/reading.php`, `inc/abstract-box.php`, `inc/citation.php`, `inc/endmark.php`). Three features that began as the Abstract Box, CitePress and Endmark plugins (the owner's own, GPL), built in and on by default. `inc/reading.php` holds the option `murtadd_reading`, its defaults and sanitiser (`murtadd_reading( $key )` reads one value), the stylesheets and script, and the Reading tab. The abstract box is the `[abstract]` shortcode in eight styles (`assets/css/abstract-box.css`, driven by `--ab-*` custom properties that fall back to the theme tokens), with a `WebPageElement` carrying `abstract`, printed in `wp_head` or, with Rank Math's schema module on, added to its graph; filter `murtadd_abstract_schema`. The citation box (`murtadd_citation_box()`, the `[cite]` shortcode and `murtadd_the_citation()`, which `single-murtadd_doubt.php`, `single-murtadd_rebuttal.php` and `single.php` call) fills the 20 templates in `inc/data/citation-formats.json`; the author is `get_bloginfo( 'name' )`, filter `murtadd_citation_author`, filter `murtadd_citation_formats`, `murtadd_citation_types`. `assets/js/citation.js` adds the style picker, the copy button and the six exports, built in the browser; nothing is sent anywhere. The end mark (`murtadd_endmark_filter()`, `the_content` at 40) goes inside the last `</p>` of the types in `murtadd_endmark_types`; a doubt's text is not post content, so doubts carry none. Each feature steps aside while its plugin is active: `ABSTRACT_BOX_VERSION`, `CITEPRESS_VERSION`, the `Endmark_Plugin` class. Not carried over from CitePress: its analytics and consent table, the inline and bibliography shortcodes, and its extra meta tags; not carried over from Abstract Box: the block-editor block. Pinned in `tests/ReadingTest.php`. Every raster file in the theme is AVIF or WebP; `tests/MediaTest.php` fails on any other raster except the platform icons and `screenshot.png`.
 
 `assets/css/labels.css` sets the small uppercase labels in Bebas Neue (`--murtadd-font-label`, declared in `tokens.css` with a `size-adjust` of 128% so each label keeps the size its own rule sets). It loads after every section stylesheet. `mobile-first.css` comes later still, at hook priority 99, but it changes sizes and spacing only, never a font family. Bebas Neue has one weight, so the file fixes the weight at 400 and turns off synthetic bold. A letter it lacks, such as a dot-below consonant, falls back to Public Sans inside the label.
 
