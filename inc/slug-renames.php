@@ -234,16 +234,17 @@ function murtadd_redirect_renamed_slugs() {
 		return; // Target missing: let the 404 stand rather than chain to another.
 	}
 
-	$query = (string) wp_parse_url( $uri, PHP_URL_QUERY );
+	$stored = $url; // Rank Math keeps the bare target, never one visitor's query.
+	$query  = (string) wp_parse_url( $uri, PHP_URL_QUERY );
 	if ( '' !== $query ) {
 		$url .= ( false === strpos( $url, '?' ) ? '?' : '&' ) . $query;
 	}
 
 	if ( 301 === $status ) {
-		murtadd_permanent_redirect( $url, $path );
+		murtadd_permanent_redirect( $url, $path, $stored );
 		return;
 	}
-	wp_safe_redirect( $url, $status );
+	wp_safe_redirect( $url, 302 );
 	exit;
 }
 add_action( 'template_redirect', 'murtadd_redirect_renamed_slugs' );

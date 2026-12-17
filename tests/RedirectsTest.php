@@ -20,21 +20,22 @@ final class RedirectsTest extends TestCase {
 		$this->assertFalse( murtadd_permanent_redirect( 'https://murtadd.org/somewhere/', '/old/' ), 'No redirect and no exit: the request carries on.' );
 	}
 
+	/** A redirect call whose status is anything but a literal 302 (or none). */
+	private const NOT_302 = '/(?:wp_redirect|wp_safe_redirect)\([^;]*,\s*+(?!302\s*\))[^,;()]+\)\s*;/';
+
 	public function test_no_module_sends_a_301_of_its_own() {
 		$root = dirname( __DIR__ );
-		foreach ( glob( $root . '/inc/*.php' ) as $file ) {
+		foreach ( array_merge( glob( $root . '/inc/*.php' ), glob( $root . '/*.php' ) ) as $file ) {
 			if ( basename( $file ) === 'redirects.php' ) {
 				continue;
 			}
-			$this->assertDoesNotMatchRegularExpression( '/(wp_redirect|wp_safe_redirect)\([^;]*,\s*301\s*\)/', (string) file_get_contents( $file ), basename( $file ) );
-		}
-		foreach ( glob( $root . '/*.php' ) as $file ) {
-			$this->assertDoesNotMatchRegularExpression( '/(wp_redirect|wp_safe_redirect)\([^;]*,\s*301\s*\)/', (string) file_get_contents( $file ), basename( $file ) );
+			$this->assertDoesNotMatchRegularExpression( self::NOT_302, (string) file_get_contents( $file ), basename( $file ) . ': a status other than a literal 302.' );
 		}
 	}
 
 	public function test_the_gate_is_the_only_sender() {
 		$src = (string) file_get_contents( dirname( __DIR__ ) . '/inc/redirects.php' );
+		$this->assertSame( 1, preg_match_all( '/\bwp_(?:safe_)?redirect\(/', $src ), 'One redirect call in the gate, and it is the 301.' );
 		$this->assertSame( 1, substr_count( $src, 'wp_safe_redirect( $url, 301 )' ) );
 		$this->assertStringContainsString( "'redirects'", (string) file_get_contents( dirname( __DIR__ ) . '/functions.php' ) );
 	}

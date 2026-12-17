@@ -29,7 +29,7 @@ function murtadd_redirections_active() {
 	if ( class_exists( '\RankMath\Helper' ) && method_exists( '\RankMath\Helper', 'is_module_active' ) ) {
 		return (bool) \RankMath\Helper::is_module_active( 'redirections' );
 	}
-	return true;
+	return false; // Fail closed: without Rank Math's own check the theme sends nothing.
 }
 
 /**
@@ -65,15 +65,16 @@ function murtadd_redirections_remember( $from, $to ) {
  * Send a 301 through Rank Math, or do nothing.
  *
  * @param string $url  Where to send the visitor.
- * @param string $from Request path to remember in Rank Math; empty to skip it.
+ * @param string $from  Request path to remember in Rank Math; empty to skip it.
+ * @param string $store Target to remember when it differs from $url, such as the bare address when $url carries the visitor's query.
  * @return bool False when Rank Math does not own redirects here; the caller carries on.
  */
-function murtadd_permanent_redirect( $url, $from = '' ) {
+function murtadd_permanent_redirect( $url, $from = '', $store = '' ) {
 	if ( ! $url || ! murtadd_redirections_active() ) {
 		return false;
 	}
 	if ( '' !== $from ) {
-		murtadd_redirections_remember( $from, $url );
+		murtadd_redirections_remember( $from, '' !== $store ? $store : $url );
 	}
 	wp_safe_redirect( $url, 301 );
 	exit;

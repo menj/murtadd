@@ -899,7 +899,7 @@ function murtadd_superseded_redirect_trashed() {
 		if ( isset( $pairs[ $slug ] ) ) {
 			$new = get_page_by_path( $pairs[ $slug ], OBJECT, $type );
 			if ( $new && 'publish' === $new->post_status ) {
-				murtadd_permanent_redirect( get_permalink( $new ), (string) wp_parse_url( home_url( '/' ), PHP_URL_PATH ) . $slug . '/' );
+				murtadd_permanent_redirect( get_permalink( $new ), (string) wp_parse_url( esc_url_raw( wp_unslash( $_SERVER['REQUEST_URI'] ?? '' ) ), PHP_URL_PATH ) );
 			}
 		}
 	}
