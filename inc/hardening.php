@@ -109,8 +109,14 @@ function murtadd_hardening_author_archives() {
 		return;
 	}
 	if ( is_author() || isset( $_GET['author'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended
-		wp_safe_redirect( home_url( '/' ), 301 );
-		exit;
+		murtadd_permanent_redirect( home_url( '/' ) );
+		if ( is_author() ) {
+			// Rank Math is not sending the redirect: the archive answers 404 and names no one.
+			global $wp_query;
+			$wp_query->set_404();
+			status_header( 404 );
+			nocache_headers();
+		}
 	}
 }
 add_action( 'template_redirect', 'murtadd_hardening_author_archives', 1 );

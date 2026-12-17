@@ -3,7 +3,7 @@ Contributors: murtadd.org
 Requires at least: 6.4
 Tested up to: 6.8
 Requires PHP: 8.4
-Stable tag: 1.65.0
+Stable tag: 1.66.0
 License: GNU General Public License v3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -123,6 +123,9 @@ Bundled resources:
 * The site icon, the pixel book and envelope images, the calligraphy in assets/images and screenshot.png were made for this theme and are GPL v3 or later with it.
 
 == Changelog ==
+= 1.66.0 =
+* Every permanent redirect (301) now goes through Rank Math. With Rank Math or its Redirections module off, the theme sends none, and WordPress core's own canonical redirects are the only ones left. Old addresses, renamed slugs, replaced entries and the retired doubt-category addresses are the redirects affected. The readable search address no longer redirects /?s=term.
+
 = 1.65.0 =
 * Doubts, rebuttals, guides and Journal posts open with a wide photograph, credited under the image. It follows the doubt category or the topic, and an entry whose topic has no picture of its own gets the mosque interior from the home page. The "Photographs" switch turns these off too.
 
@@ -326,6 +329,9 @@ Bundled resources:
 See docs/changelog.md for earlier releases.
 
 == Upgrade Notice ==
+= 1.66.0 =
+Turn on Rank Math, Redirections, before you upload, or the old addresses stop redirecting. The theme sends no 301 of its own.
+
 = 1.65.0 =
 Replace the theme files and clear any page cache. Entries open with a photograph; switch it off under Theme Options, Content, Photographs.
 

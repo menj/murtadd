@@ -7,7 +7,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'MURTADD_VERSION', '1.65.0' );
+define( 'MURTADD_VERSION', '1.66.0' );
 
 /**
  * Asset suffix. Sources are served when SCRIPT_DEBUG is on, minified otherwise.
@@ -28,7 +28,7 @@ function murtadd_theme_files() {
 		'site-icon', 'activation', 'schema', 'schema-graph', 'rank-math', 'seo-title', 'seed-content',
 		'seed-guides', 'seed-journal', 'slug-renames', 'content-sync', 'search', 'search-permalinks', 'unlist', 'reading-progress',
 		'meta-tags', 'feeds', 'analytics', 'share', 'social-card', 'dashboard', 'relations', 'contextual-links',
-		'glossary', 'lanah', 'contact', 'quran-text', 'article', 'template-tags', 'media',
+		'glossary', 'lanah', 'contact', 'quran-text', 'article', 'template-tags', 'media', 'redirects',
 	);
 }
 

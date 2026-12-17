@@ -430,6 +430,7 @@ function wp_kses_post( $html ) {
 
 require_once __DIR__ . '/../inc/template-tags.php';
 require_once __DIR__ . '/../inc/media.php';
+require_once __DIR__ . '/../inc/redirects.php';
 require_once __DIR__ . '/../inc/contextual-links.php';
 require_once __DIR__ . '/../inc/quran-text.php';
 

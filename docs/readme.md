@@ -7,7 +7,7 @@ A classic-template child theme of Twenty Twenty-Five for **murtadd.org**.
 | Theme slug | `murtadd` |
 | Text domain | `murtadd` |
 | Parent | `twentytwentyfive` |
-| Version | 1.65.0 |
+| Version | 1.66.0 |
 | Author | Langgam Fikir Enterprise |
 | Licence | GNU General Public License v3 or later; the full text is in `LICENSE` |
 | Requires WP | 6.4+ |
@@ -207,7 +207,7 @@ While one of the files `murtadd_theme_files()` lists, or `inc/seed-data.php`, is
 
 ### Accounts and XML-RPC
 
-Visitors get no REST user routes, and author archives and `?author=` answer with a 301 to the home page. Account names leave the feeds, oEmbed and the users sitemap. XML-RPC is off, with its pingback header and RSD link.
+Visitors get no REST user routes, and author archives and `?author=` go to the home page through Rank Math's redirects, and answer 404 without it. Account names leave the feeds, oEmbed and the users sitemap. XML-RPC is off, with its pingback header and RSD link.
 
 Every switch is on the Security tab and reads through `murtadd_security( $key )`.
 

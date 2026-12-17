@@ -1,6 +1,6 @@
 # Murtadd: single source of truth
 
-Version 1.65.0 · Child theme of Twenty Twenty-Five · murtadd.org
+Version 1.66.0 · Child theme of Twenty Twenty-Five · murtadd.org
 
 ## What this theme is
 
@@ -53,6 +53,8 @@ Every `murtadd-` class a template emits must have a rule in a stylesheet that is
 
 **Breadcrumbs.** `murtadd_breadcrumb_trail()` (`inc/template-tags.php`) builds the trail and `murtadd_breadcrumbs()` prints it at the top of the entry or archive header, styled by `assets/css/breadcrumbs.css`. Doubt: Doubts, its doubt category. Rebuttal: Rebuttals, its topic. Fatwa entry: the fatwa index, its school; the index is left out while it has no published entry, as the navigation leaves it out. Letter: Letters. Page: its parent pages. Post: the posts page. Taxonomy and post-type archives: the archive above them. The BreadcrumbList is built from the same trail, so the two cannot disagree; switching breadcrumbs off on the Content tab removes both. With Rank Math's breadcrumbs on (`murtadd_rank_math_breadcrumbs_active()`), Rank Math's trail is shown and its BreadcrumbList stands. Pinned in `tests/BreadcrumbsTest.php`.
 
+**Owner decision, 2026-12-17** ("every 301 goes through Rank Math, if RM is off then 301 just doesnot exist with the exception of Wordpress core's own canonical redirects"): the theme sends no 301 of its own. `murtadd_permanent_redirect()` in `inc/redirects.php` is the only sender and stands down unless Rank Math's Redirections module is on. A new redirect uses it. The 302 for a pending rename and the admin screens' own redirects are not permanent redirects.
+
 **With Rank Math active** (`inc/rank-math.php`, detected by `RANK_MATH_VERSION`) nothing needs switching off by hand. The meta tags stand down, and the page carries one graph, Rank Math's. The theme's nodes go into it through `rank_math/json_ld` by one rule: a node is added only when the graph has no node of its family, and where it has one the theme fills empty fields (`about`, `citation`, `image`, and the author's `url`) and overwrites nothing. It removes nothing from Rank Math's graph. In practice a doubt adds its QAPage, a rebuttal's Article gains its Claim and sources, a fatwa entry's Article gains its subject and primary source, the front page adds nothing, and a BreadcrumbList is added only when Rank Math's graph has none. An empty Rank Math description is filled from the content model; search results and 404s stay noindex. With Rank Math's Schema module off, the theme prints its own graph as before. Pinned in `tests/RankMathTest.php`.
 
 ## Starter content
@@ -71,7 +73,7 @@ Two constraints on the data. Every Doubt's `related` slug must name a Rebuttal t
 |---|---|
 | changes, and the owner never edited the item | takes the new text and records the new fingerprint |
 | changes, and the owner edited it, or no fingerprint is recorded | leaves it; one notice lists it; Upkeep shows a diff and offers "Take the bundled text" or "Keep mine" |
-| is renamed (`inc/slug-renames.php`) | renames the post in place; ID, text, edits and record carry over; the old address answers 301 |
+| is renamed (`inc/slug-renames.php`) | renames the post in place; ID, text, edits and record carry over; the old address redirects through Rank Math |
 | is dropped, and untouched | moves it to the Trash, never deletes |
 | is dropped, and edited | leaves it and lists it |
 | is replaced (`supersedes`), and untouched | 301 to the new item, hidden from lists, search, feeds and sitemaps, noindex, then the Trash |

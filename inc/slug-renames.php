@@ -239,6 +239,10 @@ function murtadd_redirect_renamed_slugs() {
 		$url .= ( false === strpos( $url, '?' ) ? '?' : '&' ) . $query;
 	}
 
+	if ( 301 === $status ) {
+		murtadd_permanent_redirect( $url, $path );
+		return;
+	}
 	wp_safe_redirect( $url, $status );
 	exit;
 }
