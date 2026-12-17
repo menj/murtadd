@@ -1,5 +1,21 @@
 # Murtadd changelog
 
+## 1.67.0 (2026-12-17)
+
+Three reading features join the theme, on by default. No setting renamed, no content changed.
+
+### Added
+- `inc/reading.php`, `inc/abstract-box.php`, `inc/citation.php`, `inc/endmark.php`: the abstract box (`[abstract]`, eight styles, structured data), the citation box (`[cite]`, 20 styles from `inc/data/citation-formats.json`, a copy button and six exports) and the end mark. Each began as a plugin of the owner's (Abstract Box 2.2.9, CitePress 3.0.1, Endmark 4.4.0) and steps aside while that plugin is active.
+- A Reading tab in Theme Options with one option, `murtadd_reading`: switches, a style, a font and a radius for the abstract box, five colours that follow the theme when empty, the citation styles and exports offered, and the end mark's symbol, colour, minimum length and phone setting.
+- `assets/css/abstract-box.css`, `citation.css`, `endmark.css` and `assets/js/citation.js`, each with a `.min` twin. They load only on a page that uses them.
+- `tests/ReadingTest.php`, and `tests/bootstrap.php` stubs for the new helpers.
+
+### Changed
+- `single-murtadd_doubt.php`, `single-murtadd_rebuttal.php` and `single.php` print the citation box before the entry footer (after the sources on a post).
+
+### Not carried over
+- CitePress's analytics and consent table, its inline and bibliography shortcodes and its extra meta tags; Abstract Box's block-editor block.
+
 ## 1.66.0 (2026-12-17)
 
 Every 301 goes through Rank Math. No setting renamed, no content changed.

@@ -71,6 +71,8 @@ while ( have_posts() ) :
 			echo murtadd_article_next_step( 'end' ) . murtadd_article_related(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- built from escaped parts.
 		}
 		?>
+
+		<?php murtadd_the_citation(); ?>
 	</article>
 
 	<?php

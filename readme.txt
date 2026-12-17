@@ -3,7 +3,7 @@ Contributors: murtadd.org
 Requires at least: 6.4
 Tested up to: 6.8
 Requires PHP: 8.4
-Stable tag: 1.66.0
+Stable tag: 1.67.0
 License: GNU General Public License v3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -64,6 +64,7 @@ Everything is at Appearance, Theme Options. Pick a tab, or use the arrow keys on
 
 * Setup: shows which pages, menus and starter entries exist, and creates anything missing.
 * Content: the soft word cap for a doubt's short answer, the "If you are struggling" notice, breadcrumbs, the glossary, the scripture box in the rail, the fatwa index's default order (three cards), the contact form's recipient, the footer note, the parts of a Journal post ("In short", the contents, a one-line next step in the text, related posts), the reading progress bar and readable search addresses.
+* Reading: the abstract box (eight styles, colours, font, corner radius), the citation box (20 styles, copy button, six exports) and the end mark (symbol, colour, shortest piece). All three are on by default.
 * Topics & schools: links to the WordPress screens for topics and schools. The 4 doubt categories are locked.
 * Linked sites: the Compelling Evidence address, the counterpart link, the "Not sure where to start?" card, and the polemics address.
 * Contextual links: switches for links to this site and to other sites, sliders for how many a page gets, extra phrases and pages to skip.
@@ -123,6 +124,9 @@ Bundled resources:
 * The site icon, the pixel book and envelope images, the calligraphy in assets/images and screenshot.png were made for this theme and are GPL v3 or later with it.
 
 == Changelog ==
+= 1.67.0 =
+* Three reading features that were separate plugins now belong to the theme and are on by default. The abstract box ([abstract title="Abstract"]…[/abstract]) comes in eight styles. A citation box at the foot of doubts, rebuttals, Journal posts and guides gives the page in 20 citation styles, with a copy button and exports to BibTeX, RIS, EndNote, CSL JSON, CFF and Dublin Core; the author is the site name. An end mark closes the last paragraph of rebuttals, Journal posts, guides and letters. Everything is set on the new Reading tab.
+
 = 1.66.0 =
 * Every permanent redirect (301) now goes through Rank Math. With Rank Math or its Redirections module off, the theme sends none, and WordPress core's own canonical redirects are the only ones left. Old addresses, renamed slugs, replaced entries and the retired doubt-category addresses are the redirects affected. The readable search address no longer redirects /?s=term.
 
@@ -275,7 +279,7 @@ Bundled resources:
 
 = 1.54.0 =
 * Unlist any entry from its editor box, Quick Edit or Bulk Edit. It still opens from its own link, but no listing, search, feed or sitemap shows it, and it is marked noindex. Post lists gain an Unlisted column and an Unlisted view.
-* Searches move to readable addresses such as /search/apostasy/ with a permanent redirect. Set the base word in Settings, Permalinks or on the Content tab. An empty search is not redirected.
+* Searches use readable addresses such as /search/apostasy/. Set the base word in Settings, Permalinks or on the Content tab.
 * The reading progress bar, which only rebuttals had, is set on the Content tab: on or off, colour, height, top or bottom, and the entry types. It now runs on guides, Journal posts and pages too by default. Doubts never get it.
 * The [murtadd_social_icons] shortcode and the Profile icons pattern put the profile icons anywhere. Each icon is a 32-pixel target with a visible focus ring.
 
@@ -329,6 +333,9 @@ Bundled resources:
 See docs/changelog.md for earlier releases.
 
 == Upgrade Notice ==
+= 1.67.0 =
+Replace the theme files. If the Abstract Box, CitePress or Endmark plugin is active, the theme leaves that feature to it; deactivate the plugin to use the theme's own. Settings are on the new Reading tab.
+
 = 1.66.0 =
 Turn on Rank Math, Redirections, before you upload, or the old addresses stop redirecting. The theme sends no 301 of its own.
 

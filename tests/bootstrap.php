@@ -293,6 +293,9 @@ function get_post_field( $field, $post_id = 0 ) {
 	return 'post_name' === $field ? ( $GLOBALS['murtadd_test_slugs'][ $post_id ] ?? '' ) : '';
 }
 function get_post( $post_id = 0 ) {
+	if ( ! $post_id && isset( $GLOBALS['murtadd_view']['post'] ) ) {
+		return $GLOBALS['murtadd_view']['post'];
+	}
 	return (object) array( 'ID' => $post_id );
 }
 
@@ -431,6 +434,63 @@ function wp_kses_post( $html ) {
 require_once __DIR__ . '/../inc/template-tags.php';
 require_once __DIR__ . '/../inc/media.php';
 require_once __DIR__ . '/../inc/redirects.php';
+
+// ---- Reading: the abstract box, the citation box and the end mark. ----
+if ( ! class_exists( 'WP_Post' ) ) {
+	class WP_Post {
+		public $ID           = 0;
+		public $post_title   = '';
+		public $post_name    = '';
+		public $post_type    = 'post';
+		public $post_status  = 'publish';
+		public $post_content = '';
+		public $post_date    = '2026-03-05 10:00:00';
+	}
+}
+if ( ! function_exists( 'wp_date' ) ) {
+	function wp_date( $format, $ts = null ) {
+		return gmdate( $format, null === $ts ? time() : $ts );
+	}
+}
+if ( ! function_exists( 'get_post_time' ) ) {
+	function get_post_time( $format = 'U', $gmt = false, $post = null ) {
+		return gmdate( $format, strtotime( ( $post->post_date ?? '2026-03-05 10:00:00' ) . ' UTC' ) );
+	}
+}
+if ( ! function_exists( 'get_locale' ) ) {
+	function get_locale() {
+		return 'en_US';
+	}
+}
+if ( ! function_exists( 'selected' ) ) {
+	function selected( $a, $b, $echo = true ) {
+		return (string) $a === (string) $b ? ' selected="selected"' : '';
+	}
+}
+if ( ! function_exists( 'checked' ) ) {
+	function checked( $a, $b = true, $echo = true ) {
+		return (string) $a === (string) $b ? ' checked="checked"' : '';
+	}
+}
+if ( ! function_exists( 'shortcode_atts' ) ) {
+	function shortcode_atts( $defaults, $atts, $tag = '' ) {
+		return array_merge( $defaults, array_intersect_key( (array) $atts, $defaults ) );
+	}
+}
+if ( ! function_exists( 'do_shortcode' ) ) {
+	function do_shortcode( $content ) {
+		return $content;
+	}
+}
+if ( ! function_exists( 'in_the_loop' ) ) {
+	function in_the_loop() {
+		return true;
+	}
+}
+require_once __DIR__ . '/../inc/reading.php';
+require_once __DIR__ . '/../inc/abstract-box.php';
+require_once __DIR__ . '/../inc/citation.php';
+require_once __DIR__ . '/../inc/endmark.php';
 require_once __DIR__ . '/../inc/contextual-links.php';
 require_once __DIR__ . '/../inc/quran-text.php';
 

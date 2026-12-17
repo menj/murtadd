@@ -19,6 +19,11 @@ In the running text of a single entry, the first mention of a known phrase links
 - **Extra phrases** — one per line, `phrase | /path/` for this site or `phrase | https://…` for this site or another site. Tried before the shared list, so they win. Any other host, or a line in another shape, is dropped on save.
 - **Never link on** — slugs of entries or pages that get no contextual links.
 
+## Reading (`murtadd_reading`)
+- **Abstract box**: on, style (modern, academic, minimal, card, ruled, editorial, summary, bulletin), font, corner radius, five colours (accent, background, background far end, text, title; empty follows the theme), lift on hover, structured data. Use `[abstract title="Abstract" subtitle="" style="card" title_tag="h2"]text[/abstract]`; the colour attributes `bg_color`, `bg_color_end`, `text_color`, `title_color` and `accent_color` override one box.
+- **Citation box**: on, show on entries (doubts, rebuttals, Journal posts, guides), the opening style, which of the 20 styles and six exports are offered, the copy button. `[cite]` prints the box anywhere: `style`, `formats`, `exclude_formats`, `show_copy`, `show_export` and `page` (an entry's ID). The author is the site name.
+- **End mark**: on, symbol, colour, shortest piece in words, hidden on phones. Rebuttals, Journal posts, guides and letters only.
+
 ## Content display (`murtadd_content_display`)
 - **Short response word cap** — soft cap for the doubt editor's live word count (default 400; warns, never blocks).
 - **"If you are struggling" notice** — toggle for the crisis-support block on Emotional and Identity doubt pages.

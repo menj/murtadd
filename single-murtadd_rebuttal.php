@@ -95,6 +95,8 @@ while ( have_posts() ) :
 
 		<?php murtadd_share_row(); ?>
 
+		<?php murtadd_the_citation(); ?>
+
 		<footer class="murtadd-entry-footer">
 			<?php murtadd_the_reading_time(); ?>
 			<?php murtadd_the_reviewed_date(); ?>

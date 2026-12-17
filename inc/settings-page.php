@@ -1,7 +1,7 @@
 <?php
 /**
  * Settings page — Appearance → Theme Options. Settings API, tabbed.
- * One option array per tab: murtadd_colours, murtadd_cross_links, murtadd_contextual_links, murtadd_content_display, murtadd_security, murtadd_upkeep.
+ * One option array per tab: murtadd_colours, murtadd_cross_links, murtadd_contextual_links, murtadd_content_display, murtadd_reading, murtadd_security, murtadd_upkeep.
  * Taxonomies tab deep-links to native term screens (no duplicate CRUD).
  *
  * @package murtadd
@@ -209,6 +209,7 @@ function murtadd_settings_tabs() {
 	return array(
 		'setup'            => array( 'label' => __( 'Setup', 'murtadd' ), 'icon' => 'admin-tools' ),
 		'content_display'  => array( 'label' => __( 'Content', 'murtadd' ), 'icon' => 'text-page' ),
+		'reading'          => array( 'label' => __( 'Reading', 'murtadd' ), 'icon' => 'book-alt' ),
 		'taxonomies'       => array( 'label' => __( 'Topics & schools', 'murtadd' ), 'icon' => 'tag' ),
 		'cross_links'      => array( 'label' => __( 'Linked sites', 'murtadd' ), 'icon' => 'admin-links' ),
 		'contextual_links' => array( 'label' => __( 'Contextual links', 'murtadd' ), 'icon' => 'paperclip' ),
@@ -554,6 +555,9 @@ function murtadd_render_settings_panel( $slug, $doc = '' ) {
 	switch ( $slug ) {
 		case 'content_display':
 			murtadd_render_content_tab();
+			break;
+		case 'reading':
+			murtadd_render_reading_tab();
 			break;
 		case 'cross_links':
 			murtadd_render_cross_links_tab();
