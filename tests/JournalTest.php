@@ -343,4 +343,47 @@ final class JournalTest extends TestCase {
 		$guides = array_column( murtadd_seed_guides(), 'slug' );
 		$this->assertEmpty( array_intersect( $guides, array_column( murtadd_seed_journal(), 'slug' ) ) );
 	}
+
+	/** Every Journal post carries "In short" points and sources, and the sources hold every hadith the text numbers. */
+	public function test_posts_carry_points_and_sources() {
+		foreach ( murtadd_seed_journal() as $p ) {
+			$this->assertGreaterThanOrEqual( 3, count( $p['points'] ?? array() ), $p['slug'] . ' points' );
+			$this->assertLessThanOrEqual( 5, count( $p['points'] ), $p['slug'] . ' points' );
+			foreach ( $p['points'] as $point ) {
+				$this->assertStringNotContainsString( "\u{2014}", $point, $p['slug'] );
+				$this->assertDoesNotMatchRegularExpression( "/\\b(isn't|aren't|doesn't|don't|didn't|can't|won't|it's|that's)\\b/i", $point, $p['slug'] );
+			}
+			$cites = '';
+			foreach ( $p['sources'] ?? array() as $src ) {
+				$this->assertNotSame( '', trim( $src['citation_text'] ) );
+				if ( '' !== $src['url'] ) {
+					$this->assertStringStartsWith( 'https://', $src['url'], $p['slug'] );
+				}
+				$cites .= ' ' . $src['citation_text'];
+			}
+			$this->assertNotSame( '', $cites, $p['slug'] . ' sources' );
+			// A number the text gives with a collection, such as "al-Bukhari 4900" or "Muslim 2584", must be in a
+			// source of the same collection.
+			$collections = array(
+				'Bukhari' => 'Bukhari',
+				'Muslim'  => 'Muslim',
+				'Dawud'   => 'Dawud',
+				'Tirmidhi' => 'Tirmidhi',
+			);
+			$body = strip_tags( $p['body'] );
+			foreach ( $collections as $name => $in_source ) {
+				// "al-Bukhari 4900", "Muslim 2584", "Al-Tirmidhi records it (no. 2459)".
+				preg_match_all( '/' . $name . '(?:\s+records it)?\s*\(?(?:no\.\s*)?(\d+)/i', $body, $m );
+				foreach ( array_unique( $m[1] ) as $num ) {
+					$found = false;
+					foreach ( $p['sources'] as $src ) {
+						if ( false !== stripos( $src['citation_text'], $in_source ) && preg_match( '/\b' . $num . '\b/', $src['citation_text'] ) ) {
+							$found = true;
+						}
+					}
+					$this->assertTrue( $found, $p['slug'] . ': ' . $name . ' ' . $num . ' is in the text but not in a source of that collection' );
+				}
+			}
+		}
+	}
 }

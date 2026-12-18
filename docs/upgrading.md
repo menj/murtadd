@@ -14,6 +14,12 @@ An upload straight into the live folder is riskier. While one of the files in `i
 
 Never upload WordPress core to a live folder without `wp-config.php` in place. The installer answers anyone in that state.
 
+## 1.67.1 → 1.68.0
+
+Replace the theme files and clear any page cache. Then open Appearance, Murtadd, Upkeep.
+
+What changed for you: the eight Journal posts gain an "In short" box and a Sources panel. The sync cannot prove you never edited a post made before this version, so each one is listed as "newer version available". Choose "Take the bundled text" for the ones you never edited, or "Keep mine". Open a few source links before you rely on them: the hadith links point at sunnah.com and were not opened when they were written.
+
 ## 1.67.0 → 1.67.1
 
 Replace the theme files and clear any page cache. Nothing else to do.
@@ -709,7 +715,6 @@ Everything below is a plan, open to change. Each item says why it is here. An it
 
 - Banner photographs for five topics: `moral-scriptural`, `head-cover`, `war-and-violence`, `apostasy-law` and `testimony-patterns`. They show the default banner (1.65.0) until each gets an image under the rules in `docs/ssot.md`, Imagery, and a `banner-<slug>` line in `inc/data/media.json`. Wikimedia Commons refused the downloads on 2026-12-11. Asked for by the owner on 2026-12-10.
 - Give guides the Journal post's parts: the contents, "In short" and the next step. Guides share `single.php` with Journal posts, run past 1,500 words and have no contents list; their sources are already in the text, so the panel would repeat them.
-- Key points and sources for the eight seeded Journal posts. They cite al-Bukhari, Muslim and the Qur'an by number in the text, but `inc/data/seed/journal.json` has no field for either, so the new box and panel stay empty on them.
 - Keep the `.htaccess` blocks on a network. `murtadd_sec_remove_htaccess()` takes them out on any theme switch, while another site may still run Murtadd; the error pages already stay.
 - Refuse `wp-admin/includes/*.php` by address as well. "Murtadd: deny direct core files" leaves it out, and the error log shows bots calling `wp-admin/includes/admin.php` directly on 2 November. (`wp-config.php` at the top of the site or of WordPress's folder is already refused by the root-PHP block, which allows only WordPress's entry points.)
 - Refuse the core files on a server without mod_rewrite. Both Murtadd blocks sit inside `<IfModule mod_rewrite.c>`; an Apache 2.4 `<If>` would cover that case.

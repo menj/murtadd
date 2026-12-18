@@ -79,6 +79,33 @@ final class ContentSyncTest extends TestCase {
 		$this->assertCount( count( murtadd_seed_rebuttals() ) + count( murtadd_seed_doubts() ) + count( murtadd_seed_guides() ) + count( murtadd_seed_journal() ), $bundle );
 	}
 
+	/** The stored fields and the bundled fields must have the same keys for every type, or an untouched item never matches. */
+	public function test_stored_and_bundled_fields_have_the_same_keys() {
+		$post = new WP_Post();
+		foreach ( murtadd_sync_bundle() as $item ) {
+			$bundled = array_keys( murtadd_sync_fields_from_bundle( $item['type'], $this->entry_for( $item ) ) );
+			$stored  = array_keys( murtadd_sync_fields_from_post( $item['type'], $post ) );
+			sort( $bundled );
+			sort( $stored );
+			$this->assertSame( $bundled, $stored, $item['type'] );
+		}
+	}
+
+	private function entry_for( $item ) {
+		$sets = array(
+			'murtadd_rebuttal' => murtadd_seed_rebuttals(),
+			'murtadd_doubt'    => murtadd_seed_doubts(),
+			'murtadd_guide'    => murtadd_seed_guides(),
+			'post'             => murtadd_seed_journal(),
+		);
+		foreach ( $sets[ $item['type'] ] as $entry ) {
+			if ( $entry['slug'] === $item['slug'] ) {
+				return $entry;
+			}
+		}
+		return array();
+	}
+
 	public function test_a_change_to_a_bundled_text_changes_its_fingerprint() {
 		$entry = murtadd_seed_doubts()[0];
 		$a     = murtadd_sync_fp( murtadd_sync_fields_from_bundle( 'murtadd_doubt', $entry ) );

@@ -1,6 +1,6 @@
 # Murtadd: single source of truth
 
-Version 1.67.1 · Child theme of Twenty Twenty-Five · murtadd.org
+Version 1.68.0 · Child theme of Twenty Twenty-Five · murtadd.org
 
 ## What this theme is
 
@@ -95,7 +95,7 @@ The Journal (`/journal/`) holds dated posts: standard `post` entries on doubt, l
 
 A post is a BlogPosting in the one graph (`inc/schema.php`), `isPartOf` the WebSite and the Journal as a Blog, and the WebPage's `mainEntity`.
 
-The copy is `inc/data/seed/journal.json`, inserted by `murtadd_seed_journal_posts()` (`inc/seed-journal.php`) under the starter-content invariants, with slugs recorded under `post` in `murtadd_seeded_slugs`. Every post carries a fixed `post_date` in site time: a past date is published, and a future one is stored as `future` and published by WordPress on its day. Never give a relative date, which drifts with the day the seeder runs. A second run changes nothing. Posts run 700 to 1,100 words, cite the Qur'an by surah and verse and hadith by collection and number, link to this site's pages and to one sister page, and have slugs without digits. Pinned in `tests/JournalTest.php`.
+The copy is `inc/data/seed/journal.json`, inserted by `murtadd_seed_journal_posts()` (`inc/seed-journal.php`) under the starter-content invariants, with slugs recorded under `post` in `murtadd_seeded_slugs`. Every post carries a fixed `post_date` in site time: a past date is published, and a future one is stored as `future` and published by WordPress on its day. Never give a relative date, which drifts with the day the seeder runs. A second run changes nothing. Posts run 700 to 1,100 words, cite the Qur'an by surah and verse and hadith by collection and number, link to this site's pages and to one page on another site, carry three to five key points and a source list that holds every number the text gives, and have slugs without digits. Pinned in `tests/JournalTest.php`.
 
 Before 1.51.0 the posts page was a seeded `blog` page. `murtadd_journal_page_once()` renames that page to `journal` in place and moves the posts page with it only when the posts page was unset or still that page; an editor's own Blog page is kept. Where a Journal page already exists beside the seeded Blog page, the Blog page goes back to draft and the posts page moves to the Journal. `/blog/` 301s to the posts page wherever it is set (legacy map kind `posts`).
 

@@ -41,6 +41,8 @@ function murtadd_seed_journal() {
 			),
 			array(
 				'focus_keyword' => 'string',
+				'points'        => 'strings',
+				'sources'       => 'sources',
 			)
 		);
 		// A post without a readable date would be published "now", which is
@@ -139,11 +141,19 @@ function murtadd_seed_journal_posts_run( $now = null, &$complete = null ) {
 		}
 
 		murtadd_mark_slug_seeded( 'post', $p['slug'] );
-		if ( function_exists( 'murtadd_sync_record' ) ) {
-			murtadd_sync_record( $post_id, 'post' );
-		}
 		if ( ! empty( $p['focus_keyword'] ) ) {
 			update_post_meta( $post_id, 'rank_math_focus_keyword', $p['focus_keyword'] );
+		}
+		// The "In short" points and the sources panel (inc/article.php).
+		if ( ! empty( $p['points'] ) ) {
+			update_post_meta( $post_id, MURTADD_ARTICLE_POINTS_KEY, implode( "\n", $p['points'] ) );
+		}
+		if ( ! empty( $p['sources'] ) ) {
+			update_post_meta( $post_id, '_murtadd_sources', $p['sources'] );
+		}
+		// Last, so the recorded fingerprint holds the points and sources too.
+		if ( function_exists( 'murtadd_sync_record' ) ) {
+			murtadd_sync_record( $post_id, 'post' );
 		}
 
 		++$created;

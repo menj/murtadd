@@ -83,6 +83,8 @@ function murtadd_sync_fields_from_bundle( $type, $entry ) {
 				'title'   => (string) $entry['title'],
 				'excerpt' => (string) $entry['excerpt'],
 				'content' => murtadd_seed_resolve_urls( (string) $entry['body'] ),
+				'points'  => implode( "\n", (array) ( $entry['points'] ?? array() ) ),
+				'sources' => (array) ( $entry['sources'] ?? array() ),
 			);
 	}
 }
@@ -109,11 +111,20 @@ function murtadd_sync_fields_from_post( $type, $post ) {
 				'statement' => (string) get_post_meta( $post->ID, '_murtadd_doubt_statement', true ),
 				'response'  => (string) get_post_meta( $post->ID, '_murtadd_short_response', true ),
 			);
-		default:
+		case 'murtadd_guide':
 			return array(
 				'title'   => (string) ( $post->post_title ?? '' ),
 				'excerpt' => (string) ( $post->post_excerpt ?? '' ),
 				'content' => (string) ( $post->post_content ?? '' ),
+			);
+		default:
+			$sources = get_post_meta( $post->ID, '_murtadd_sources', true );
+			return array(
+				'title'   => (string) ( $post->post_title ?? '' ),
+				'excerpt' => (string) ( $post->post_excerpt ?? '' ),
+				'content' => (string) ( $post->post_content ?? '' ),
+				'points'  => (string) get_post_meta( $post->ID, '_murtadd_takeaways', true ),
+				'sources' => is_array( $sources ) ? $sources : array(),
 			);
 	}
 }
@@ -485,6 +496,8 @@ function murtadd_sync_write( $post, $item, $recheck = true ) {
 			$meta = array( '_murtadd_claim' => $f['claim'], '_murtadd_sources' => $f['sources'] );
 		} elseif ( 'murtadd_doubt' === $item['type'] ) {
 			$meta = array( '_murtadd_doubt_statement' => $f['statement'], '_murtadd_short_response' => $f['response'] );
+		} elseif ( 'post' === $item['type'] ) {
+			$meta = array( '_murtadd_takeaways' => $f['points'], '_murtadd_sources' => $f['sources'] );
 		}
 		// Read the post again now that the lock is held: the object passed in may be older than the lock.
 		$fresh = get_post( $post->ID );
