@@ -362,10 +362,27 @@ final class JournalTest extends TestCase {
 				$cites .= ' ' . $src['citation_text'];
 			}
 			$this->assertNotSame( '', $cites, $p['slug'] . ' sources' );
-			// A number the text gives, such as "al-Bukhari 4900" or "Muslim 2584", must be in the sources.
-			preg_match_all( '/(?:al-Bukhari|Muslim|Abu Dawud)\s+(\d+)/', strip_tags( $p['body'] ), $m );
-			foreach ( array_unique( $m[1] ) as $num ) {
-				$this->assertMatchesRegularExpression( '/\\b' . $num . '\\b/', $cites, $p['slug'] . ' cites ' . $num . ' in the text but not in its sources' );
+			// A number the text gives with a collection, such as "al-Bukhari 4900" or "Muslim 2584", must be in a
+			// source of the same collection.
+			$collections = array(
+				'Bukhari' => 'Bukhari',
+				'Muslim'  => 'Muslim',
+				'Dawud'   => 'Dawud',
+				'Tirmidhi' => 'Tirmidhi',
+			);
+			$body = strip_tags( $p['body'] );
+			foreach ( $collections as $name => $in_source ) {
+				// "al-Bukhari 4900", "Muslim 2584", "Al-Tirmidhi records it (no. 2459)".
+				preg_match_all( '/' . $name . '(?:\s+records it)?\s*\(?(?:no\.\s*)?(\d+)/i', $body, $m );
+				foreach ( array_unique( $m[1] ) as $num ) {
+					$found = false;
+					foreach ( $p['sources'] as $src ) {
+						if ( false !== stripos( $src['citation_text'], $in_source ) && preg_match( '/\b' . $num . '\b/', $src['citation_text'] ) ) {
+							$found = true;
+						}
+					}
+					$this->assertTrue( $found, $p['slug'] . ': ' . $name . ' ' . $num . ' is in the text but not in a source of that collection' );
+				}
 			}
 		}
 	}
