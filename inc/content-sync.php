@@ -111,6 +111,12 @@ function murtadd_sync_fields_from_post( $type, $post ) {
 				'statement' => (string) get_post_meta( $post->ID, '_murtadd_doubt_statement', true ),
 				'response'  => (string) get_post_meta( $post->ID, '_murtadd_short_response', true ),
 			);
+		case 'murtadd_guide':
+			return array(
+				'title'   => (string) ( $post->post_title ?? '' ),
+				'excerpt' => (string) ( $post->post_excerpt ?? '' ),
+				'content' => (string) ( $post->post_content ?? '' ),
+			);
 		default:
 			$sources = get_post_meta( $post->ID, '_murtadd_sources', true );
 			return array(
