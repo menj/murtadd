@@ -343,4 +343,30 @@ final class JournalTest extends TestCase {
 		$guides = array_column( murtadd_seed_guides(), 'slug' );
 		$this->assertEmpty( array_intersect( $guides, array_column( murtadd_seed_journal(), 'slug' ) ) );
 	}
+
+	/** Every Journal post carries "In short" points and sources, and the sources hold every hadith the text numbers. */
+	public function test_posts_carry_points_and_sources() {
+		foreach ( murtadd_seed_journal() as $p ) {
+			$this->assertGreaterThanOrEqual( 3, count( $p['points'] ?? array() ), $p['slug'] . ' points' );
+			$this->assertLessThanOrEqual( 5, count( $p['points'] ), $p['slug'] . ' points' );
+			foreach ( $p['points'] as $point ) {
+				$this->assertStringNotContainsString( "\u{2014}", $point, $p['slug'] );
+				$this->assertDoesNotMatchRegularExpression( "/\\b(isn't|aren't|doesn't|don't|didn't|can't|won't|it's|that's)\\b/i", $point, $p['slug'] );
+			}
+			$cites = '';
+			foreach ( $p['sources'] ?? array() as $src ) {
+				$this->assertNotSame( '', trim( $src['citation_text'] ) );
+				if ( '' !== $src['url'] ) {
+					$this->assertStringStartsWith( 'https://', $src['url'], $p['slug'] );
+				}
+				$cites .= ' ' . $src['citation_text'];
+			}
+			$this->assertNotSame( '', $cites, $p['slug'] . ' sources' );
+			// A number the text gives, such as "al-Bukhari 4900" or "Muslim 2584", must be in the sources.
+			preg_match_all( '/(?:al-Bukhari|Muslim|Abu Dawud)\s+(\d+)/', strip_tags( $p['body'] ), $m );
+			foreach ( array_unique( $m[1] ) as $num ) {
+				$this->assertMatchesRegularExpression( '/\\b' . $num . '\\b/', $cites, $p['slug'] . ' cites ' . $num . ' in the text but not in its sources' );
+			}
+		}
+	}
 }

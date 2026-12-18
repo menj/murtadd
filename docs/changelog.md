@@ -1,5 +1,17 @@
 # Murtadd changelog
 
+## 1.68.0 (2026-12-18)
+
+The Journal posts get key points and sources. No setting renamed, no body text changed.
+
+### Added
+- `points` (a list of strings) and `sources` (a list of `citation_text` and `url`) on the entries in `inc/data/seed/journal.json`, both optional. `inc/seed-journal.php` writes them to `_murtadd_takeaways` and `_murtadd_sources` when it creates a post. All eight posts now have four points and a source list: every hadith and verse the text numbers, plus the books named in the text.
+- `tests/JournalTest.php`: each post has three to five points, no em dash or contraction in a point, and every `al-Bukhari`, `Muslim` or `Abu Dawud` number in the body is also in the sources.
+
+### Changed
+- The content sync (`inc/content-sync.php`) now carries a Journal post's points and sources with its text, so Upkeep can bring them to a site that already has the posts. A post with no recorded fingerprint for the new fields shows as "newer version available".
+- The links are sunnah.com for hadith and quran.com for verses. They were not opened by the theme author this release, because sunnah.com refuses automated requests; the numbers follow the posts' own note that they use sunnah.com numbering.
+
 ## 1.67.1 (2026-12-18)
 
 Two topics get a banner photograph of their own. No setting renamed, no content changed.

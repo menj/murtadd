@@ -3,7 +3,7 @@ Contributors: murtadd.org
 Requires at least: 6.4
 Tested up to: 6.8
 Requires PHP: 8.4
-Stable tag: 1.67.1
+Stable tag: 1.68.0
 License: GNU General Public License v3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -124,6 +124,9 @@ Bundled resources:
 * The site icon, the pixel book and envelope images, the calligraphy in assets/images and screenshot.png were made for this theme and are GPL v3 or later with it.
 
 == Changelog ==
+= 1.68.0 =
+* The eight Journal posts now carry an "In short" box with four key points and a Sources panel listing every hadith and verse the text numbers. Upkeep lists each post as a newer version; take the bundled text for any you never edited.
+
 = 1.67.1 =
 * Entries on the topics Theodicy and Women in Islam open with a photograph of their own, credited under the image.
 
@@ -336,6 +339,9 @@ Bundled resources:
 See docs/changelog.md for earlier releases.
 
 == Upgrade Notice ==
+= 1.68.0 =
+Replace the theme files. Upkeep will list the Journal posts as newer versions; take the bundled text for any you never edited.
+
 = 1.67.1 =
 Replace the theme files. Nothing else to do.
 
