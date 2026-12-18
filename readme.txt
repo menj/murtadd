@@ -3,7 +3,7 @@ Contributors: murtadd.org
 Requires at least: 6.4
 Tested up to: 6.8
 Requires PHP: 8.4
-Stable tag: 1.67.0
+Stable tag: 1.67.1
 License: GNU General Public License v3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -117,13 +117,16 @@ Bundled resources:
 * Public Sans, Copyright 2015 The Public Sans Project Authors, SIL Open Font License 1.1. Source: https://github.com/uswds/public-sans (assets/fonts/OFL-PublicSans.txt).
 * KFGQPC HAFS Uthmanic Script, King Fahd Glorious Quran Printing Complex, under the Complex's own licence (assets/fonts/kfgqpc-hafs-uthmanic-script-LICENSE.txt). Served as a WOFF2 conversion by the owner's decision of 2026-10-26.
 * Bebas Neue, Copyright 2010 Dharma Type, SIL Open Font License 1.1. Source: https://github.com/dharmatype/Bebas-Neue (assets/fonts/OFL-BebasNeue.txt). Used for small uppercase labels only.
-* Photographs on the home page (assets/images/photos), all from Wikimedia Commons and credited at the foot of the page: Home page: Diego Delso, CC BY-SA 4.0; Intellectual: Diliff, CC BY-SA 4.0; Scriptural: Unknown scribe; held by the University of Birmingham, Public domain; Emotional: Osman Rana, CC0; Identity: Basssant Meligy, CC BY-SA 4.0.
+* Photographs on the home page (assets/images/photos), all from Wikimedia Commons and credited at the foot of the page: Home page: Diego Delso, CC BY-SA 4.0; Intellectual: Diliff, CC BY-SA 4.0; Scriptural: Unknown scribe; held by the University of Birmingham, Public domain; Emotional: Osman Rana, CC0; Identity: Basssant Meligy, CC BY-SA 4.0; topic banners: Theodicy: ESO/H.H. Heyer, CC BY 4.0; Women in Islam: Jebulon, CC0.
 * Parsedown 1.8.0, Copyright 2013-2018 Emanuil Rusev, MIT. Source: https://github.com/erusev/parsedown (vendor/parsedown/LICENSE.txt).
 * Unlisting, readable search addresses and the reading progress bar options are adapted from Unlist Posts & Pages by Nikhil Chavan, Pretty Search Permalinks by Angel Costa and Reading Progress Bar by Jean-Baptiste Audras, all GPLv2 or later.
 * Social icons (assets/icons/social): Simple Icons, CC0 1.0 (https://simpleicons.org); LinkedIn, Scribd and ORCID from Font Awesome Free, CC BY 4.0 (https://fontawesome.com); SoundCloud from IcoMoon Free, CC BY 4.0 or GPL (https://icomoon.io); WordPress from Bootstrap Icons, MIT (https://icons.getbootstrap.com); ISNI, VIAF, Suno and OCLC Entities redrawn for the pack. Details in assets/icons/social/PACK-README.txt.
 * The site icon, the pixel book and envelope images, the calligraphy in assets/images and screenshot.png were made for this theme and are GPL v3 or later with it.
 
 == Changelog ==
+= 1.67.1 =
+* Entries on the topics Theodicy and Women in Islam open with a photograph of their own, credited under the image.
+
 = 1.67.0 =
 * Three reading features that were separate plugins now belong to the theme and are on by default. The abstract box ([abstract title="Abstract"]…[/abstract]) comes in eight styles. A citation box at the foot of doubts, rebuttals, Journal posts and guides gives the page in 20 citation styles, with a copy button and exports to BibTeX, RIS, EndNote, CSL JSON, CFF and Dublin Core; the author is the site name. An end mark closes the last paragraph of rebuttals, Journal posts, guides and letters. Everything is set on the new Reading tab.
 
@@ -333,6 +336,9 @@ Bundled resources:
 See docs/changelog.md for earlier releases.
 
 == Upgrade Notice ==
+= 1.67.1 =
+Replace the theme files. Nothing else to do.
+
 = 1.67.0 =
 Replace the theme files. If the Abstract Box, CitePress or Endmark plugin is active, the theme leaves that feature to it; deactivate the plugin to use the theme's own. Settings are on the new Reading tab.
 

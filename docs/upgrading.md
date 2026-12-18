@@ -14,6 +14,12 @@ An upload straight into the live folder is riskier. While one of the files in `i
 
 Never upload WordPress core to a live folder without `wp-config.php` in place. The installer answers anyone in that state.
 
+## 1.67.0 → 1.67.1
+
+Replace the theme files and clear any page cache. Nothing else to do.
+
+What changed for you: entries on the topics Theodicy and Women in Islam open with their own photograph instead of the mosque interior.
+
 ## 1.66.0 → 1.67.0
 
 Replace the theme files and clear any page cache. Nothing else to do.
@@ -701,7 +707,7 @@ Everything below is a plan, open to change. Each item says why it is here. An it
 
 ### Next
 
-- Banner photographs for seven topics: `moral-scriptural`, `theodicy`, `women-in-islam`, `head-cover`, `war-and-violence`, `apostasy-law` and `testimony-patterns`. They show the default banner (1.65.0) until each gets an image under the rules in `docs/ssot.md`, Imagery, and a `banner-<slug>` line in `inc/data/media.json`. Wikimedia Commons refused the downloads on 2026-12-11. Asked for by the owner on 2026-12-10.
+- Banner photographs for five topics: `moral-scriptural`, `head-cover`, `war-and-violence`, `apostasy-law` and `testimony-patterns`. They show the default banner (1.65.0) until each gets an image under the rules in `docs/ssot.md`, Imagery, and a `banner-<slug>` line in `inc/data/media.json`. Wikimedia Commons refused the downloads on 2026-12-11. Asked for by the owner on 2026-12-10.
 - Give guides the Journal post's parts: the contents, "In short" and the next step. Guides share `single.php` with Journal posts, run past 1,500 words and have no contents list; their sources are already in the text, so the panel would repeat them.
 - Key points and sources for the eight seeded Journal posts. They cite al-Bukhari, Muslim and the Qur'an by number in the text, but `inc/data/seed/journal.json` has no field for either, so the new box and panel stay empty on them.
 - Keep the `.htaccess` blocks on a network. `murtadd_sec_remove_htaccess()` takes them out on any theme switch, while another site may still run Murtadd; the error pages already stay.
