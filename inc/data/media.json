@@ -203,6 +203,40 @@
 			"license": "Public domain",
 			"license_url": "",
 			"verified": "2026-12-10"
+		},
+		"banner-theodicy": {
+			"title": "Banner: Theodicy",
+			"file": "banner-theodicy",
+			"widths": [
+				800,
+				1600
+			],
+			"width": 1600,
+			"height": 400,
+			"alt": "The Milky Way arching over the telescopes of the Paranal Observatory in Chile, in a 360-degree night panorama.",
+			"author": "ESO/H.H. Heyer",
+			"source": "wikimedia-commons",
+			"page": "https://commons.wikimedia.org/wiki/File:360-degree_Panorama_of_the_Southern_Sky.jpg",
+			"license": "CC BY 4.0",
+			"license_url": "https://creativecommons.org/licenses/by/4.0/",
+			"verified": "2026-12-18"
+		},
+		"banner-women-in-islam": {
+			"title": "Banner: Women in Islam",
+			"file": "banner-women-in-islam",
+			"widths": [
+				800,
+				1600
+			],
+			"width": 1600,
+			"height": 400,
+			"alt": "Carved stucco arches and calligraphic bands on a pavilion in the Court of the Lions, the Alhambra, Granada.",
+			"author": "Jebulon",
+			"source": "wikimedia-commons",
+			"page": "https://commons.wikimedia.org/wiki/File:Pavillon_Cour_des_Lions_Alhambra_Granada_Spain.jpg",
+			"license": "CC0",
+			"license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+			"verified": "2026-12-18"
 		}
 	}
 }

@@ -1,5 +1,12 @@
 # Murtadd changelog
 
+## 1.67.1 (2026-12-18)
+
+Two topics get a banner photograph of their own. No setting renamed, no content changed.
+
+### Added
+- `banner-theodicy` (the Milky Way over the Paranal Observatory, ESO/H.H. Heyer, CC BY 4.0) and `banner-women-in-islam` (carved arches in the Court of the Lions, Alhambra, Jebulon, CC0), each in 800 and 1600 as AVIF and WebP, registered in `inc/data/media.json`. Topics `theodicy` and `women-in-islam` stop showing the default banner.
+
 ## 1.67.0 (2026-12-17)
 
 Three reading features join the theme, on by default. No setting renamed, no content changed.
