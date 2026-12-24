@@ -1,5 +1,14 @@
 # Murtadd changelog
 
+## 1.70.0 (2026-12-24)
+
+No setting renamed, no written content changed.
+
+### Added
+- Every Journal post, guide and rebuttal shows a pullquote: a sentence taken word for word from the piece, in a card with a thin frame and two large quote marks. The 78 shipped pieces have hand-chosen sentences in `inc/data/pullquotes.json`. A piece without one, or whose sentence was edited away, gets a plain statement from its own paragraphs; questions, quotations and reported objections are passed over. New files `inc/pullquote.php` and `assets/css/pullquote.css`.
+- A WordPress Pullquote block takes the same design, and a piece that has one gets no second quote.
+- Theme Options, Reading, Pullquotes: `pullquote_on` (on by default) and `pullquote_colour`, in the `murtadd_reading` option.
+
 ## 1.69.1 (2026-12-24)
 
 One guide links to the full reply on islamicdilemma.info. No setting renamed, no feature changed.
