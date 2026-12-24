@@ -68,6 +68,18 @@ final class SearchSetupTest extends TestCase {
 		$this->assertSame( 'draft', $GLOBALS['murtadd_posts']['page']['blog']->post_status );
 	}
 
+	public function test_the_handover_waits_for_a_journal_page(): void {
+		$this->page( 'blog', 5, 'This page exists so WordPress has a posts page to point at.' );
+		update_option( 'page_for_posts', 5 );
+		murtadd_retire_blog_page_once();
+		$this->assertFalse( get_option( 'murtadd_blog_page_retired' ) );
+
+		$this->page( 'journal', 9, '' );
+		murtadd_retire_blog_page_once();
+		$this->assertSame( 9, (int) get_option( 'page_for_posts' ) );
+		$this->assertSame( '1', get_option( 'murtadd_blog_page_retired' ) );
+	}
+
 	public function test_a_written_blog_page_is_left_alone(): void {
 		$this->page( 'blog', 5, 'Notes I wrote myself.' );
 		$this->page( 'journal', 9, '' );

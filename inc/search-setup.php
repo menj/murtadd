@@ -67,19 +67,42 @@ function murtadd_guides_in_sitemap_once() {
 add_action( 'admin_init', 'murtadd_guides_in_sitemap_once' );
 
 /**
+ * Whether a page's text is the unedited note the theme seeded for a posts
+ * page, in English or as the Journal note is translated.
+ *
+ * @param string $content Post content.
+ * @return bool
+ */
+function murtadd_is_posts_page_note( $content ) {
+	$text     = trim( wp_strip_all_tags( (string) $content ) );
+	$openings = array(
+		'This page exists so WordPress has a posts page',
+		substr( __( 'This page exists so WordPress has a posts page to point at. The Journal index is rendered by the theme (home.php); nothing written here is displayed.', 'murtadd' ), 0, 46 ),
+	);
+	foreach ( $openings as $opening ) {
+		if ( 0 === strpos( $text, $opening ) ) {
+			return true;
+		}
+	}
+	return false;
+}
+
+/**
  * Where the old seeded Blog page is still the posts page beside a Journal
  * page, hand the posts to the Journal and draft the Blog page. Recognised by
  * its unedited placeholder note, so a Blog page someone wrote is left alone.
+ * While there is no published Journal to hand over to, it tries again later.
  */
 function murtadd_retire_blog_page_once() {
 	if ( get_option( 'murtadd_blog_page_retired' ) || ! current_user_can( 'manage_options' ) ) {
 		return;
 	}
-	$blog    = get_page_by_path( 'blog' );
-	$journal = get_page_by_path( 'journal' );
-	if ( $blog && $journal && 'publish' === $journal->post_status
-		&& (int) get_option( 'page_for_posts' ) === (int) $blog->ID
-		&& 0 === strpos( trim( wp_strip_all_tags( $blog->post_content ) ), 'This page exists so WordPress has a posts page' ) ) {
+	$blog = get_page_by_path( 'blog' );
+	if ( $blog && (int) get_option( 'page_for_posts' ) === (int) $blog->ID && murtadd_is_posts_page_note( $blog->post_content ) ) {
+		$journal = get_page_by_path( 'journal' );
+		if ( ! $journal || 'publish' !== $journal->post_status ) {
+			return;
+		}
 		update_option( 'page_for_posts', (int) $journal->ID );
 		wp_update_post(
 			array(
