@@ -103,7 +103,8 @@ function murtadd_title_view_part() {
 		return array( sprintf( __( 'Search results for "%s"', 'murtadd' ), get_search_query( false ) ), '' );
 	}
 	if ( is_front_page() ) {
-		return array( (string) get_bloginfo( 'description' ), '' );
+		$tagline = (string) get_bloginfo( 'description' );
+		return array( '' !== trim( $tagline ) ? $tagline : __( 'Doubts About Islam, Answered', 'murtadd' ), '' );
 	}
 	if ( is_home() ) {
 		$page = (int) get_option( 'page_for_posts' );

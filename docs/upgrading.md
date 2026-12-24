@@ -14,6 +14,12 @@ An upload straight into the live folder is riskier. While one of the files in `i
 
 Never upload WordPress core to a live folder without `wp-config.php` in place. The installer answers anyone in that state.
 
+## 1.68.0 → 1.69.0
+
+Replace the theme files, open any admin page as an administrator, then clear any page cache.
+
+If Rank Math's Redirections module is on, `/blog/` then redirects to `/journal/`. With it off, `/blog/` answers 404. A home page description you typed in Rank Math is kept. A title typed there is not: the theme builds every title, from your tagline on the home page.
+
 ## 1.67.1 → 1.68.0
 
 Replace the theme files and clear any page cache. Then open Appearance, Murtadd, Upkeep.
