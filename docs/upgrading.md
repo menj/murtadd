@@ -18,7 +18,7 @@ Never upload WordPress core to a live folder without `wp-config.php` in place. T
 
 Replace the theme files, open any admin page as an administrator, then clear any page cache.
 
-If Rank Math's Redirections module is on, `/blog/` then redirects to `/journal/`. With it off, `/blog/` answers 404. If you typed a title or description for the home page in Rank Math, yours is kept.
+If Rank Math's Redirections module is on, `/blog/` then redirects to `/journal/`. With it off, `/blog/` answers 404. A home page description you typed in Rank Math is kept. A title typed there is not: the theme builds every title, from your tagline on the home page.
 
 ## 1.67.1 → 1.68.0
 
