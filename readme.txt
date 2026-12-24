@@ -3,7 +3,7 @@ Contributors: murtadd.org
 Requires at least: 6.4
 Tested up to: 6.8
 Requires PHP: 8.4
-Stable tag: 1.68.1
+Stable tag: 1.69.1
 License: GNU General Public License v3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -124,8 +124,13 @@ Bundled resources:
 * The site icon, the pixel book and envelope images, the calligraphy in assets/images and screenshot.png were made for this theme and are GPL v3 or later with it.
 
 == Changelog ==
-= 1.68.1 =
+= 1.69.1 =
 * The Islamic dilemma guide links twice to the full reply on islamicdilemma.info: after the Compelling Evidence and Best of Islam links, and in the section on 5:48. A copy you edited keeps its text.
+
+= 1.69.0 =
+* The home page has a proper title and description. Notes meant for the editor no longer reach search results.
+* With Rank Math, guides are listed in the sitemap.
+* The Journal takes over as the posts page from the old Blog page, and the untouched sample page moves to drafts.
 
 = 1.68.0 =
 * The eight Journal posts now carry an "In short" box with four key points and a Sources panel listing every hadith and verse the text numbers. Upkeep lists each post as a newer version; take the bundled text for any you never edited.
@@ -342,8 +347,11 @@ Bundled resources:
 See docs/changelog.md for earlier releases.
 
 == Upgrade Notice ==
-= 1.68.1 =
+= 1.69.1 =
 Replace the theme files. The Islamic dilemma guide takes its two new links on the next admin page load, unless you edited that guide.
+
+= 1.69.0 =
+Replace the theme files, open any admin page, then clear any page cache.
 
 = 1.68.0 =
 Replace the theme files. Upkeep will list the Journal posts as newer versions; take the bundled text for any you never edited.

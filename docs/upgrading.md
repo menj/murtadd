@@ -14,11 +14,17 @@ An upload straight into the live folder is riskier. While one of the files in `i
 
 Never upload WordPress core to a live folder without `wp-config.php` in place. The installer answers anyone in that state.
 
-## 1.68.0 → 1.68.1
+## 1.69.0 → 1.69.1
 
 Replace the theme files. Nothing else to do. The next admin page load adds the two new sentences to the Islamic dilemma guide, unless you edited that guide by hand. An edited guide keeps its text, and you can add the sentences in the editor from `inc/data/seed/guides.json`.
 
 What changed for you: the Islamic dilemma guide links to the full reply on islamicdilemma.info.
+
+## 1.68.0 → 1.69.0
+
+Replace the theme files, open any admin page as an administrator, then clear any page cache.
+
+If Rank Math's Redirections module is on, `/blog/` then redirects to `/journal/`. With it off, `/blog/` answers 404. A home page description you typed in Rank Math is kept. A title typed there is not: the theme builds every title, from your tagline on the home page.
 
 ## 1.67.1 → 1.68.0
 
