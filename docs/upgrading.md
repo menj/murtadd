@@ -14,6 +14,12 @@ An upload straight into the live folder is riskier. While one of the files in `i
 
 Never upload WordPress core to a live folder without `wp-config.php` in place. The installer answers anyone in that state.
 
+## 1.68.0 → 1.68.1
+
+Replace the theme files. Nothing else to do. The next admin page load adds the two new sentences to the Islamic dilemma guide, unless you edited that guide by hand. An edited guide keeps its text, and you can add the sentences in the editor from `inc/data/seed/guides.json`.
+
+What changed for you: the Islamic dilemma guide links to the full reply on islamicdilemma.info.
+
 ## 1.67.1 → 1.68.0
 
 Replace the theme files and clear any page cache. Then open Appearance, Murtadd, Upkeep.
