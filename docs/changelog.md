@@ -1,5 +1,14 @@
 # Murtadd changelog
 
+## 1.69.1 (2026-12-24)
+
+One guide links to the full reply on islamicdilemma.info. No setting renamed, no feature changed.
+
+### Changed
+- `islamic-dilemma` in `inc/data/seed/guides.json` gains two sentences, each linking to `https://islamicdilemma.info/muslim-response/`. One follows the Compelling Evidence and Best of Islam links in the paragraph on what the Islamic dilemma gets right. The other closes the section on *muhaymin* and links to that page's section on 5:48 (`#muhaymin`). No box of outside links is added, as `tests/GuidesTest.php` requires.
+- `inc/data/seed/guide-wording.json` is at version 3 with two pairs, each at version 3, that carry the sentences to guides seeded earlier. A guide whose stored text still matches the shipped text takes them; a guide you edited is left alone.
+- `inc/data/seed/checksums.json` rewritten by `bin/seed-checksums.php`.
+
 ## 1.69.0 (2026-12-24)
 
 Fixes from a search audit of the live site. No setting renamed, no written content changed.
