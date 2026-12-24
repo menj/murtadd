@@ -1,5 +1,20 @@
 # Murtadd changelog
 
+## 1.69.0 (2026-12-24)
+
+Fixes from a search audit of the live site. No setting renamed, no written content changed.
+
+### Fixed
+- The home page's description was the editor's note in the seeded Home page, and its title was the site name alone when the tagline is empty. Placeholder notes are now replaced or dropped in Rank Math's description, and the title falls back to "Doubts About Islam, Answered".
+- Rank Math's sitemap left out the guides. The post type is switched on once; a later change in Rank Math is kept.
+- A site still using the seeded Blog page as its posts page is moved to the Journal once, and the Blog page is drafted. A Blog page with its own text is left alone.
+
+### Changed
+- The unedited WordPress sample page is moved to draft once.
+
+### Added
+- `inc/search-setup.php`, `tests/SearchSetupTest.php`.
+
 ## 1.68.0 (2026-12-18)
 
 The Journal posts get key points and sources. No setting renamed, no body text changed.
