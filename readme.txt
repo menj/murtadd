@@ -3,7 +3,7 @@ Contributors: murtadd.org
 Requires at least: 6.4
 Tested up to: 6.8
 Requires PHP: 8.4
-Stable tag: 1.69.1
+Stable tag: 1.70.0
 License: GNU General Public License v3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -65,6 +65,7 @@ Everything is at Appearance, Theme Options. Pick a tab, or use the arrow keys on
 * Setup: shows which pages, menus and starter entries exist, and creates anything missing.
 * Content: the soft word cap for a doubt's short answer, the "If you are struggling" notice, breadcrumbs, the glossary, the scripture box in the rail, the fatwa index's default order (three cards), the contact form's recipient, the footer note, the parts of a Journal post ("In short", the contents, a one-line next step in the text, related posts), the reading progress bar and readable search addresses.
 * Reading: the abstract box (eight styles, colours, font, corner radius), the citation box (20 styles, copy button, six exports) and the end mark (symbol, colour, shortest piece). All three are on by default.
+* Reading also covers pullquotes: a framed card in every Journal post, guide and rebuttal, on by default, with a switch and a frame colour.
 * Topics & schools: links to the WordPress screens for topics and schools. The 4 doubt categories are locked.
 * Linked sites: the Compelling Evidence address, the counterpart link, the "Not sure where to start?" card, and the polemics address.
 * Contextual links: switches for links to this site and to other sites, sliders for how many a page gets, extra phrases and pages to skip.
@@ -124,6 +125,9 @@ Bundled resources:
 * The site icon, the pixel book and envelope images, the calligraphy in assets/images and screenshot.png were made for this theme and are GPL v3 or later with it.
 
 == Changelog ==
+= 1.70.0 =
+* Every Journal post, guide and rebuttal carries a pullquote: one sentence from the piece in a framed card. Theme Options, Reading turns it off or changes the frame colour.
+
 = 1.69.1 =
 * The Islamic dilemma guide links twice to the full reply on islamicdilemma.info: after the Compelling Evidence and Best of Islam links, and in the section on 5:48. A copy you edited keeps its text.
 
@@ -347,6 +351,9 @@ Bundled resources:
 See docs/changelog.md for earlier releases.
 
 == Upgrade Notice ==
+= 1.70.0 =
+Replace the theme files, then clear any page cache.
+
 = 1.69.1 =
 Replace the theme files. The Islamic dilemma guide takes its two new links on the next admin page load, unless you edited that guide.
 

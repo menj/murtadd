@@ -39,6 +39,8 @@ function murtadd_reading_defaults() {
 		'citation_formats'   => array_keys( murtadd_citation_formats() ),
 		'citation_exports'   => array_keys( murtadd_citation_exports() ),
 		'citation_copy'      => 1,
+		'pullquote_on'       => 1,
+		'pullquote_colour'   => '',
 		'endmark_on'         => 1,
 		'endmark_symbol'     => '∎',
 		'endmark_min_words'  => 0,
@@ -158,6 +160,8 @@ function murtadd_sanitize_reading( $input ) {
 		'citation_formats'   => $picked,
 		'citation_exports'   => $exports,
 		'citation_copy'      => $flag( 'citation_copy' ),
+		'pullquote_on'       => $flag( 'pullquote_on' ),
+		'pullquote_colour'   => $colour( 'pullquote_colour' ),
 		'endmark_on'         => $flag( 'endmark_on' ),
 		'endmark_symbol'     => $symbol,
 		'endmark_min_words'  => max( 0, min( 5000, absint( $input['endmark_min_words'] ?? 0 ) ) ),
@@ -339,6 +343,12 @@ function murtadd_render_reading_tab() {
 	echo '</div>';
 	murtadd_admin_row_close();
 	murtadd_admin_toggle_row( __( 'Copy button', 'murtadd' ), 'murtadd_citation_copy', $name . '[citation_copy]', murtadd_reading( 'citation_copy' ), __( 'Let readers copy the citation in one click', 'murtadd' ) );
+	murtadd_admin_card_close();
+
+	murtadd_admin_card_open( __( 'Pullquotes', 'murtadd' ), __( 'One sentence from the piece, set in a framed card, on every Journal post, guide and rebuttal. A piece with a WordPress Pullquote block of its own keeps that one instead.', 'murtadd' ), 'format-quote' );
+	murtadd_admin_toggle_row( __( 'Pullquotes', 'murtadd' ), 'murtadd_pullquote_on', $name . '[pullquote_on]', murtadd_reading( 'pullquote_on' ), __( 'Show a pullquote in every article', 'murtadd' ) );
+	echo '<div class="murtadd-color-grid"><div class="murtadd-color"><label class="murtadd-color__label" for="murtadd_pullquote_colour">' . esc_html__( 'Frame colour', 'murtadd' ) . '</label>';
+	printf( '<input type="text" id="murtadd_pullquote_colour" name="%s[pullquote_colour]" value="%s" class="murtadd-color-field" data-default-color=""></div></div>', esc_attr( $name ), esc_attr( (string) murtadd_reading( 'pullquote_colour' ) ) );
 	murtadd_admin_card_close();
 
 	murtadd_admin_card_open( __( 'End mark', 'murtadd' ), __( 'A small symbol that closes the last paragraph of a rebuttal, Journal post, guide or letter.', 'murtadd' ), 'editor-paragraph' );

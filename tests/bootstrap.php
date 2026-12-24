@@ -93,6 +93,10 @@ function esc_html__( $s, $d = null ) {
 function esc_attr__( $s, $d = null ) {
 	return $s;
 }
+function wptexturize( $s ) {
+	return $s;
+}
+
 function esc_html( $s ) {
 	return htmlspecialchars( (string) $s, ENT_QUOTES, 'UTF-8' );
 }
@@ -491,6 +495,7 @@ require_once __DIR__ . '/../inc/reading.php';
 require_once __DIR__ . '/../inc/abstract-box.php';
 require_once __DIR__ . '/../inc/citation.php';
 require_once __DIR__ . '/../inc/endmark.php';
+require_once __DIR__ . '/../inc/pullquote.php';
 require_once __DIR__ . '/../inc/contextual-links.php';
 require_once __DIR__ . '/../inc/quran-text.php';
 
