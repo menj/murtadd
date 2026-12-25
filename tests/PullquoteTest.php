@@ -36,6 +36,17 @@ final class PullquoteTest extends TestCase {
 		$this->assertStringStartsWith( 'A person who examines', murtadd_pullquote_pick( $content ) );
 	}
 
+	public function test_the_fallback_passes_over_past_claims_and_nested_lists(): void {
+		$content = '<p>Lead.</p><p>Freud argued that God is an idealised father figure produced by human needs projected onto the cosmos.</p>'
+			. '<ul><li>One<ul><li>Two</li></ul> A line left inside the outer list that is long enough to be taken as a paragraph here.</li></ul>';
+		$this->assertSame( '', murtadd_pullquote_pick( $content ) );
+	}
+
+	public function test_the_figure_moves_above_when_no_later_place_is_clear(): void {
+		$html = '<p>One.</p><p>Quoted.</p><p>Three.</p>';
+		$this->assertSame( $html . '<figure></figure>', murtadd_pullquote_insert( $html, '<figure></figure>', 'Quoted.' ) );
+	}
+
 	public function test_the_figure_sits_between_top_level_paragraphs(): void {
 		$html = '<p>One.</p><blockquote><p>Inside.</p></blockquote><p>Two.</p><p>Three.</p>';
 		$out  = murtadd_pullquote_insert( $html, '<figure></figure>', 'Three.' );

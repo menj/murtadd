@@ -1,5 +1,10 @@
 # Murtadd changelog
 
+## 1.70.1 (2026-12-25)
+
+### Fixed
+- Fixes to pullquotes: the automatic picker passes over more reported claims and nested lists, the card keeps clear of the paragraph it quotes, and a WordPress Pullquote block now shows both quote marks. Journal posts no longer add their own quote border inside the card. Card styles follow the text direction.
+
 ## 1.70.0 (2026-12-24)
 
 No setting renamed, no written content changed.

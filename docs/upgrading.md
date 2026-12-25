@@ -14,6 +14,10 @@ An upload straight into the live folder is riskier. While one of the files in `i
 
 Never upload WordPress core to a live folder without `wp-config.php` in place. The installer answers anyone in that state.
 
+## 1.70.0 → 1.70.1
+
+Replace the theme files and clear any page cache.
+
 ## 1.69.1 → 1.70.0
 
 Replace the theme files and clear any page cache.

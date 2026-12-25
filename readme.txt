@@ -3,7 +3,7 @@ Contributors: murtadd.org
 Requires at least: 6.4
 Tested up to: 6.8
 Requires PHP: 8.4
-Stable tag: 1.70.0
+Stable tag: 1.70.1
 License: GNU General Public License v3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -125,6 +125,9 @@ Bundled resources:
 * The site icon, the pixel book and envelope images, the calligraphy in assets/images and screenshot.png were made for this theme and are GPL v3 or later with it.
 
 == Changelog ==
+= 1.70.1 =
+* Fixes to pullquotes: the automatic picker passes over more reported claims and nested lists, the card keeps clear of the paragraph it quotes, and a WordPress Pullquote block now shows both quote marks. Journal posts no longer add their own quote border inside the card.
+
 = 1.70.0 =
 * Every Journal post, guide and rebuttal carries a pullquote: one sentence from the piece in a framed card. Theme Options, Reading turns it off or changes the frame colour.
 
@@ -351,6 +354,9 @@ Bundled resources:
 See docs/changelog.md for earlier releases.
 
 == Upgrade Notice ==
+= 1.70.1 =
+Replace the theme files, then clear any page cache.
+
 = 1.70.0 =
 Replace the theme files, then clear any page cache.
 
