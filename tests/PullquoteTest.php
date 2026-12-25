@@ -49,7 +49,7 @@ final class PullquoteTest extends TestCase {
 		}
 	}
 
-	public function test_the_figure_moves_above_when_no_later_place_is_clear(): void {
+	public function test_the_figure_goes_to_the_end_when_no_gap_is_clear(): void {
 		$html = '<p>One.</p><p>Quoted.</p><p>Three.</p>';
 		$this->assertSame( $html . '<figure></figure>', murtadd_pullquote_insert( $html, '<figure></figure>', 'Quoted.' ) );
 	}
