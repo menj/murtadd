@@ -93,12 +93,12 @@ figure.wp-block-pullquote.wp-block-pullquote blockquote {
 	.murtadd-pq::before,
 	.wp-block-pullquote::before {
 		inset-block: 1.1rem 4.1rem;
-	inset-inline: 3.9rem 1.1rem;
+		inset-inline: 3.9rem 1.1rem;
 	}
 	.murtadd-pq::after,
 	.wp-block-pullquote::after {
 		inset-block: 4.1rem 1.1rem;
-	inset-inline: 1.1rem 3.9rem;
+		inset-inline: 1.1rem 3.9rem;
 	}
 	.murtadd-pq__mark--open {
 		top: 1.3rem;
