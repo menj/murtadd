@@ -42,6 +42,13 @@ final class PullquoteTest extends TestCase {
 		$this->assertSame( '', murtadd_pullquote_pick( $content ) );
 	}
 
+	public function test_the_fallback_passes_over_continuing_claims(): void {
+		foreach ( array( 'asserting', 'contending', 'maintaining', 'insisting', 'writing' ) as $verb ) {
+			$content = "<p>Lead.</p><p>A writer {$verb} that faith is only habit has a great many patient followers in every generation.</p>";
+			$this->assertSame( '', murtadd_pullquote_pick( $content ), $verb );
+		}
+	}
+
 	public function test_the_figure_moves_above_when_no_later_place_is_clear(): void {
 		$html = '<p>One.</p><p>Quoted.</p><p>Three.</p>';
 		$this->assertSame( $html . '<figure></figure>', murtadd_pullquote_insert( $html, '<figure></figure>', 'Quoted.' ) );

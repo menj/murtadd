@@ -59,7 +59,7 @@ function murtadd_pullquote_pick( $content ) {
 			$length = strlen( $sentence );
 			if ( $length < 60 || $length > 190 || '.' !== substr( $sentence, -1 )
 				|| preg_match( '/^(This|That|These|Those|It|He|She|They|But|And|So|Yet|Such|His|Her|Their|Here|There)\b/', $sentence )
-				|| preg_match( '/["?()\[\]]|\d+:\d+|\b(argu(e|es|ed|ing)|claim(s|ed|ing)?|critics?|objections?|charges?|say(s|ing)?|said|write(s)?|wrote|written|assert(s|ed)?|contend(s|ed)?|alleg\w*|maintain(s|ed)?|insist(s|ed)?)\b/i', $sentence ) ) {
+				|| preg_match( '/["?()\[\]]|\d+:\d+|\b(argu(e|es|ed|ing)|claim(s|ed|ing)?|critics?|objections?|charges?|say(s|ing)?|said|writes?|writing|wrote|written|assert(s|ed|ing)?|contend(s|ed|ing)?|alleg\w*|maintain(s|ed|ing)?|insist(s|ed|ing)?)\b/i', $sentence ) ) {
 				continue;
 			}
 			if ( abs( $length - 115 ) < $score ) {
