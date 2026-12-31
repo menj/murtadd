@@ -1,5 +1,10 @@
 # Murtadd changelog
 
+## 1.70.2 (2026-12-31)
+
+### Changed
+- Running text is justified, with hyphenation. Side rails and centred blocks stay as they were.
+
 ## 1.70.1 (2026-12-25)
 
 ### Fixed
