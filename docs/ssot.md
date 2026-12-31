@@ -1,6 +1,6 @@
 # Murtadd: single source of truth
 
-Version 1.70.1 · Child theme of Twenty Twenty-Five · murtadd.org
+Version 1.70.2 · Child theme of Twenty Twenty-Five · murtadd.org
 
 ## What this theme is
 
@@ -334,3 +334,7 @@ On Apache the theme's `.htaccess` refuses the `docs/` files, and the Docs tab re
 ## Pullquotes
 
 **Owner decision, 2026-12-24** ("pullquotes in the theme should be similar to this and match the theme colours and layout accordingly. ensure that an article has at least one pullquote"): every Journal post, guide and rebuttal shows a pullquote. The sentence is word for word from the piece, chosen by hand in `inc/data/pullquotes.json`; a new seeded piece needs an entry there, which `tests/PullquoteTest.php` checks. A quote never lifts an objection the piece answers.
+
+## Text alignment
+
+**Owner decision, 2026-12-31** ("why are the texts not align justify"): running text on the public site is justified.

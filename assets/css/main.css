@@ -636,3 +636,25 @@ h1, h2, h3 { font-family: var(--murtadd-font-serif); line-height: 1.25; }
 }
 @media (forced-colors: active) { .murtadd-lanah { forced-color-adjust: none; background-color: CanvasText; } }
 @media print { .murtadd-lanah { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }
+
+/* Running text is justified, with hyphenation to keep the word gaps even.
+   Centred blocks keep their centring. */
+main p,
+main li,
+main dd {
+	text-align: justify;
+	-webkit-hyphens: auto;
+	hyphens: auto;
+}
+.murtadd-section-head--center p,
+.wp-block-pullquote p,
+.has-text-align-center li {
+	text-align: inherit;
+}
+/* Side rails are too narrow to justify. */
+main .murtadd-rail p,
+main .murtadd-rail li,
+main .murtadd-blog-rail p,
+main .murtadd-blog-rail li {
+	text-align: start;
+}
