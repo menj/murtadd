@@ -648,13 +648,20 @@ main dd {
 }
 .murtadd-section-head--center p,
 .wp-block-pullquote p,
-.has-text-align-center li {
+.has-text-align-center li,
+.has-text-align-center li p {
 	text-align: inherit;
+	-webkit-hyphens: manual;
+	hyphens: manual;
 }
-/* Side rails are too narrow to justify. */
+/* Side rails are too narrow to justify, and abstract lists are set left. */
 main .murtadd-rail p,
 main .murtadd-rail li,
 main .murtadd-blog-rail p,
-main .murtadd-blog-rail li {
+main .murtadd-blog-rail li,
+main .abstract-box li,
+main .abstract-box li p {
 	text-align: start;
+	-webkit-hyphens: manual;
+	hyphens: manual;
 }

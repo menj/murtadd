@@ -1,6 +1,6 @@
 # Murtadd: single source of truth
 
-Version 1.70.2 · Child theme of Twenty Twenty-Five · murtadd.org
+Version 1.70.3 · Child theme of Twenty Twenty-Five · murtadd.org
 
 ## What this theme is
 

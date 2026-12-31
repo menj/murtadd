@@ -1,5 +1,10 @@
 # Murtadd changelog
 
+## 1.70.3 (2026-12-31)
+
+### Fixed
+- Abstract-box lists, centred blocks and side rails are left out of justification and hyphenation.
+
 ## 1.70.2 (2026-12-31)
 
 ### Changed

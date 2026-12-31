@@ -3,7 +3,7 @@ Contributors: murtadd.org
 Requires at least: 6.4
 Tested up to: 6.8
 Requires PHP: 8.4
-Stable tag: 1.70.2
+Stable tag: 1.70.3
 License: GNU General Public License v3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -125,6 +125,9 @@ Bundled resources:
 * The site icon, the pixel book and envelope images, the calligraphy in assets/images and screenshot.png were made for this theme and are GPL v3 or later with it.
 
 == Changelog ==
+= 1.70.3 =
+* Abstract-box lists, centred blocks and side rails are left out of justification and hyphenation.
+
 = 1.70.2 =
 * Running text is justified, with hyphenation. Side rails and centred blocks stay as they were.
 
@@ -357,6 +360,9 @@ Bundled resources:
 See docs/changelog.md for earlier releases.
 
 == Upgrade Notice ==
+= 1.70.3 =
+Replace the theme files, then clear any page cache.
+
 = 1.70.2 =
 Replace the theme files, then clear any page cache.
 
